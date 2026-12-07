@@ -33,7 +33,7 @@ img { max-width: 100%; height: auto; }
 /* home hero */
 .hero { padding: 3.5rem 0 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
 .hero-mark { width: clamp(140px, 22vw, 220px); height: auto; }
-.hero h1 { font-family: var(--read); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.5; margin: 0 0 .5rem; max-width: 22ch; }
+.hero h1 { font-family: var(--read); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.5; margin: 0 0 1.25rem; max-width: 22ch; }
 .hero p { margin: 0 0 1.5rem; color: var(--muted); font-family: var(--ui); font-size: 1.05rem; max-width: 46ch; }
 .search-box { max-width: 34rem; }
 @media (max-width: 640px) { .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2rem; } .hero-mark { width: 120px; } }
