@@ -3,7 +3,7 @@ title: "പ്രവാചകന്‍ ﷺ ജൂതനോട് അനീതി
 description: "പ്രവാചകൻ (സ്വ) അമുസ്ലീങ്ങളോട് അനീതി കാണിച്ചിട്ടുണ്ട് എന്നതിന് വിമർശകർ കൊണ്ടുവരാറുള്ള ഒരു സംഭവമാണ് ഒരു മുസ്ലിം ജൂതന്റെ മുഖത്തടിച്ച സംഭവം, അതിൻറെ യാഥാർത്ഥ്യമെന്ത് ?"
 pubDate: 2023-02-27
 updatedDate: 2023-02-28
-section: "justice-law"
+section: "prophet"
 tags: ["bukhari", "justice"]
 legacyUrl: "https://riwayanet.blogspot.com/2023/02/blog-post_21.html"
 ---

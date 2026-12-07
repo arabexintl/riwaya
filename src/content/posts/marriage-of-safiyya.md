@@ -3,7 +3,7 @@ title: "നബി ﷺ യും സ്വഫിയ്യ(റ) യുമായു
 description: "ഭർത്താവിനെയും , പിതാവിനെയും കൊന്ന് നബി (സ) സ്വഫിയ്യ(റ) യെ കൈവശമാക്കി !"
 pubDate: 2022-10-29
 updatedDate: 2023-02-21
-section: "marriage-family"
+section: "prophet"
 tags: ["marriage", "seerah"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_66.html"
 ---

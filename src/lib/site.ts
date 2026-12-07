@@ -2,10 +2,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const SECTIONS = [
   { id: 'hadith-authority', name: 'ഹദീസിന്റെ പ്രാമാണികത', blurb: 'ഹദീസും ബുദ്ധിയും, സ്വഹീഹുൽ ബുഖാരി, ഹദീസ് നിഷേധം' },
+  { id: 'prophet', name: 'മുഹമ്മദ് നബി ﷺ', blurb: 'നബി ﷺ യെക്കുറിച്ചുള്ള തെറ്റിദ്ധാരണകളും അവയ്ക്കുള്ള മറുപടികളും' },
   { id: 'sihr', name: 'സിഹ്റിന്റെ ഹദീസ്', blurb: 'നബി ﷺ ക്ക് സിഹ്ർ ബാധിച്ചു എന്ന ഹദീസിനെതിരെയുള്ള വിമർശനങ്ങൾ', series: true },
-  { id: 'marriage-family', name: 'വിവാഹം, കുടുംബം', blurb: 'നബി ﷺ യുടെ വിവാഹങ്ങൾ, മുത്അ, മുലകുടി ബന്ധം' },
   { id: 'women', name: 'സ്ത്രീകളും ഇസ്‌ലാമും', blurb: 'സ്ത്രീകളെക്കുറിച്ചുള്ള ഹദീസുകളിലെ ആരോപണങ്ങൾ' },
-  { id: 'justice-law', name: 'നീതിയും നിയമങ്ങളും', blurb: 'ശിക്ഷാനിയമങ്ങൾ, നീതി, യുദ്ധമുതൽ' },
+  { id: 'justice-law', name: 'നീതിയും നിയമങ്ങളും', blurb: 'ശിക്ഷാനിയമങ്ങൾ, യുദ്ധമുതൽ' },
   { id: 'quran-prophets', name: 'ഖുർആനും പ്രവാചകന്മാരും', blurb: 'ഖുർആനിന്റെ സംരക്ഷണം, മൂസ നബി (അ)' },
 ] as const;
 

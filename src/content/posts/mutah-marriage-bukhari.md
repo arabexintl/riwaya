@@ -3,7 +3,7 @@ title: "മുത്അ വിവാഹം ഇമാം ബുഖാരിയു
 description: "ഖുർആൻ വിരുദ്ധമായ ഈ വൈവാഹിക നിയമം ഇസ്ലാമിക സമൂഹത്തിൽ ബുഖാരിയുടെ ഹദീസ് വഴിയാണ് സ്ഥാപിക്കപ്പെട്ടത്. ആ ഹദീസ് കാണുക:"
 pubDate: 2022-10-29
 updatedDate: 2023-02-21
-section: "marriage-family"
+section: "prophet"
 tags: ["bukhari", "marriage", "shia-claims"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_17.html"
 ---

@@ -3,7 +3,7 @@ title: "ഉമൈമയുടെ സംഭവം; യാഥാർത്ഥ്യ
 description: "നബി(സ) തോട്ടത്തിൽ വെച്ച് ഒരു പെൺകുട്ടിയെ കടന്നു പിടിച്ചതായി ഇമാം ബുഖാരി ഉദ്ധരിക്കുന്നത് കാണുക."
 pubDate: 2022-11-10
 updatedDate: 2023-02-21
-section: "marriage-family"
+section: "prophet"
 tags: ["bukhari", "marriage", "women"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/11/blog-post_9.html"
 ---

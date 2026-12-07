@@ -3,7 +3,7 @@ title: "നബി (സ) ആഇശ (റ) യോടൊപ്പം ഒരന്യ
 description: "ആയിശ (റ) പറയുന്നു: ഒരിക്കൽ നബി (സ) വീട്ടിലേക്ക് കടന്നുവന്നപ്പോൾ എന്നോടൊപ്പം അവിടെ മറ്റൊരു പുരുഷൻ ഉണ്ടായിരുന്നു. നബി (സ) യുടെ മുഖത്ത് ഭാവവ്യത്യാസമുണ്ടായി. അവിടുത്തേക്ക് അതിഷ്ടപ്പെട്ടില്ലെന്ന് തോന്നി. നബി (സ) ചോദിച്ചു. \"…"
 pubDate: 2023-02-19
 updatedDate: 2023-02-21
-section: "marriage-family"
+section: "prophet"
 tags: ["bukhari", "women", "radaa"]
 legacyUrl: "https://riwayanet.blogspot.com/2023/02/blog-post.html"
 ---
