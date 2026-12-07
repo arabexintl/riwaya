@@ -1,0 +1,16 @@
+---
+import { postUrl, mlDate, excerpt, type Post } from '../lib/site';
+interface Props { posts: Post[]; series?: boolean }
+const { posts, series = false } = Astro.props;
+---
+<ol class={series ? 'qlist series' : 'qlist'}>
+  {posts.map((p) => (
+    <li>
+      <a href={postUrl(p)}>
+        <span class="q">{p.data.title}</span>
+        <time datetime={p.data.pubDate.toISOString()}>{mlDate(p.data.pubDate)}</time>
+        <span class="ex">{p.data.description ?? excerpt(p.body)}</span>
+      </a>
+    </li>
+  ))}
+</ol>

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import { SECTIONS, allPosts, inSection, postUrl, mlDate, excerpt, url } from '../lib/site';
+import PostList from '../components/PostList.astro';
+import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
 const latest = posts.slice(0, 3);
 const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
@@ -33,25 +34,15 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
       <aside class="toc-side" aria-label="വിഷയങ്ങൾ">
         <h2>വിഷയങ്ങൾ</h2>
         <ol>
-          {SECTIONS.map((s) => <li><a href={`#${s.id}`}>{s.name} <span class="count">({inSection(posts, s.id).length})</span></a></li>)}
+          {SECTIONS.map((s) => <li><a href={url(`/topics/${s.id}/`)}>{s.name} <span class="count">({inSection(posts, s.id).length})</span></a></li>)}
         </ol>
       </aside>
       <div>
         {SECTIONS.map((s) => (
           <section class="section" id={s.id} aria-labelledby={`${s.id}-h`}>
-            <h2 id={`${s.id}-h`}>{s.name}</h2>
+            <h2 id={`${s.id}-h`}><a href={url(`/topics/${s.id}/`)}>{s.name}</a></h2>
             <p class="blurb">{s.blurb}</p>
-            <ol class={'series' in s && s.series ? 'qlist series' : 'qlist'}>
-              {inSection(posts, s.id).map((p) => (
-                <li>
-                  <a href={postUrl(p)}>
-                    <span class="q">{p.data.title}</span>
-                    <time datetime={p.data.pubDate.toISOString()}>{mlDate(p.data.pubDate)}</time>
-                    <span class="ex">{p.data.description ?? excerpt(p.body)}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <PostList posts={inSection(posts, s.id)} series={'series' in s && !!s.series} />
           </section>
         ))}
       </div>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SECTIONS, allPosts, inSection, url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return SECTIONS.map((s) => ({ params: { topic: s.id }, props: { id: s.id } }));
+}
+const { id } = Astro.props;
+const sec = SECTIONS.find((s) => s.id === id)!;
+const posts = inSection(await allPosts(), id);
+const others = SECTIONS.filter((s) => s.id !== id);
+---
+<Base title={sec.name} description={sec.blurb} current="topics">
+  <div class="page topic-page">
+    <p class="crumb"><a href={url('/topics/')}>വിഷയങ്ങൾ</a></p>
+    <h1>{sec.name}</h1>
+    <p class="lead">{sec.blurb}. {posts.length} ലേഖനങ്ങൾ{'series' in sec && sec.series ? ', വായിക്കേണ്ട ക്രമത്തിൽ' : ''}.</p>
+    <PostList posts={posts} series={'series' in sec && !!sec.series} />
+    <nav class="other-topics" aria-label="മറ്റ് വിഷയങ്ങൾ">
+      <h2>മറ്റ് വിഷയങ്ങൾ</h2>
+      <ul>{others.map((s) => <li><a href={url(`/topics/${s.id}/`)}>{s.name}</a></li>)}</ul>
+    </nav>
+  </div>
+</Base>

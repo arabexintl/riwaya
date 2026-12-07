@@ -127,3 +127,28 @@ img { max-width: 100%; height: auto; }
 .prose .reply-label { color: var(--lapis); padding-top: .25rem; }
 .prose .claim p { color: #2e3b44; }
 .prose h2:not(.claim-label):not(.reply-label) { font-size: 1.3rem; }
+
+/* topics */
+.section > h2 a { color: inherit; text-decoration: none; }
+.section > h2 a:hover { color: var(--lapis); text-decoration: underline; text-decoration-thickness: 1px; }
+.page .crumb { font-family: var(--ui); margin: 0; }
+.page .crumb a { color: var(--muted); }
+.topic-page .qlist { border-top: 2px solid var(--ink); }
+.other-topics { margin-top: 3rem; font-family: var(--ui); }
+.other-topics h2 { font-size: 1rem; color: var(--muted); font-weight: 400; margin: 0 0 .5rem; }
+.other-topics ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.other-topics a { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--ink); background: #fff; }
+.other-topics a:hover { border-color: var(--lapis); color: var(--lapis); }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem 2.5rem; }
+.topic-card { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.topic-card h2 { font-size: 1.35rem; line-height: 1.5; margin: 0; }
+.topic-card h2 a { color: var(--ink); text-decoration: none; }
+.topic-card h2 a:hover { color: var(--lapis); text-decoration: underline; }
+.topic-card .count { font-family: var(--ui); color: var(--gold); margin: .1rem 0 .25rem; }
+.topic-card .blurb { color: var(--muted); font-family: var(--ui); margin: 0 0 .75rem; line-height: 1.6; }
+.topic-card ul { list-style: none; padding: 0; margin: 0 0 .75rem; }
+.topic-card li { border-bottom: 1px solid var(--rule); }
+.topic-card li a { display: block; padding: .55rem 0; color: var(--ink); text-decoration: none; line-height: 1.6; }
+.topic-card li a:hover { color: var(--lapis); }
+.topic-card .all { font-family: var(--ui); }
+.topic-link { margin-top: 2rem; font-family: var(--ui); }
