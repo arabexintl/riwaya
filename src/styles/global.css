@@ -95,9 +95,6 @@ img { max-width: 100%; height: auto; }
 .prose table { border-collapse: collapse; width: 100%; font-size: .95em; display: block; overflow-x: auto; }
 .prose td, .prose th { border: 1px solid var(--rule); padding: .4em .6em; }
 .prose ul, .prose ol { padding-left: 1.4em; }
-.yt { display: block; position: relative; margin: 1.5em 0; }
-.yt img { display: block; width: 100%; }
-.yt::after { content: '▶'; position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; background: rgba(29,39,48,.85); color: #fff; display: grid; place-items: center; font-size: 1.5rem; }
 
 .series-nav, .pager { margin-top: 3rem; font-family: var(--ui); }
 .series-nav { padding: 1.25rem 1.25rem .5rem; background: var(--wash); }

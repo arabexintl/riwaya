@@ -29,9 +29,7 @@ legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_31.html"
 
 **ചെറിയ പരിശ്രമങ്ങൾക്ക് ചിലപ്പോൾ വലിയ സ്വാധീനശക്തിയുണ്ടാവും.**
 
-💢 രിവായാ സംരഭം ബഹു: ശൈഖ് ഉബൈദു റഹ്മാൻ മദനി ഉദ്ഘാടനം ചെയ്യുന്നു.
 
-<a class="yt" href="https://www.youtube.com/watch?v=zSaT3JeUir0"><img src="https://i.ytimg.com/vi/zSaT3JeUir0/hqdefault.jpg" alt="രിവായ ഉദ്ഘാടനം — വീഡിയോ" loading="lazy"></a>
 
 💢 രിവായ ചാനൽ: <https://www.youtube.com/@riwayaconnect>
 
