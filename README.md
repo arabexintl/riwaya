@@ -2,7 +2,7 @@
 
 ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് മറുപടി നൽകുന്ന വെബ്സൈറ്റ്. കുല്ലിയ്യത്തുൽ ഹദീസ്, ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ.
 
-Live: https://arabexintl.github.io/riwaya/
+Live: https://arabexinternational.com/riwaya/
 
 ## പുതിയ ലേഖനം ചേർക്കാൻ
 
