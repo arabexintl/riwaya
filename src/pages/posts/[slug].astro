@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { SECTIONS, allPosts, inSection, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p, posts } }));
+}
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const { Content } = await render(post);
+const sec = SECTIONS.find((s) => s.id === post.data.section)!;
+const siblings = inSection(posts, sec.id);
+const i = siblings.findIndex((p) => p.id === post.id);
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
+const d = post.data;
+const isSeries = !!d.series;
+---
+<Base title={d.title} description={d.description ?? excerpt(post.body, 160)}>
+  <article class="article">
+    <header class="article-head">
+      <div class="crumb"><a href={url(`/#${sec.id}`)}>{sec.name}</a>{isSeries && <span>, ഭാഗം {d.part}</span>}</div>
+      <h1 data-pagefind-meta="title">{d.title}</h1>
+      <p class="meta"><time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
+    </header>
+    <div class="prose" data-pagefind-body>
+      <Content />
+    </div>
+
+    {isSeries && (
+      <nav class="series-nav" aria-label="ഈ പരമ്പരയിലെ ലേഖനങ്ങൾ">
+        <h2>{sec.name}: പരമ്പര</h2>
+        <ol class="series">
+          {siblings.map((p) => <li><a href={postUrl(p)} aria-current={p.id === post.id ? 'page' : undefined}>{p.data.title}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
+    {!isSeries && (prev || next) && (
+      <nav class="pager" aria-label={`${sec.name}: മറ്റ് ലേഖനങ്ങൾ`}>
+        {prev && <a class="prev" href={postUrl(prev)}><span>മുമ്പത്തെ ലേഖനം</span>{prev.data.title}</a>}
+        {next && <a class="next" href={postUrl(next)}><span>അടുത്ത ലേഖനം</span>{next.data.title}</a>}
+      </nav>
+    )}
+  </article>
+</Base>

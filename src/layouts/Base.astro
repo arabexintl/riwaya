@@ -1,0 +1,55 @@
+---
+import '@fontsource/noto-serif-malayalam/400.css';
+import '@fontsource/noto-serif-malayalam/600.css';
+import '@fontsource/noto-serif-malayalam/700.css';
+import '@fontsource/manjari/400.css';
+import '@fontsource/manjari/700.css';
+import '@fontsource/amiri/arabic-400.css';
+import '../styles/global.css';
+import { url, SOCIAL } from '../lib/site';
+interface Props { title?: string; description?: string; current?: string }
+const { title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ — ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ, കുല്ലിയ്യത്തുൽ ഹദീസ്.', current } = Astro.props;
+const full = title ? `${title} | രിവായ` : 'രിവായ — ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി';
+const nav = [
+  ['home', '/', 'ലേഖനങ്ങൾ'],
+  ['videos', '/videos/', 'വീഡിയോകൾ'],
+  ['about', '/about/', 'രിവായയെക്കുറിച്ച്'],
+];
+---
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content="രിവായ" />
+  <link rel="icon" type="image/png" href={url('/logo.png')} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">പ്രധാന ഭാഗത്തേക്ക്</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href={url('/')}><img src={url('/logo.png')} alt="" width="44" height="44" />രിവായ</a>
+      <nav class="nav" aria-label="പ്രധാന മെനു">
+        {nav.map(([id, href, label]) => <a href={url(href)} aria-current={current === id ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>രിവായ: കുല്ലിയ്യത്തുൽ ഹദീസ്, ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ</p>
+      <ul>
+        <li><a href={SOCIAL.youtube}>YouTube</a></li>
+        <li><a href={SOCIAL.facebook}>Facebook</a></li>
+        <li><a href={SOCIAL.whatsapp}>WhatsApp</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

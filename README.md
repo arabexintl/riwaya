@@ -1,1 +1,32 @@
-# riwaya
+# രിവായ (Riwaya)
+
+ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് മറുപടി നൽകുന്ന വെബ്സൈറ്റ്. കുല്ലിയ്യത്തുൽ ഹദീസ്, ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ.
+
+Live: https://arabexintl.github.io/riwaya/
+
+## പുതിയ ലേഖനം ചേർക്കാൻ
+
+1. `src/content/posts/` ഫോൾഡറിൽ ഒരു പുതിയ `.md` ഫയൽ ഉണ്ടാക്കുക. ഫയലിന്റെ പേര് ഇംഗ്ലീഷിൽ, ചെറിയ അക്ഷരത്തിൽ, വാക്കുകൾക്കിടയിൽ `-` (ഉദാ: `hadith-of-the-fly.md`). ഇതാണ് ലേഖനത്തിന്റെ ലിങ്ക്.
+2. ഫയലിന്റെ തുടക്കത്തിൽ ഇത് ചേർക്കുക:
+
+```yaml
+---
+title: "ലേഖനത്തിന്റെ തലക്കെട്ട് | വസ്തുതയെന്ത്?"
+pubDate: 2026-12-07
+section: "hadith-authority"
+---
+```
+
+`section` ഇവയിൽ ഒന്ന്: `hadith-authority`, `sihr`, `marriage-family`, `women`, `justice-law`, `quran-prophets`.
+സിഹ്ർ പരമ്പരയിലാണെങ്കിൽ `series: "sihr"`, `part: 4` എന്നിവ കൂടി ചേർക്കുക.
+
+3. ബാക്കി ലേഖനം Markdown-ൽ എഴുതുക. അറബി ഖണ്ഡികകൾ തനിയെ വലത്തുനിന്ന് ഇടത്തോട്ട് (Amiri ഫോണ്ടിൽ) കാണിക്കും.
+4. `main` ബ്രാഞ്ചിലേക്ക് commit ചെയ്താൽ സൈറ്റ് തനിയെ പുതുക്കപ്പെടും.
+
+എഴുത്തുകാരുടെ പേര് ലേഖനങ്ങളിൽ ചേർക്കേണ്ടതില്ല.
+
+## Developer notes
+
+Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
+`npm install`, `npm run dev`, `npm run build`.
+`scripts/legacy-redirects.json` maps old riwayanet.blogspot.com URLs to the new ones.

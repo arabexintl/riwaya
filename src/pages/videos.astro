@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import videos from '../data/videos.json';
+import { SOCIAL } from '../lib/site';
+---
+<Base title="വീഡിയോകൾ" current="videos">
+  <div class="page">
+    <h1>വീഡിയോകൾ</h1>
+    <p class="lead">രിവായ YouTube ചാനലിലെ വീഡിയോകൾ. എല്ലാ വീഡിയോകളും <a href={SOCIAL.youtube}>ചാനലിൽ</a> കാണാം.</p>
+    <div class="videos">
+      {videos.map((v: { id: string; title?: string }, n: number) => (
+        <a class="yt" href={`https://www.youtube.com/watch?v=${v.id}`}>
+          <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title || `രിവായ വീഡിയോ ${n + 1}`} loading="lazy" width="480" height="360" />
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

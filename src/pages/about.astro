@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { SOCIAL } from '../lib/site';
+const launch = (await getEntry('posts', 'riwaya-launch'))!;
+const { Content } = await render(launch);
+---
+<Base title="രിവായയെക്കുറിച്ച്" current="about">
+  <article class="article">
+    <header class="article-head">
+      <h1>രിവായയെക്കുറിച്ച്</h1>
+      <p class="meta">ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യയിലെ കുല്ലിയ്യത്തുൽ ഹദീസിന്റെ സംരംഭം. 2022 ഒക്ടോബറിൽ തുടങ്ങി.</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <div class="prose">
+      <h2>ഞങ്ങളെ പിന്തുടരാം</h2>
+      <ul>
+        <li><a href={SOCIAL.youtube}>YouTube ചാനൽ</a></li>
+        <li><a href={SOCIAL.facebook}>Facebook</a></li>
+        <li><a href={SOCIAL.whatsapp}>WhatsApp ഗ്രൂപ്പ്</a></li>
+      </ul>
+    </div>
+  </article>
+</Base>

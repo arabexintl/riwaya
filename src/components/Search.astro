@@ -1,0 +1,21 @@
+---
+import { url } from '../lib/site';
+---
+<div class="search-box" id="search"></div>
+<link href={url('/pagefind/pagefind-ui.css')} rel="stylesheet" />
+<script is:inline define:vars={{ src: url('/pagefind/pagefind-ui.js'), base: url('/') }}>
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = () => new PagefindUI({
+    element: '#search', showSubResults: true, showImages: false, baseUrl: base,
+    translations: {
+      placeholder: 'വിമർശനം തിരയുക, ഉദാ: സിഹ്ർ, ബുഖാരി, ആയിശ',
+      zero_results: '“[SEARCH_TERM]” എന്നതിന് ലേഖനങ്ങളൊന്നും കണ്ടെത്തിയില്ല',
+      many_results: '[COUNT] ലേഖനങ്ങൾ',
+      one_result: '1 ലേഖനം',
+      load_more: 'കൂടുതൽ കാണുക',
+      clear_search: 'മായ്ക്കുക'
+    }
+  });
+  document.head.appendChild(s);
+</script>
