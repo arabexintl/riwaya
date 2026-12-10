@@ -29,10 +29,4 @@ legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_31.html"
 
 **ചെറിയ പരിശ്രമങ്ങൾക്ക് ചിലപ്പോൾ വലിയ സ്വാധീനശക്തിയുണ്ടാവും.**
 
-
-
-💢 രിവായ ചാനൽ: <https://www.youtube.com/@riwayaconnect>
-
-💢 രിവായ ബ്ലോഗ്: <https://riwayanet.blogspot.com/>
-
 ربنا تقبل منا إنك أنت السميع العليم

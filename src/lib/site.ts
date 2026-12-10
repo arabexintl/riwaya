@@ -33,7 +33,7 @@ export function excerpt(body = '', n = 150) {
   return s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s;
 }
 export const SOCIAL = {
-  youtube: 'https://www.youtube.com/@riwayaconnect',
-  facebook: 'https://www.facebook.com/profile.php?id=100085717183992',
-  whatsapp: 'https://chat.whatsapp.com/GtGM6DL9dwrHPQo8ZVmWhA',
+  instagram: 'https://www.instagram.com/riwaya.blog',
+  youtube: 'https://youtube.com/@riwayaconnect',
+  whatsapp: 'https://whatsapp.com/channel/0029Vb99ClT59PwMedniZy11',
 };
