@@ -1,0 +1,90 @@
+---
+import { siWhatsapp, siFacebook } from 'simple-icons';
+interface Props { title: string; pageUrl: string; pdfUrl: string; pdfName: string; showFont?: boolean }
+const { title, pageUrl, pdfUrl, pdfName, showFont = true } = Astro.props;
+const wa = `https://wa.me/?text=${encodeURIComponent(`${title}\n${pageUrl}`)}`;
+const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+---
+<div class="article-tools" data-title={title} data-url={pageUrl} data-pdf={pdfUrl} data-pdf-name={pdfName}>
+  {showFont && (
+    <div class="fontsize" role="group" aria-label="അക്ഷര വലുപ്പം">
+      <button type="button" data-fs="-1" aria-label="അക്ഷരം ചെറുതാക്കുക" title="അക്ഷരം ചെറുതാക്കുക"><span class="a-sm">A</span>−</button>
+      <button type="button" data-fs="0" aria-label="സാധാരണ വലുപ്പം" title="സാധാരണ വലുപ്പം">A</button>
+      <button type="button" data-fs="1" aria-label="അക്ഷരം വലുതാക്കുക" title="അക്ഷരം വലുതാക്കുക"><span class="a-lg">A</span>+</button>
+    </div>
+  )}
+  <div class="share" role="group" aria-label="ഷെയർ ചെയ്യുക">
+    <button type="button" class="tool native-share" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>ഷെയർ</span>
+    </button>
+    <a class="tool icon-only" href={wa} target="_blank" rel="noopener" aria-label="WhatsApp-ൽ ഷെയർ ചെയ്യുക" title="WhatsApp" style={`--brand:#${siWhatsapp.hex}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg>
+    </a>
+    <a class="tool icon-only" href={fb} target="_blank" rel="noopener" aria-label="Facebook-ൽ ഷെയർ ചെയ്യുക" title="Facebook" style={`--brand:#${siFacebook.hex}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siFacebook.path} /></svg>
+    </a>
+    <button type="button" class="tool copy-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      <span>ലിങ്ക് കോപ്പി</span>
+    </button>
+    <a class="tool" href={pdfUrl} download={pdfName}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      <span>PDF</span>
+    </a>
+    <button type="button" class="tool share-pdf" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+      <span>PDF ഷെയർ</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const STEPS = [0.9, 1, 1.15, 1.3, 1.5];
+  const root = document.documentElement;
+  const current = () => { const v = parseFloat(getComputedStyle(root).getPropertyValue('--fs')) || 1; const i = STEPS.indexOf(v); return i < 0 ? 1 : i; };
+  const setFs = (i: number) => {
+    const v = STEPS[Math.max(0, Math.min(STEPS.length - 1, i))];
+    root.style.setProperty('--fs', String(v));
+    try { localStorage.setItem('riwaya-fs', String(v)); } catch {}
+  };
+  const flash = (el: Element, text: string) => {
+    const span = el.querySelector('span'); if (!span) return;
+    const old = span.textContent; span.textContent = text; setTimeout(() => (span.textContent = old), 2000);
+  };
+
+  document.querySelectorAll<HTMLElement>('.article-tools').forEach((box) => {
+    const { title = '', url = location.href, pdf = '', pdfName = 'riwaya.pdf' } = box.dataset;
+
+    box.querySelectorAll<HTMLButtonElement>('[data-fs]').forEach((b) =>
+      b.addEventListener('click', () => { const d = Number(b.dataset.fs); setFs(d === 0 ? 1 : current() + d); }));
+
+    const native = box.querySelector<HTMLButtonElement>('.native-share')!;
+    if (navigator.share) {
+      native.hidden = false;
+      native.addEventListener('click', () => navigator.share({ title, url }).catch(() => {}));
+    }
+
+    const copy = box.querySelector<HTMLButtonElement>('.copy-link')!;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); flash(copy, 'കോപ്പി ചെയ്തു'); }
+      catch { prompt('ലിങ്ക് കോപ്പി ചെയ്യുക', url); }
+    });
+
+    const sharePdf = box.querySelector<HTMLButtonElement>('.share-pdf')!;
+    try {
+      const probe = new File([new Blob()], 'x.pdf', { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [probe] })) {
+        sharePdf.hidden = false;
+        sharePdf.addEventListener('click', async () => {
+          try {
+            flash(sharePdf, 'തയ്യാറാക്കുന്നു…');
+            const blob = await (await fetch(pdf)).blob();
+            const file = new File([blob], pdfName, { type: 'application/pdf' });
+            await navigator.share({ files: [file], title });
+          } catch (e) { if ((e as Error).name !== 'AbortError') location.href = pdf; }
+        });
+      }
+    } catch {}
+  });
+</script>

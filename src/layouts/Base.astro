@@ -41,7 +41,7 @@ const nav = [
   <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <script is:inline>
-    try { const t = localStorage.getItem('riwaya-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = localStorage.getItem('riwaya-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const f = parseFloat(localStorage.getItem('riwaya-fs')); if (f >= 0.8 && f <= 1.6) document.documentElement.style.setProperty('--fs', String(f)); } catch (e) {}
   </script>
   <slot name="head" />
 </head>
