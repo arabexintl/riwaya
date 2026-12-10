@@ -17,7 +17,7 @@ section: "hadith-authority"
 ---
 ```
 
-`section` ഇവയിൽ ഒന്ന്: `hadith-authority`, `sihr`, `prophet`, `women`, `justice-law`, `quran-prophets`.
+`section` ഇവയിൽ ഒന്ന്: `hadith-authority`, `sihr`, `prophet`, `women`, `justice-law`, `quran`, `prophets`.
 സിഹ്ർ പരമ്പരയിലാണെങ്കിൽ `series: "sihr"`, `part: 4` എന്നിവ കൂടി ചേർക്കുക.
 
 3. ബാക്കി ലേഖനം Markdown-ൽ എഴുതുക. അറബി ഖണ്ഡികകൾ തനിയെ വലത്തുനിന്ന് ഇടത്തോട്ട് (Amiri ഫോണ്ടിൽ) കാണിക്കും.

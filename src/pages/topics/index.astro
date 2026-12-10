@@ -6,7 +6,7 @@ const posts = await allPosts();
 <Base title="വിഷയങ്ങൾ" current="topics">
   <div class="page">
     <h1>വിഷയങ്ങൾ</h1>
-    <p class="lead">എല്ലാ ലേഖനങ്ങളും ആറ് വിഷയങ്ങളായി. ഒരു വിഷയം തിരഞ്ഞെടുത്താൽ അതിലെ മുഴുവൻ ലേഖനങ്ങളും കാണാം.</p>
+    <p class="lead">എല്ലാ ലേഖനങ്ങളും {SECTIONS.length} വിഷയങ്ങളായി. ഒരു വിഷയം തിരഞ്ഞെടുത്താൽ അതിലെ മുഴുവൻ ലേഖനങ്ങളും കാണാം.</p>
     <div class="topic-grid">
       {SECTIONS.map((s) => {
         const ps = inSection(posts, s.id);

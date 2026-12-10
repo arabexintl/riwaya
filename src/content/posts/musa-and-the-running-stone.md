@@ -3,7 +3,7 @@ title: "മൂസ നബിയുടെ വസ്ത്രവും കൊണ്
 description: "പ്രവാചകൻമാരെ / സഹാബികളെ അപമാനിക്കൽ:"
 pubDate: 2023-03-07
 updatedDate: 2023-03-13
-section: "quran-prophets"
+section: "prophets"
 tags: ["bukhari", "prophets"]
 legacyUrl: "https://riwayanet.blogspot.com/2023/03/blog-post_7.html"
 ---
