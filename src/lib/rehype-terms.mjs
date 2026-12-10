@@ -1,10 +1,10 @@
 // Links the first occurrence of each glossary term in an article to the glossary,
 // with a short definition for the pop-up. Whole words only; skips links, headings,
-// code and Arabic paragraphs.
+// code, diagrams and Arabic paragraphs.
 import { TERMS } from '../data/glossary.ts';
 
 const ML = /[ഀ-ൿ‌‍]/;
-const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'script', 'style']);
+const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'script', 'style', 'svg', 'figcaption']);
 const rules = TERMS.filter((t) => t.match).map((t) => ({ t, re: new RegExp(`(?<![\\u0D00-\\u0D7F])(?:${t.match})`, 'u') }));
 
 export default function rehypeTerms({ base = '' } = {}) {

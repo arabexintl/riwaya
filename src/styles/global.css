@@ -130,6 +130,25 @@ img { max-width: 100%; height: auto; }
 .prose td, .prose th { border: 1px solid var(--rule); padding: .4em .6em; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 
+/* diagrams: inline SVG inside articles, coloured from the theme so they follow light/dark */
+.prose figure.dg { margin: 2.25em auto; max-width: 30rem; break-inside: avoid; }
+.prose figure.dg svg { display: block; width: 100%; height: auto; }
+.prose figure.dg figcaption { font-family: var(--ui); font-size: .9em; line-height: 1.6; color: var(--muted); text-align: center; margin-top: .75em; }
+.dg text { font-family: var(--ui); fill: var(--ink); }
+.dg .dg-t { font-size: 16px; font-weight: 700; }
+.dg .dg-s { font-size: 14.5px; }
+.dg .dg-d { font-size: 13px; font-weight: 700; fill: var(--gold); }
+.dg .dg-mut { fill: var(--muted); }
+.dg .dg-gold { fill: var(--gold); }
+.dg .dg-box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.dg .dg-key { fill: var(--wash); stroke: var(--lapis); }
+.dg .dg-hl { fill: var(--wash); stroke: var(--gold); }
+.dg .dg-ln { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.dg .dg-ln-g { stroke: var(--gold); }
+.dg .dg-arrowhead { fill: var(--muted); }
+.dg .dg-dot { fill: var(--paper); stroke: var(--lapis); stroke-width: 3; }
+.dg .dg-dot-end { fill: var(--gold); stroke: var(--gold); }
+
 .series-nav, .pager { margin-top: 3rem; font-family: var(--ui); }
 .series-nav { padding: 1.25rem 1.25rem .5rem; background: var(--wash); }
 .series-nav h2 { font-size: 1rem; margin: 0 0 .25rem; }
