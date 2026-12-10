@@ -49,7 +49,7 @@ const nav = [
   <a class="skip" href="#main">പ്രധാന ഭാഗത്തേക്ക്</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href={url('/')}><Logo variant="mark" width={58} alt="" />രിവായ</a>
+      <a class="brand" href={url('/')} aria-label="രിവായ: ആദ്യ പേജ്"><Logo variant="mark" width={64} alt="" /></a>
       <div class="head-right">
         <nav class="nav" aria-label="പ്രധാന മെനു">
           {nav.map(([id, href, label]) => <a href={url(href)} aria-current={current === id ? 'page' : undefined}>{label}</a>)}

@@ -59,7 +59,7 @@ img { max-width: 100%; height: auto; }
 .site-head { border-bottom: 1px solid var(--rule); }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-family: var(--ui); font-size: 1.25rem; font-weight: 700; }
-.brand .logo img { width: 58px; height: auto; }
+.brand .logo img { width: 64px; height: auto; }
 .nav { display: flex; gap: 1.25rem; font-family: var(--ui); font-size: 1rem; flex-wrap: wrap; }
 .nav a { color: var(--ink); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--lapis); }

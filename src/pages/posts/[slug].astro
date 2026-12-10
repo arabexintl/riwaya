@@ -24,7 +24,7 @@ const pdfName = `riwaya-${post.id}.pdf`;
 ---
 <Base title={d.title} description={d.description ?? excerpt(post.body, 160)}>
   <article class="article">
-    <div class="print-head" aria-hidden="true"><Logo variant="mark" width={70} alt="" /><span>രിവായ</span></div>
+    <div class="print-head" aria-hidden="true"><Logo variant="mark" width={70} alt="" /></div>
     <header class="article-head">
       <div class="crumb"><a href={url(`/topics/${sec.id}/`)}>{sec.name}</a>{isSeries && <span>, ഭാഗം {d.part}</span>}</div>
       <h1 data-pagefind-meta="title">{d.title}</h1>
