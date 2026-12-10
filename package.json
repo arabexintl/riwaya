@@ -15,6 +15,7 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "simple-icons": "^16.40.0"
   }
 }

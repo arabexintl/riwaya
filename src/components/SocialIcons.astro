@@ -1,0 +1,19 @@
+---
+import { siWhatsapp, siInstagram, siYoutube, siFacebook } from 'simple-icons';
+import { SOCIAL } from '../lib/site';
+const links = [
+  { href: SOCIAL.whatsapp, label: 'രിവായ WhatsApp ചാനൽ', icon: siWhatsapp },
+  { href: SOCIAL.instagram, label: 'രിവായ Instagram', icon: siInstagram },
+  { href: SOCIAL.youtube, label: 'രിവായ YouTube ചാനൽ', icon: siYoutube },
+  { href: SOCIAL.facebook, label: 'രിവായ Facebook', icon: siFacebook },
+];
+---
+<ul class="social">
+  {links.map((l) => (
+    <li>
+      <a href={l.href} aria-label={l.label} title={l.label} rel="noopener" target="_blank" style={`--brand:#${l.icon.hex}`}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d={l.icon.path} /></svg>
+      </a>
+    </li>
+  ))}
+</ul>

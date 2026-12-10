@@ -152,3 +152,11 @@ img { max-width: 100%; height: auto; }
 .topic-card li a:hover { color: var(--lapis); }
 .topic-card .all { font-family: var(--ui); }
 .topic-link { margin-top: 2rem; font-family: var(--ui); }
+
+/* social icons */
+.site-foot .wrap { align-items: center; }
+.site-foot p { margin: 0; }
+.site-foot ul.social { gap: .75rem; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; color: var(--ink); transition: color .15s, border-color .15s, background-color .15s; }
+.social svg { fill: currentColor; }
+.social a:hover, .social a:focus-visible { color: #fff; background: var(--brand); border-color: var(--brand); }
