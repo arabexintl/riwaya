@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import PostList from '../components/PostList.astro';
 import Logo from '../components/Logo.astro';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
@@ -29,24 +28,22 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
           </a>
         ))}
       </div>
+      <p class="more"><a href={url('/articles/')}>എല്ലാ {posts.length} ലേഖനങ്ങളും കാണുക</a></p>
     </section>
 
-    <div class="contents">
-      <aside class="toc-side" aria-label="വിഷയങ്ങൾ">
-        <h2>വിഷയങ്ങൾ</h2>
-        <ol>
-          {SECTIONS.map((s) => <li><a href={url(`/topics/${s.id}/`)}>{s.name} <span class="count">({inSection(posts, s.id).length})</span></a></li>)}
-        </ol>
-      </aside>
-      <div>
+    <section class="home-topics" aria-labelledby="topics-h">
+      <h2 id="topics-h">വിഷയങ്ങൾ</h2>
+      <ul class="topic-tiles">
         {SECTIONS.map((s) => (
-          <section class="section" id={s.id} aria-labelledby={`${s.id}-h`}>
-            <h2 id={`${s.id}-h`}><a href={url(`/topics/${s.id}/`)}>{s.name}</a></h2>
-            <p class="blurb">{s.blurb}</p>
-            <PostList posts={inSection(posts, s.id)} series={'series' in s && !!s.series} />
-          </section>
+          <li>
+            <a href={url(`/topics/${s.id}/`)}>
+              <span class="name">{s.name}</span>
+              <span class="count">{inSection(posts, s.id).length} ലേഖനങ്ങൾ</span>
+              <span class="blurb">{s.blurb}</span>
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   </div>
 </Base>

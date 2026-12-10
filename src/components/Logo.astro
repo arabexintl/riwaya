@@ -2,10 +2,9 @@
 import { url } from '../lib/site';
 interface Props { variant?: 'logo' | 'mark'; width: number; class?: string; alt?: string }
 const { variant = 'logo', width, class: cls, alt = 'രിവായ' } = Astro.props;
-const ratio = variant === 'logo' ? 509 / 520 : 200 / 240;
-const height = Math.round(width * ratio);
+const height = Math.round(width * (variant === 'logo' ? 509 / 520 : 200 / 240));
 ---
-<picture class={cls}>
-  <source srcset={url(`/brand/${variant}-dark.png`)} media="(prefers-color-scheme: dark)" />
-  <img src={url(`/brand/${variant}-light.png`)} alt={alt} width={width} height={height} />
-</picture>
+<span class:list={['logo', cls]}>
+  <img class="on-light" src={url(`/brand/${variant}-light.png`)} alt={alt} width={width} height={height} />
+  <img class="on-dark" src={url(`/brand/${variant}-dark.png`)} alt={alt} width={width} height={height} loading="lazy" />
+</span>

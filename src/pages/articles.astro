@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { SECTIONS, allPosts, inSection, url } from '../lib/site';
+const posts = await allPosts();
+---
+<Base title="എല്ലാ ലേഖനങ്ങളും" current="articles">
+  <div class="wrap">
+    <header class="list-head">
+      <h1>എല്ലാ ലേഖനങ്ങളും</h1>
+      <p class="lead">{posts.length} ലേഖനങ്ങൾ, വിഷയം തിരിച്ച്.</p>
+    </header>
+    <div class="contents">
+      <aside class="toc-side" aria-label="വിഷയങ്ങൾ">
+        <h2>വിഷയങ്ങൾ</h2>
+        <ol>
+          {SECTIONS.map((s) => <li><a href={`#${s.id}`}><bdi>{s.name}</bdi> <span class="count">({inSection(posts, s.id).length})</span></a></li>)}
+        </ol>
+      </aside>
+      <div>
+        {SECTIONS.map((s) => (
+          <section class="section" id={s.id} aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}><a href={url(`/topics/${s.id}/`)}>{s.name}</a></h2>
+            <p class="blurb">{s.blurb}</p>
+            <PostList posts={inSection(posts, s.id)} series={'series' in s && !!s.series} />
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
