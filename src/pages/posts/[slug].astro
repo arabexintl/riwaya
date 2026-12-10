@@ -4,7 +4,6 @@ import { render } from 'astro:content';
 import ArticleTools from '../../components/ArticleTools.astro';
 import Logo from '../../components/Logo.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
-import TermPopover from '../../components/TermPopover.astro';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -51,5 +50,4 @@ const pdfName = `riwaya-${post.id}.pdf`;
     <RelatedPosts post={post} posts={posts} />
     <p class="topic-link"><a href={url(`/topics/${sec.id}/`)}>{sec.name}: എല്ലാ ലേഖനങ്ങളും</a></p>
   </article>
-  <TermPopover />
 </Base>

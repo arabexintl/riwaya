@@ -2,8 +2,7 @@
 // Based on the Riwaya Hadith Workshop slides (Mustalah al-Hadith, Da'if Hadith sessions)
 // and the books they cite: تيسير مصطلح الحديث، مقدمة ابن الصلاح، نزهة النظر.
 //
-// To add a term: add an entry to TERMS. `match` is an optional regular expression (as a string)
-// for finding the term inside articles; only the first occurrence in each article is linked.
+// To add a term: add an entry to TERMS.
 
 export type Term = {
   id: string;
@@ -16,7 +15,6 @@ export type Term = {
   points?: string[];     // conditions / types
   example?: string;      // Arabic example text
   see?: string[];        // related term ids
-  match?: string;        // regex for auto-linking inside articles
   review?: boolean;      // true = not taken from the workshop slides; needs scholarly review
 };
 
@@ -45,7 +43,6 @@ export const TERMS: Term[] = [
     short: 'നബി ﷺ യുടെ വാക്കുകളും പ്രവൃത്തികളും അംഗീകാരങ്ങളും ഉൾക്കൊള്ളുന്ന ചര്യ. ഹദീസ് പണ്ഡിതന്മാർ ഹദീസിന്റെ പര്യായമായി ഉപയോഗിക്കുന്നു.',
     body: ['ഹദീസ് പണ്ഡിതന്മാരുടെ സാങ്കേതിക ഭാഷയിൽ ‘സുന്നത്ത്’ എന്നത് ഹദീസിന്റെ അതേ അർത്ഥത്തിലാണ് മിക്കപ്പോഴും ഉപയോഗിക്കുന്നത്: നബി ﷺ യിൽ നിന്ന് വന്ന വാക്ക്, പ്രവൃത്തി, മൗനാനുവാദം, ഗുണവിശേഷണങ്ങൾ.'],
     see: ['hadith'],
-    match: 'സുന്നത്ത്',
   },
   {
     id: 'khabar', name: 'ഖബർ', ar: 'الخبر', group: 'basics',
@@ -77,7 +74,6 @@ export const TERMS: Term[] = [
       'ഉദാഹരണത്തിന് ഇമാം ബുഖാരി പറയുന്നു: ‘ഇംറാൻ ബ്നു മൈസറ ഞങ്ങളോട് പറഞ്ഞു, അബ്ദുൽ വാരിസ് ഞങ്ങളോട് പറഞ്ഞു, അബുത്തയ്യാഹിൽ നിന്ന്, അനസിൽ നിന്ന്…’. ഈ പേരുകളുടെ ശൃംഖലയാണ് സനദ്.',
     ],
     see: ['matn', 'rawi'],
-    match: 'സനദ(?:്|ിൽ|ോട|ിന്റ|ും)',
   },
   {
     id: 'matn', name: 'മത്ൻ', ar: 'المتن', group: 'basics',
@@ -85,18 +81,15 @@ export const TERMS: Term[] = [
     def_ar: 'ما ينتهي إليه السند من ألفاظ الحديث الدالة على معانيها.',
     body: ['ഭാഷാപരമായ അർത്ഥം: ‘ഉയർന്നുനിൽക്കുന്നത്’ (ما صلب وارتفع من الأرض).'],
     see: ['sanad'],
-    match: "മത്'?ന(?:ിന|്)",
   },
   {
     id: 'rawi', name: 'റാവി', ar: 'الراوي', group: 'basics', review: true,
     short: 'ഹദീസ് നിവേദനം ചെയ്യുന്ന (റിപ്പോർട്ട് ചെയ്യുന്ന) വ്യക്തി. സനദിലെ ഓരോ കണ്ണിയും ഒരു റാവിയാണ്.',
     see: ['sanad', 'adalah', 'dabt', 'thiqah'],
-    match: 'റാവി',
   },
   {
     id: 'muhaddith', name: 'മുഹദ്ദിസ്', ar: 'المحدِّث', group: 'basics', review: true,
     short: 'ഹദീസുകൾ പഠിക്കുകയും നിവേദനം ചെയ്യുകയും അവയുടെ സനദും മത്നും പരിശോധിക്കുകയും ചെയ്യുന്ന ഹദീസ് പണ്ഡിതൻ.',
-    match: 'മുഹദ്ദിസ',
   },
   {
     id: 'mustalah', name: 'മുസ്ത്വലഹുൽ ഹദീസ്', ar: 'مصطلح الحديث', group: 'basics',
@@ -160,7 +153,6 @@ export const TERMS: Term[] = [
       'ഗൗരവമായ ഇല്ലത്ത് ഇല്ലാതിരിക്കുക (انتفاء العلة).',
     ],
     see: ['hasan', 'daif', 'adalah', 'dabt', 'shadh', 'illah'],
-    match: 'സ്വഹീഹ്(?= ആണ| എന്ന)|സ്വഹീഹായ(?= (?:പ്രസ്തുത )?ഹദീ)|സ്വഹീഹാണ',
   },
   {
     id: 'hasan', name: 'ഹസൻ', ar: 'الحسن', group: 'grade',
@@ -168,7 +160,6 @@ export const TERMS: Term[] = [
     def_ar: 'ما رواه عدلٌ خفيفُ الضبط بسندٍ متصل، وسَلِم من الشذوذ والعلة القادحة.',
     body: ['സ്വഹീഹും ഹസനും തമ്മിലുള്ള വ്യത്യാസം റാവിയുടെ ളബ്ത്വിൽ മാത്രമാണ്: സ്വഹീഹിൽ ‘പൂർണ്ണ ളബ്ത്വ്’ (تام الضبط), ഹസനിൽ ‘കുറഞ്ഞ ളബ്ത്വ്’ (خفيف الضبط).'],
     see: ['sahih', 'dabt'],
-    match: 'ഹസൻ(?= എന്ന)',
   },
   {
     id: 'daif', name: 'ദഈഫ് (ദുർബല ഹദീസ്)', ar: 'الضعيف', group: 'grade',
@@ -182,7 +173,6 @@ export const TERMS: Term[] = [
       'ഫദാഇലുൽ അഅ്മാലിൽ (കർമ്മങ്ങളുടെ ശ്രേഷ്ഠതകളിൽ) ദുർബല ഹദീസ് പരിഗണിക്കുന്നവർ വെച്ച നിബന്ധനകൾ: (1) ദൗർബല്യം കഠിനമാവരുത്. (2) അതിന് (സ്ഥിരപ്പെട്ട) അടിസ്ഥാനം ഉണ്ടാവണം. (3) നബി ﷺ അത് പറഞ്ഞതാണെന്ന് വിശ്വസിക്കരുത്.',
     ],
     see: ['muallaq', 'mursal', 'muadal', 'mawdu', 'matruk', 'munkar'],
-    match: '(?:ദുർബല|ദു൪ബല)(?=മായ ഒരു ഹദീ|മാണെന്ന്|വുമാണ്| ഹദീ)',
   },
 
   // ── സ്വഹീഹിന്റെ നിബന്ധനകളിലെ പദങ്ങൾ ─────────────
@@ -233,7 +223,6 @@ export const TERMS: Term[] = [
     short: 'സ്വഹാബിയെ പരാമർശിക്കാതെ ഒരു താബിഈ നേരിട്ട് നബി ﷺ യിലേക്ക് ചേർത്തുപറയുന്ന ഹദീസ്.',
     def_ar: 'ما سقط من آخر إسناده مَن بعد التابعي.',
     see: ['daif'],
-    match: 'മുർസ(?:ലായി|ൽ)',
   },
   {
     id: 'muadal', name: 'മുഅ്ദൽ', ar: 'المعضل', group: 'weak', review: true,
@@ -260,7 +249,6 @@ export const TERMS: Term[] = [
     def_ar: 'ما رواه الضعيف مخالفًا لما رواه الثقة.',
     body: ['ശാദ്ദിൽ എതിരാവുന്നത് വിശ്വസ്തനായ റാവിയാണ്; മുൻകറിൽ ദുർബലനായ റാവിയാണ്.'],
     see: ['shadh', 'daif'],
-    match: 'മുൻകർ(?= ആ| അ)',
   },
 ];
 

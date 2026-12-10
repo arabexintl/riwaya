@@ -302,16 +302,6 @@ img { max-width: 100%; height: auto; }
 .related .q { font-weight: 700; line-height: 1.55; font-size: 1.05rem; }
 .related .ex { color: var(--muted); font-size: .93rem; line-height: 1.7; }
 
-/* glossary terms inside articles */
-.prose a.term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: help; }
-.prose a.term:hover, .prose a.term[aria-expanded="true"] { color: var(--lapis); text-decoration-style: solid; }
-.term-pop { position: absolute; z-index: 50; padding: 1rem 1.1rem .9rem; background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: 6px; box-shadow: 0 10px 30px rgba(20, 14, 22, .18); font-family: var(--ui); }
-.term-pop[hidden] { display: none; }
-.term-pop-name { margin: 0 2rem .35rem 0; font-family: var(--read); font-weight: 700; font-size: 1.1rem; line-height: 1.5; }
-.term-pop-def { margin: 0 0 .6rem; line-height: 1.75; font-size: .98rem; }
-.term-pop-close { position: absolute; top: .4rem; right: .4rem; width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; border-radius: 50%; }
-.term-pop-close:hover { background: var(--wash); color: var(--ink); }
-
 /* glossary page */
 .glossary .g-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem 2rem; padding: 1.25rem 0 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 1rem; font-family: var(--ui); }
 .g-index h2 { font-size: .95rem; font-weight: 400; color: var(--muted); margin: 0 0 .4rem; }
@@ -337,4 +327,4 @@ img { max-width: 100%; height: auto; }
 .g-sources h2 { font-size: 1rem; font-weight: 400; color: var(--muted); }
 .g-sources ul { list-style: none; padding: 0; margin: 0; }
 .g-sources li { font-family: var(--ar); font-size: 1.15rem; text-align: right; }
-@media print { .prose a.term { text-decoration: none; } .term-pop, .related { display: none !important; } }
+@media print { .related { display: none !important; } }
