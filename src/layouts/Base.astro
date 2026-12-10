@@ -8,8 +8,9 @@ import '@fontsource/amiri/arabic-400.css';
 import '../styles/global.css';
 import { url } from '../lib/site';
 import SocialIcons from '../components/SocialIcons.astro';
+import Logo from '../components/Logo.astro';
 interface Props { title?: string; description?: string; current?: string }
-const { title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ — ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ, കുല്ലിയ്യത്തുൽ ഹദീസ്.', current } = Astro.props;
+const { title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ.', current } = Astro.props;
 const full = title ? `${title} | രിവായ` : 'രിവായ — ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി';
 const nav = [
   ['home', '/', 'ലേഖനങ്ങൾ'],
@@ -27,7 +28,17 @@ const nav = [
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
   <meta property="og:site_name" content="രിവായ" />
-  <link rel="icon" type="image/png" href={url('/logo.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:image" content={new URL(url('/brand/og.jpg'), Astro.site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#241f27" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon.png')} />
+  <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <slot name="head" />
 </head>
@@ -35,7 +46,7 @@ const nav = [
   <a class="skip" href="#main">പ്രധാന ഭാഗത്തേക്ക്</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href={url('/')}><img src={url('/logo.png')} alt="" width="44" height="44" />രിവായ</a>
+      <a class="brand" href={url('/')}><Logo variant="mark" width={58} alt="" />രിവായ</a>
       <nav class="nav" aria-label="പ്രധാന മെനു">
         {nav.map(([id, href, label]) => <a href={url(href)} aria-current={current === id ? 'page' : undefined}>{label}</a>)}
       </nav>
@@ -44,7 +55,7 @@ const nav = [
   <main id="main"><slot /></main>
   <footer class="site-foot">
     <div class="wrap">
-      <p>രിവായ: കുല്ലിയ്യത്തുൽ ഹദീസ്, ജാമിഅ അൽ ഹിന്ദ് അൽ ഇസ്‌ലാമിയ്യ</p>
+      <a class="foot-mark" href={url('/')} aria-label="രിവായ: ആദ്യ പേജ്"><Logo variant="mark" width={64} alt="" /></a>
       <SocialIcons />
     </div>
   </footer>
