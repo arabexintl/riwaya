@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import ArticleTools from '../../components/ArticleTools.astro';
 import Logo from '../../components/Logo.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import TermPopover from '../../components/TermPopover.astro';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -13,9 +15,6 @@ const { post, posts } = Astro.props as { post: Post; posts: Post[] };
 const { Content } = await render(post);
 const sec = SECTIONS.find((s) => s.id === post.data.section)!;
 const siblings = inSection(posts, sec.id);
-const i = siblings.findIndex((p) => p.id === post.id);
-const prev = siblings[i - 1];
-const next = siblings[i + 1];
 const d = post.data;
 const isSeries = !!d.series;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -49,14 +48,8 @@ const pdfName = `riwaya-${post.id}.pdf`;
       </nav>
     )}
 
-    {!isSeries && (prev || next) && (
-      <>
-      <nav class="pager" aria-label={`${sec.name}: മറ്റ് ലേഖനങ്ങൾ`}>
-        {prev && <a class="prev" href={postUrl(prev)}><span>മുമ്പത്തെ ലേഖനം</span>{prev.data.title}</a>}
-        {next && <a class="next" href={postUrl(next)}><span>അടുത്ത ലേഖനം</span>{next.data.title}</a>}
-      </nav>
-      </>
-    )}
+    <RelatedPosts post={post} posts={posts} />
     <p class="topic-link"><a href={url(`/topics/${sec.id}/`)}>{sec.name}: എല്ലാ ലേഖനങ്ങളും</a></p>
   </article>
+  <TermPopover />
 </Base>

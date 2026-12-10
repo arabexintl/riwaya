@@ -1,0 +1,35 @@
+---
+import { SECTIONS, postUrl, mlDate, excerpt, type Post } from '../lib/site';
+interface Props { post: Post; posts: Post[]; limit?: number }
+const { post, posts, limit = 3 } = Astro.props;
+
+// Same topic first, then shared tags, newest first. Parts of the same series are
+// already listed in the series box, so they are left out here.
+const tags = new Set(post.data.tags);
+const scored = posts
+  .filter((p) => p.id !== post.id && !(post.data.series && p.data.series === post.data.series))
+  .map((p) => ({
+    p,
+    score: (p.data.section === post.data.section ? 3 : 0) + p.data.tags.filter((t) => tags.has(t)).length,
+  }))
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf());
+const related = scored.slice(0, limit).map((s) => s.p);
+const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
+---
+{related.length > 0 && (
+  <section class="related" aria-labelledby="related-h">
+    <h2 id="related-h">ബന്ധപ്പെട്ട ലേഖനങ്ങൾ</h2>
+    <ul>
+      {related.map((p) => (
+        <li>
+          <a href={postUrl(p)}>
+            <span class="sec">{secName[p.data.section]}</span>
+            <span class="q">{p.data.title}</span>
+            <span class="ex">{p.data.description ?? excerpt(p.body, 110)}</span>
+            <time datetime={p.data.pubDate.toISOString()}>{mlDate(p.data.pubDate)}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

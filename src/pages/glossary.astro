@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { GROUPS, TERMS, termById } from '../data/glossary';
+---
+<Base title="ഹദീസ് പദങ്ങൾ" description="ഹദീസ് വിജ്ഞാനത്തിലെ സാങ്കേതിക പദങ്ങളും അവയുടെ വിശദീകരണവും." current="glossary">
+  <div class="page glossary">
+    <h1>ഹദീസ് പദങ്ങൾ</h1>
+    <p class="lead">രിവായ ലേഖനങ്ങളിൽ വരുന്ന ഹദീസ് വിജ്ഞാനത്തിലെ (മുസ്ത്വലഹുൽ ഹദീസ്) സാങ്കേതിക പദങ്ങളും അവയുടെ വിശദീകരണവും. ലേഖനങ്ങളിൽ കുത്തുവരയിട്ട പദങ്ങളിൽ തൊട്ടാൽ ചുരുക്കം കാണാം.</p>
+
+    <nav class="g-index" aria-label="പദങ്ങൾ">
+      {GROUPS.map((g) => (
+        <div class="g-index-group">
+          <h2>{g.name}</h2>
+          <ul>{TERMS.filter((t) => t.group === g.id).map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+
+    {GROUPS.map((g) => (
+      <section class="g-group" aria-labelledby={`g-${g.id}`}>
+        <h2 id={`g-${g.id}`}>{g.name}</h2>
+        {TERMS.filter((t) => t.group === g.id).map((t) => (
+          <article class="g-term" id={t.id}>
+            <header>
+              <h3>{t.name}</h3>
+              <span class="g-ar" lang="ar" dir="rtl">{t.ar}</span>
+            </header>
+            <p class="g-short">{t.short}</p>
+            {t.def_ar && <p class="g-def-ar" lang="ar" dir="rtl">{t.def_ar}</p>}
+            {t.body?.map((b) => <p>{b}</p>)}
+            {t.points && (t.id === 'sahih' || t.id === 'mutawatir'
+              ? <ol class="g-points">{t.points.map((p) => <li>{p}</li>)}</ol>
+              : <ul class="g-points">{t.points.map((p) => <li>{p}</li>)}</ul>)}
+            {t.example && <p class="g-example"><span>ഉദാഹരണം</span><q lang="ar" dir="rtl">{t.example}</q></p>}
+            {t.see && (
+              <p class="g-see"><span>ബന്ധപ്പെട്ട പദങ്ങൾ:</span> {t.see.filter((s) => termById[s]).map((s) => <a href={`#${s}`}>{termById[s].name}</a>)}</p>
+            )}
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <section class="g-sources" aria-labelledby="g-src">
+      <h2 id="g-src">അവലംബം</h2>
+      <ul>
+        <li lang="ar" dir="rtl">تيسير مصطلح الحديث — د. محمود الطحان</li>
+        <li lang="ar" dir="rtl">تيسير علوم الحديث — عمرو عبد المنعم</li>
+        <li lang="ar" dir="rtl">مصطلح الحديث — ابن عثيمين رحمه الله</li>
+        <li lang="ar" dir="rtl">نزهة النظر في توضيح نخبة الفكر — ابن حجر رحمه الله</li>
+        <li lang="ar" dir="rtl">مقدمة ابن الصلاح</li>
+      </ul>
+    </section>
+  </div>
+</Base>

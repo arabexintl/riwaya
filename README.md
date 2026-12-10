@@ -30,3 +30,7 @@ section: "hadith-authority"
 Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 `npm install`, `npm run dev`, `npm run build`.
 `scripts/legacy-redirects.json` maps old riwayanet.blogspot.com URLs to the new ones.
+
+## ഹദീസ് പദങ്ങൾ (glossary)
+
+പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്. ഓരോ പദത്തിനും `match` കൊടുത്താൽ, ലേഖനങ്ങളിൽ ആ പദം ആദ്യം വരുന്നിടത്ത് തനിയെ ലിങ്ക് ആവും (തൊട്ടാൽ ചുരുക്കം കാണിക്കും). `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
