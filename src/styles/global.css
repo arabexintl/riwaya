@@ -366,3 +366,12 @@ img { max-width: 100%; height: auto; }
 .search-hint { font-family: var(--ui); font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
 .mg-keys { display: none !important; }
 @media print { .toc { display: none; } }
+
+/* Back to top */
+.to-top { position: fixed; inset-inline-end: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 20; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface); color: var(--lapis); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top:hover { border-color: var(--lapis); }
+.to-top:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+@media print { .to-top { display: none !important; } }

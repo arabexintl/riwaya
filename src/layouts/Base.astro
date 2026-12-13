@@ -86,5 +86,21 @@ const nav = [
       });
     })();
   </script>
+  <button type="button" class="to-top" aria-label="മുകളിലേക്ക് പോകുക" title="മുകളിലേക്ക്" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <script is:inline>
+    (() => {
+      const b = document.querySelector('.to-top');
+      if (!b) return;
+      b.hidden = false;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const on = () => b.classList.toggle('show', scrollY > innerHeight * 1.5);
+      addEventListener('scroll', on, { passive: true }); on();
+      b.addEventListener('click', () => {
+        scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
 </body>
 </html>
