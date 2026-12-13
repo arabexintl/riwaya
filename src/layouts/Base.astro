@@ -9,8 +9,8 @@ import '../styles/global.css';
 import { url } from '../lib/site';
 import SocialIcons from '../components/SocialIcons.astro';
 import Logo from '../components/Logo.astro';
-interface Props { title?: string; description?: string; current?: string }
-const { title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ.', current } = Astro.props;
+interface Props { title?: string; description?: string; current?: string; type?: 'website' | 'article' }
+const { type = 'website', title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ.', current } = Astro.props;
 const full = title ? `${title} | രിവായ` : 'രിവായ — ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി';
 const nav = [
   ['articles', '/articles/', 'ലേഖനങ്ങൾ'],
@@ -29,7 +29,7 @@ const nav = [
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
   <meta property="og:site_name" content="രിവായ" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:image" content={new URL(url('/brand/og.jpg'), Astro.site)} />
   <meta property="og:image:width" content="1200" />
@@ -40,6 +40,8 @@ const nav = [
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon.png')} />
   <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+  <link rel="alternate" type="application/rss+xml" title="രിവായ" href={url('/rss.xml')} />
+  <link rel="sitemap" href={url('/sitemap-index.xml')} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <script is:inline>
     try { const t = localStorage.getItem('riwaya-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const f = parseFloat(localStorage.getItem('riwaya-fs')); if (f >= 0.8 && f <= 1.6) document.documentElement.style.setProperty('--fs', String(f)); } catch (e) {}

@@ -19,8 +19,18 @@ const isSeries = !!d.series;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const pdfUrl = url(`/pdf/${post.id}.pdf`);
 const pdfName = `riwaya-${post.id}.pdf`;
+const org = { '@type': 'Organization', name: 'രിവായ', url: new URL('/', Astro.site).href, logo: new URL('/brand/icon-512.png', Astro.site).href };
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: d.title, description: d.description ?? excerpt(post.body, 160),
+  datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  inLanguage: 'ml', mainEntityOfPage: pageUrl, url: pageUrl,
+  image: new URL('/brand/og.jpg', Astro.site).href, author: org, publisher: org,
+};
 ---
-<Base title={d.title} description={d.description ?? excerpt(post.body, 160)}>
+<Base title={d.title} description={d.description ?? excerpt(post.body, 160)} type="article">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
+  <meta property="article:published_time" content={d.pubDate.toISOString()} slot="head" />
   <article class="article">
     <div class="print-head" aria-hidden="true"><Logo variant="mark" width={70} alt="" /></div>
     <header class="article-head">
