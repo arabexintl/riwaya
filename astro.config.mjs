@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import rehypeArabic from './src/lib/rehype-arabic.mjs';
 
 export default defineConfig({
-  site: 'https://arabexinternational.com',
-  base: '/riwaya',
+  site: 'https://riwaya.blog',
+  base: '/',
   trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypeArabic] },
 });
