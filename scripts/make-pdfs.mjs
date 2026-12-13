@@ -1,11 +1,11 @@
 // Builds one PDF per article from the built site (dist/), using headless Chromium.
-// Output: dist/pdf/<slug>.pdf  (served at /riwaya/pdf/<slug>.pdf)
+// Output: dist/pdf/<slug>.pdf  (served at /pdf/<slug>.pdf)
 import { createServer } from 'node:http';
 import { readFile, readdir, mkdir, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 
-const DIST = 'dist', BASE = '/riwaya', SITE = 'arabexinternational.com/riwaya';
+const DIST = 'dist', BASE = '', SITE = 'riwaya.blog';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
