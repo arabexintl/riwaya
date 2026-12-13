@@ -16,6 +16,8 @@ const posts = defineCollection({
     part: z.number().optional(),
     legacyUrl: z.string().optional(),
     draft: z.boolean().default(false),
+    // Built at its link but left out of lists, search, RSS and the sitemap (a private preview).
+    unlisted: z.boolean().default(false),
   }),
 });
 export const collections = { posts };

@@ -15,9 +15,23 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (p: string) => `${base}${p}`;
 export const postUrl = (p: Post) => url(`/posts/${p.id}/`);
 
-export async function allPosts() {
+// Named article series that run across a section. Their pages show the series name
+// and a numbered list of all its articles, with no part numbers in titles.
+export const SERIES: Record<string, string> = {
+  'hadith-codification': 'ഹദീഥ് ക്രോഡീകരണം: ചരിത്രവും നാൾവഴികളും',
+};
+
+// Every page that gets built, unlisted previews included.
+export async function allPages() {
   const ps = await getCollection('posts', (p) => !p.data.draft && p.data.section !== 'about');
   return ps.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+// What readers see in lists, search, RSS and related articles: unlisted previews left out.
+export async function allPosts() {
+  return (await allPages()).filter((p) => !p.data.unlisted);
+}
+export function inSeries(posts: Post[], series: string) {
+  return posts.filter((p) => p.data.series === series).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
 }
 export function inSection(posts: Post[], id: string) {
   const s = posts.filter((p) => p.data.section === id);
