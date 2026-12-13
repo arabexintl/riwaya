@@ -11,11 +11,12 @@ import { GROUPS, TERMS, termById } from '../data/glossary';
       {GROUPS.map((g) => (
         <div class="g-index-group">
           <h2>{g.name}</h2>
-          <ul>{TERMS.filter((t) => t.group === g.id).map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}</ul>
+          <ul>{TERMS.filter((t) => t.group === g.id).map((t) => <li><a href={`#${t.id}`} data-term={t.id}>{t.name}</a></li>)}</ul>
         </div>
       ))}
     </nav>
 
+    <div class="g-entries">
     {GROUPS.map((g) => (
       <section class="g-group" aria-labelledby={`g-${g.id}`}>
         <h2 id={`g-${g.id}`}>{g.name}</h2>
@@ -39,6 +40,15 @@ import { GROUPS, TERMS, termById } from '../data/glossary';
         ))}
       </section>
     ))}
+    </div>
+
+    <dialog class="g-dialog" aria-labelledby="g-dialog-title">
+      <div class="g-dialog-bar">
+        <span id="g-dialog-title" class="g-dialog-group"></span>
+        <button type="button" class="g-dialog-close" aria-label="അടയ്ക്കുക">×</button>
+      </div>
+      <div class="g-dialog-body"></div>
+    </dialog>
 
     <section class="g-sources" aria-labelledby="g-src">
       <h2 id="g-src">അവലംബം</h2>
@@ -51,4 +61,37 @@ import { GROUPS, TERMS, termById } from '../data/glossary';
       </ul>
     </section>
   </div>
+  <script>
+    // With JavaScript the page shows only the term buttons; each opens its entry in a pop-up.
+    // Without it, the full list below stays visible and the buttons jump to it.
+    const root = document.querySelector<HTMLElement>('.glossary')!;
+    const dlg = root.querySelector<HTMLDialogElement>('.g-dialog')!;
+    const body = dlg.querySelector<HTMLElement>('.g-dialog-body')!;
+    const groupEl = dlg.querySelector<HTMLElement>('.g-dialog-group')!;
+    root.classList.add('g-js');
+
+    const open = (id: string, push = true) => {
+      const entry = document.getElementById(id);
+      if (!entry || !entry.classList.contains('g-term')) return;
+      const clone = entry.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('id');
+      body.replaceChildren(clone);
+      groupEl.textContent = entry.closest('.g-group')?.querySelector('h2')?.textContent ?? '';
+      body.scrollTop = 0;
+      if (!dlg.open) dlg.showModal();
+      if (push) history.replaceState(null, '', `#${id}`);
+    };
+    const close = () => { dlg.close(); };
+    dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname));
+
+    root.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href')!.slice(1);
+      if (document.getElementById(id)?.classList.contains('g-term')) { e.preventDefault(); open(id); }
+    });
+    dlg.querySelector('.g-dialog-close')!.addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });   // tap outside the card
+    if (location.hash) open(location.hash.slice(1), false);
+  </script>
 </Base>
