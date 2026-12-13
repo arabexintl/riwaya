@@ -18,7 +18,7 @@ export const postUrl = (p: Post) => url(`/posts/${p.id}/`);
 // Named article series that run across a section. Their pages show the series name
 // and a numbered list of all its articles, with no part numbers in titles.
 export const SERIES: Record<string, string> = {
-  'hadith-codification': 'ഹദീഥ് ക്രോഡീകരണം: ചരിത്രവും നാൾവഴികളും',
+  'hadith-codification': 'ഹദീസ് ക്രോഡീകരണ ചരിത്രം',
 };
 
 // Every page that gets built, unlisted previews included.
