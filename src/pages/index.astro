@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import Logo from '../components/Logo.astro';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
 const latest = posts.slice(0, 3);
@@ -10,7 +9,6 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
 <Base current="home">
   <div class="wrap">
     <section class="hero">
-      <Logo class="hero-mark" width={240} alt="الرواية Riwaya" />
       <div>
         <h1>ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ</h1>
         <Search />
