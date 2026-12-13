@@ -31,6 +31,6 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 `npm install`, `npm run dev`, `npm run build`.
 `scripts/legacy-redirects.json` maps old riwayanet.blogspot.com URLs to the new ones.
 
-## ഹദീസ് പദങ്ങൾ (glossary)
+## മുസ്ത്വലഹാത് (glossary)
 
-പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്; അവ "ഹദീസ് പദങ്ങൾ" പേജിൽ മാത്രമാണ് കാണിക്കുന്നത്. `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
+പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്; അവ "മുസ്ത്വലഹാത്" പേജിൽ മാത്രമാണ് കാണിക്കുന്നത്. `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
