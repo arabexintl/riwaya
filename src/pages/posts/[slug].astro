@@ -36,7 +36,7 @@ const jsonld = {
 <Base title={d.title} description={d.description ?? excerpt(post.body, 160)} type="article">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
   <meta property="article:published_time" content={d.pubDate.toISOString()} slot="head" />
-  <article class="article">
+  <article class={`article${showToc ? ' has-toc' : ''}`}>
     <div class="print-head" aria-hidden="true"><Logo variant="mark" width={70} alt="" /></div>
     <header class="article-head">
       <div class="crumb"><a href={url(`/topics/${sec.id}/`)}>{sec.name}</a>{isSeries && <span>, ഭാഗം {d.part}</span>}</div>
@@ -53,7 +53,7 @@ const jsonld = {
       </aside>
     )}
     {showToc && (
-      <details class="toc">
+      <details class="toc" data-toc>
         <summary>ഉള്ളടക്കം</summary>
         <ol>
           {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
