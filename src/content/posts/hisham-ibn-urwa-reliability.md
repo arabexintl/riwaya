@@ -3,7 +3,7 @@ title: "ഹിശാം ഇബ്നു ഉർവ (റ) ദുർബലനാണ
 description: "‘ഹിശാം ഇബ്നു ഉർവ (റ) ദുർബലനായ റിപ്പോർട്ടറാണ്; അതുകൊണ്ട് സിഹ്റിന്റെ ഹദീസ് ദുർബലമാണ്’ എന്ന ആരോപണത്തിന് മറുപടി."
 pubDate: 2025-02-06
 updatedDate: 2025-02-06
-section: "hadith-authority"
+section: "sihr"
 tags: ["sihr", "rijal"]
 legacyUrl: "https://riwayanet.blogspot.com/2023/04/blog-post.html"
 ---
