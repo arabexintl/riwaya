@@ -1,13 +1,33 @@
 ---
 import { url } from '../lib/site';
 ---
-<div class="search-box" id="search"></div>
+<p class="search-hint">മലയാളത്തിലോ ഇംഗ്ലീഷ് അക്ഷരങ്ങളിലോ (ഉദാ: hadees, sihr) തിരയാം</p>
+<div class="search-box" id="search" data-src={url('/pagefind/pagefind-ui.js')} data-base={url('/')}></div>
 <link href={url('/pagefind/pagefind-ui.css')} rel="stylesheet" />
-<script is:inline define:vars={{ src: url('/pagefind/pagefind-ui.js'), base: url('/') }}>
+<script>
+  import { norm } from '../lib/manglish';
+  const box = document.getElementById('search')!;
+  let latin = false;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
   const s = document.createElement('script');
-  s.src = src;
-  s.onload = () => new PagefindUI({
-    element: '#search', showSubResults: true, showImages: false, baseUrl: base,
+  s.src = box.dataset.src!;
+  s.onload = () => new (window as any).PagefindUI({
+    element: '#search', showSubResults: true, showImages: false, baseUrl: box.dataset.base,
+    // Text typed in English letters is matched against the hidden Manglish keys of each article.
+    processTerm: (term: string) => {
+      latin = /[a-z]/i.test(term) && !/[ഀ-ൿ]/.test(term);
+      if (!latin) return term;
+      return term.split(/\s+/).map(norm).filter(Boolean).join(' ');
+    },
+    processResult: (r: any) => {
+      const desc = r.meta?.description ?? '';
+      if (r.meta) { delete r.meta.description; delete r.meta.author; }
+      if (latin) {
+        r.excerpt = esc(desc);
+        r.sub_results = [];
+      }
+      return r;
+    },
     translations: {
       placeholder: 'ലേഖനങ്ങളിൽ തിരയുക',
       zero_results: '“[SEARCH_TERM]” എന്നതിന് ലേഖനങ്ങളൊന്നും കണ്ടെത്തിയില്ല',

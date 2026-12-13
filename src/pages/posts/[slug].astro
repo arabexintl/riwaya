@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import ArticleTools from '../../components/ArticleTools.astro';
 import Logo from '../../components/Logo.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
+import { manglishKeys, readingMinutes } from '../../lib/manglish';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -11,11 +12,15 @@ export async function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.id }, props: { post: p, posts } }));
 }
 const { post, posts } = Astro.props as { post: Post; posts: Post[] };
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const sec = SECTIONS.find((s) => s.id === post.data.section)!;
 const siblings = inSection(posts, sec.id);
 const d = post.data;
 const isSeries = !!d.series;
+const minutes = readingMinutes(post.body ?? '');
+const toc = headings.filter((h) => h.depth <= 3);
+const showToc = toc.filter((h) => h.depth === 2).length + toc.filter((h) => h.depth === 3).length >= 5;
+const keys = manglishKeys(`${d.title} ${d.description ?? ''} ${post.body ?? ''}`);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const pdfUrl = url(`/pdf/${post.id}.pdf`);
 const pdfName = `riwaya-${post.id}.pdf`;
@@ -36,11 +41,28 @@ const jsonld = {
     <header class="article-head">
       <div class="crumb"><a href={url(`/topics/${sec.id}/`)}>{sec.name}</a>{isSeries && <span>, ഭാഗം {d.part}</span>}</div>
       <h1 data-pagefind-meta="title">{d.title}</h1>
-      <p class="meta">{d.author && <><span class="byline" data-pagefind-meta="author">{d.author}</span><span class="sep" aria-hidden="true"> · </span></>}<time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
+      {d.description && <span hidden data-pagefind-meta="description">{d.description}</span>}
+      <p class="meta">{d.author && <><span class="byline" data-pagefind-meta="author">{d.author}</span><span class="sep" aria-hidden="true"> · </span></>}<time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time><span class="sep" aria-hidden="true"> · </span><span>{minutes} മിനിറ്റ് വായന</span></p>
       <ArticleTools title={d.title} pageUrl={pageUrl} pdfUrl={pdfUrl} pdfName={pdfName} />
     </header>
+    {d.summary && (
+      <aside class="summary" aria-label="ചുരുക്കത്തിൽ">
+        <p class="summary-label">ചുരുക്കത്തിൽ</p>
+        {d.summary.claim && <p><strong>വിമർശനം:</strong> {d.summary.claim}</p>}
+        {d.summary.answer && <p><strong>മറുപടി:</strong> {d.summary.answer}</p>}
+      </aside>
+    )}
+    {showToc && (
+      <details class="toc">
+        <summary>ഉള്ളടക്കം</summary>
+        <ol>
+          {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </details>
+    )}
     <div class="prose" data-pagefind-body>
       <Content />
+      <p class="mg-keys" hidden aria-hidden="true" data-pagefind-weight="0.3">{keys}</p>
     </div>
     <p class="print-source">{pageUrl}</p>
     <section class="share-end" aria-label="ഈ ലേഖനം ഷെയർ ചെയ്യാം">

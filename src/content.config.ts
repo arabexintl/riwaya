@@ -7,6 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     author: z.string().optional(),
+    summary: z.object({ claim: z.string().optional(), answer: z.string().optional() }).optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     section: z.string(),
