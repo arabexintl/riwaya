@@ -3,6 +3,7 @@ title: "അന്യ സ്ത്രീയായ ഉമ്മു ഹറാമി
 description: "ഇമാം ബുഖാരി പ്രവാചകനെ വ്യഭിചാരിയായി ചിത്രീകരിക്കുന്നു."
 pubDate: 2022-10-29
 updatedDate: 2023-02-21
+author: "അജ്മൽ ഫൗസാൻ"
 section: "prophet"
 tags: ["bukhari", "women"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_29.html"

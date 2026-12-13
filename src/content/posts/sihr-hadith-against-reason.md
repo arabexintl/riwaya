@@ -3,6 +3,7 @@ title: "സിഹ്റിൻ്റെ ഹദീസ് ബുദ്ധിക്�
 description: "റസൂലിന് സിഹ്ർ ബാധിച്ചുവെന്ന് പറയുന്ന ഹദീസ് ബുദ്ധിക്ക് നിരക്കാത്തതാണ് ."
 pubDate: 2023-01-31
 updatedDate: 2024-01-09
+author: "സ്വാദിഖ് അലി"
 section: "sihr"
 tags: ["sihr", "reason"]
 series: "sihr"

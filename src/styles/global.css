@@ -117,6 +117,7 @@ img { max-width: 100%; height: auto; }
 .article-head .crumb a { color: var(--muted); }
 .article-head h1 { font-size: clamp(1.55rem, 3.6vw, 2.15rem); line-height: 1.55; margin: .5rem 0 .75rem; }
 .article-head .meta { font-family: var(--ui); color: var(--muted); font-size: .95rem; margin: 0; }
+.article-head .meta .byline { color: var(--ink); font-weight: 600; }
 .article-head { padding-bottom: 1.25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
 .prose { font-size: calc(1.1rem * var(--fs, 1)); line-height: 2; overflow-wrap: anywhere; }
 .prose p { margin: 0 0 1.15em; }

@@ -3,6 +3,7 @@ title: "സ്വഹീഹുൽ ബുഖാരിയിൽ നബിനിന�
 description: "ബുഖാരിയിലെ ഒരു ഹദീസ് നബിനിന്ദയാണെന്ന ശിയാ നേതാവിന്റെ ആരോപണത്തിന് മറുപടി: വിമർശനം യഥാർത്ഥത്തിൽ സൂറത്തുൽ അഹ്സാബ് 50-ലെ ഖുർആനിക വിധിക്കെതിരെയാണ്; വിവാഹത്തിന് സ്വയം സന്നദ്ധരായി വന്ന ഒരാളെയും നബി ﷺ വിവാഹം ചെയ്തിട്ടില്ല."
 pubDate: 2022-10-26
 updatedDate: 2023-02-21
+author: "അബ്ദുൽ മാലിക് സലഫി"
 section: "hadith-authority"
 tags: ["bukhari", "shia-claims", "marriage"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_26.html"

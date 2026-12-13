@@ -3,6 +3,7 @@ title: "സ്വഹീഹുല്‍ ബുഖാരി: വിമർശനങ
 description: "ആരാണ് ഇമാം ബുഖാരി, എന്താണ് സ്വഹീഹുൽ ബുഖാരി, എന്തുകൊണ്ട് അത് വിമർശിക്കപ്പെടുന്നു: ഒരു സമഗ്ര പഠനം."
 pubDate: 2022-11-02
 updatedDate: 2023-02-21
+author: "അബ്ദുൽ മാലിക് സലഫി"
 section: "hadith-authority"
 tags: ["bukhari", "hadith-authority"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/11/blog-post.html"
