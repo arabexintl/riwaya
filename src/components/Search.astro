@@ -10,7 +10,7 @@ import { url } from '../lib/site';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
   const s = document.createElement('script');
   s.src = box.dataset.src!;
-  s.onload = () => new (window as any).PagefindUI({
+  s.onload = () => { new (window as any).PagefindUI({
     element: '#search', showSubResults: true, showImages: false, baseUrl: box.dataset.base,
     // Text typed in English letters is matched against the hidden Manglish keys of each article.
     processTerm: (term: string) => {
@@ -36,5 +36,14 @@ import { url } from '../lib/site';
       clear_search: 'മായ്ക്കുക'
     }
   });
+    // Small hint right under the input, above the results.
+    const input = box.querySelector('.pagefind-ui__search-input');
+    if (input) {
+      const hint = document.createElement('p');
+      hint.className = 'search-hint';
+      hint.textContent = 'മംഗ്ലീഷിലും തിരയാം (ഉദാ: hadees, sihr)';
+      input.insertAdjacentElement('afterend', hint);
+    }
+  };
   document.head.appendChild(s);
 </script>

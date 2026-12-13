@@ -363,7 +363,7 @@ img { max-width: 100%; height: auto; }
 .summary { margin: 1.5rem 0 0; padding: 1rem 1.15rem; border-inline-start: 4px solid var(--gold); background: var(--wash); border-radius: 0 10px 10px 0; }
 .summary p { margin: .4rem 0; }
 .summary-label { font-family: var(--ui); font-weight: 700; color: var(--gold); margin-top: 0 !important; }
-.search-hint { font-family: var(--ui); font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+#search .search-hint { font-family: var(--ui); font-size: .78rem !important; color: var(--muted); margin: .45rem .3rem 0; line-height: 1.4; }
 .mg-keys { display: none !important; }
 @media print { .toc { display: none; } }
 
