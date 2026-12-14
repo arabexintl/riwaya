@@ -1,9 +1,9 @@
 // Turns bracketed source references in articles, e.g. "(ബുഖാരി: 113, അഹ്മദ്: 7389)" or
 // "(അന്നഹ്ൽ 16:64)", into a small book icon. Tapping it shows the reference in a popover
 // (script in Base.astro). The text stays in the page for search, screen readers and the PDF.
-const REF = /\(([^()\n]{2,200})\)/g;
+const REF = /\(((?:[^()\n]|\([^()\n]{1,12}\)){2,220})\)/g;
 const DIGIT = /[0-9٠-٩൦-൯]/;
-const MARK = /[:：/]|പേ\.|പേജ്|നമ്പർ/;
+const MARK = /[:：/]|പേ\.|പേജ്|നമ്പർ|ബുഖാരി|മുസ്‌?ലിം|അഹ്മദ്|അബൂ ?ദാവൂദ്|തിർമിദി|നസാഈ|ഇബ്നു മാജ|ബൈഹഖ|ദാരിമി|البخاري|مسلم|صحيح|أخرجه|الصفحة|المجلد|ص ?[0-9٠-٩]/;
 const SKIP = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'code', 'pre', 'figure', 'svg', 'button', 'script', 'style', 'title']);
 const isRef = (s) => DIGIT.test(s) && MARK.test(s);
 
