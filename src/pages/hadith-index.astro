@@ -24,9 +24,9 @@ const refLabel = (r: { book: keyof typeof BOOKS; n: string }) => (r.n ? `${BOOKS
 const searchText = (e: (typeof entries)[number]) =>
   [bare(e.head), bare(e.text), e.name, e.narrator, ...e.refs.map(refLabel), ...e.linked.map((p) => p!.data.title)].join(' ');
 ---
-<Base title="ഹദീസ് സൂചിക" description="രിവായ ലേഖനങ്ങൾ മറുപടി നൽകുന്ന ഹദീസുകൾ, അറബി മൂലത്തിന്റെ അക്ഷരമാലാക്രമത്തിൽ." current="hadith-index">
+<Base title="ഇൻഡെക്സ്" description="രിവായ ലേഖനങ്ങൾ മറുപടി നൽകുന്ന ഹദീസുകൾ, അറബി മൂലത്തിന്റെ അക്ഷരമാലാക്രമത്തിൽ." current="hadith-index">
   <div class="page hx-page">
-    <h1>ഹദീസ് സൂചിക</h1>
+    <h1>ഇൻഡെക്സ്</h1>
     <p class="lead">വിമർശിക്കപ്പെട്ട ഏതൊക്കെ ഹദീസുകൾക്കാണ് രിവായ മറുപടി നൽകിയിട്ടുള്ളതെന്ന് ഇവിടെ കാണാം. ഹദീസിന്റെ അറബി മൂലത്തിന്റെ തുടക്കം അക്ഷരമാലാക്രമത്തിൽ നൽകിയിരിക്കുന്നു.</p>
 
     <div class="hx-tools">

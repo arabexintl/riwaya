@@ -286,7 +286,7 @@ img { max-width: 100%; height: auto; }
 
 /* nav: one scrollable row on small screens */
 @media (max-width: 640px) {
-  .nav { flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav { flex-wrap: wrap; gap: .15rem 1rem; font-size: .95rem; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { white-space: nowrap; }
 }

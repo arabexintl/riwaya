@@ -102,6 +102,6 @@ const jsonld = {
 
     <RelatedPosts post={post} posts={posts} />
     <p class="topic-link"><a href={url(`/topics/${sec.id}/`)}>{sec.name}: എല്ലാ ലേഖനങ്ങളും</a></p>
-    {indexed.map((h) => <p class="topic-link hx-link"><a href={url(`/hadith-index/#${h.id}`)}>ഹദീസ് സൂചികയിൽ: {h.name}</a></p>)}
+    {indexed.map((h) => <p class="topic-link hx-link"><a href={url(`/hadith-index/#${h.id}`)}>ഇൻഡെക്സിൽ: {h.name}</a></p>)}
   </article>
 </Base>
