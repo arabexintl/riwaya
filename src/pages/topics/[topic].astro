@@ -11,9 +11,9 @@ const sec = SECTIONS.find((s) => s.id === id)!;
 const posts = inSection(await allPosts(), id);
 const others = SECTIONS.filter((s) => s.id !== id);
 ---
-<Base title={sec.name} description={sec.blurb} current="topics">
+<Base title={sec.name} description={sec.blurb} current="articles">
   <div class="page topic-page">
-    <p class="crumb"><a href={url('/topics/')}>വിഷയങ്ങൾ</a></p>
+    <p class="crumb"><a href={url('/articles/')}>ലേഖനങ്ങൾ</a></p>
     <h1>{sec.name}</h1>
     <p class="lead">{sec.blurb}. {posts.length} ലേഖനങ്ങൾ{'series' in sec && sec.series ? ', വായിക്കേണ്ട ക്രമത്തിൽ' : ''}.</p>
     <PostList posts={posts} series={'series' in sec && !!sec.series} />

@@ -1,25 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { SECTIONS, allPosts, inSection, postUrl, url } from '../../lib/site';
-const posts = await allPosts();
+// The topics overview was merged into /articles/. Keep this URL working for old links.
+import { url } from '../../lib/site';
+const to = url('/articles/');
 ---
-<Base title="വിഷയങ്ങൾ" current="topics">
-  <div class="page">
-    <h1>വിഷയങ്ങൾ</h1>
-    <p class="lead">എല്ലാ ലേഖനങ്ങളും {SECTIONS.length} വിഷയങ്ങളായി. ഒരു വിഷയം തിരഞ്ഞെടുത്താൽ അതിലെ മുഴുവൻ ലേഖനങ്ങളും കാണാം.</p>
-    <div class="topic-grid">
-      {SECTIONS.map((s) => {
-        const ps = inSection(posts, s.id);
-        return (
-          <section class="topic-card">
-            <h2><a href={url(`/topics/${s.id}/`)}>{s.name}</a></h2>
-            <p class="count">{ps.length} ലേഖനങ്ങൾ</p>
-            <p class="blurb">{s.blurb}</p>
-            <ul>{ps.slice(0, 3).map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ul>
-            {ps.length > 3 && <a class="all" href={url(`/topics/${s.id}/`)}>എല്ലാ {ps.length} ലേഖനങ്ങളും കാണുക</a>}
-          </section>
-        );
-      })}
-    </div>
-  </div>
-</Base>
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8" />
+  <title>ലേഖനങ്ങൾ | രിവായ</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={new URL(to, Astro.site)} />
+  <meta http-equiv="refresh" content={`0; url=${to}`} />
+</head>
+<body><p><a href={to}>ലേഖനങ്ങൾ</a></p></body>
+</html>

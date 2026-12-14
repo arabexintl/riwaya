@@ -13,6 +13,6 @@ export default defineConfig({
   site: 'https://riwaya.blog',
   base: '/',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/og/') && !unlisted.some((u) => page.endsWith(u)) })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/og/') && !page.endsWith('/topics/') && !unlisted.some((u) => page.endsWith(u)) })],
   markdown: { rehypePlugins: [rehypeArabic] },
 });
