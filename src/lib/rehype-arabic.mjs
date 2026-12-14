@@ -8,7 +8,10 @@ const text = (n) => n.type === 'text' ? n.value : (n.children || []).map(text).j
 export default function rehypeArabic() {
   return (tree) => {
     const walk = (node) => {
-      if (node.type === 'element' && ['p', 'blockquote', 'li', 'h2', 'h3', 'h4'].includes(node.tagName)) {
+      // A blockquote or list item that holds paragraphs is judged paragraph by paragraph,
+      // so an Arabic verse and its Malayalam translation in one quote each get their own direction.
+      const hasBlocks = (node.children || []).some((c) => c.type === 'element' && ['p', 'ul', 'ol', 'blockquote'].includes(c.tagName));
+      if (node.type === 'element' && ['p', 'blockquote', 'li', 'h2', 'h3', 'h4'].includes(node.tagName) && !(hasBlocks && ['blockquote', 'li'].includes(node.tagName))) {
         const t = text(node);
         const ar = (t.match(AR) || []).length, all = (t.match(LETTER) || []).length;
         if (all > 0 && ar / all > 0.6) node.properties = { ...node.properties, dir: 'rtl', lang: 'ar', className: ['ar'] };

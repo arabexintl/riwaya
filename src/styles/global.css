@@ -130,7 +130,8 @@ img { max-width: 100%; height: auto; }
 .prose h2, .prose h3 { line-height: 1.55; margin: 2em 0 .6em; }
 .prose strong { font-weight: 700; }
 .prose blockquote { margin: 1.5em 0; padding: .25em 1.25em; border-left: 3px solid var(--gold); background: var(--wash); }
-.prose .ar, .prose [lang="ar"] { font-family: var(--ar); font-size: 1.3em; line-height: 2.1; text-align: right; }
+.prose .ar, .prose [lang="ar"] { font-family: var(--ar); font-size: 1.15em; line-height: 2; text-align: right; }
+.prose .ar [lang="ar"], .prose [lang="ar"] .ar { font-size: 1em; }
 .prose blockquote.ar { border-left: 0; border-right: 3px solid var(--gold); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: .95em; display: block; overflow-x: auto; }

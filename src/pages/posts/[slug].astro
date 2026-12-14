@@ -49,7 +49,7 @@ const jsonld = {
   <article class={`article${showToc ? ' has-toc' : ''}`}>
     <div class="print-head" aria-hidden="true"><Logo variant="mark" width={70} alt="" /></div>
     <header class="article-head">
-      <div class="crumb"><a href={url(`/topics/${sec.id}/`)}>{sec.name}</a>{seriesName ? <span> · {seriesName}</span> : isSeries && <span>, ഭാഗം {d.part}</span>}</div>
+      <div class="crumb"><a href={url(`/topics/${sec.id}/`)}>{sec.name}</a>{seriesName ? <span> · {seriesName}{d.part && ` (ഭാഗം ${d.part})`}</span> : isSeries && <span>, ഭാഗം {d.part}</span>}</div>
       <h1 data-pagefind-meta="title">{d.title}</h1>
       {d.description && <span hidden data-pagefind-meta="description">{d.description}</span>}
       <p class="meta">{d.author && <><span class="byline" data-pagefind-meta="author">{d.author}</span><span class="sep" aria-hidden="true"> · </span></>}<time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time><span class="sep" aria-hidden="true"> · </span><span>{minutes} മിനിറ്റ് വായന</span></p>
