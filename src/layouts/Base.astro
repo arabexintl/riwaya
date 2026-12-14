@@ -9,14 +9,14 @@ import '../styles/global.css';
 import { url } from '../lib/site';
 import SocialIcons from '../components/SocialIcons.astro';
 import Logo from '../components/Logo.astro';
-interface Props { title?: string; description?: string; current?: string; type?: 'website' | 'article' }
+interface Props { title?: string; description?: string; current?: string; type?: 'website' | 'article'; ogImage?: string }
 const { type = 'website', title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ.', current } = Astro.props;
 const full = title ? `${title} | രിവായ` : 'രിവായ — ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി';
 const nav = [
   ['articles', '/articles/', 'ലേഖനങ്ങൾ'],
   ['topics', '/topics/', 'വിഷയങ്ങൾ'],
   ['glossary', '/glossary/', 'മുസ്ത്വലഹാത്'],
-  ['about', '/about/', 'രിവായയെക്കുറിച്ച്'],
+  ['about', '/about/', 'രിവായ'],
 ];
 ---
 <!doctype html>
@@ -31,7 +31,7 @@ const nav = [
   <meta property="og:site_name" content="രിവായ" />
   <meta property="og:type" content={type} />
   <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-  <meta property="og:image" content={new URL(url('/brand/og.jpg'), Astro.site)} />
+  <meta property="og:image" content={new URL(Astro.props.ogImage ?? url('/brand/og.jpg'), Astro.site)} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -94,6 +94,18 @@ const nav = [
       const sync = () => { if (mq.matches) toc.open = true; };
       sync(); mq.addEventListener('change', sync);
       toc.querySelector('summary').addEventListener('click', (e) => { if (mq.matches) e.preventDefault(); });
+      // Highlight the section being read.
+      const links = new Map([...toc.querySelectorAll('a[href^="#"]')].map((a) => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+      const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+      let current = null;
+      const pick = () => {
+        let h = null;
+        for (const el of heads) { if (el.getBoundingClientRect().top < 120) h = el; else break; }
+        const a = h ? links.get(h.id) : null;
+        if (a === current) return;
+        current?.removeAttribute('aria-current'); current = a; a?.setAttribute('aria-current', 'true');
+      };
+      addEventListener('scroll', pick, { passive: true }); pick();
     })();
   </script>
   <button type="button" class="to-top" aria-label="മുകളിലേക്ക് പോകുക" title="മുകളിലേക്ക്" hidden>

@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import ArticleTools from '../../components/ArticleTools.astro';
 import Logo from '../../components/Logo.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
+import SocialIcons from '../../components/SocialIcons.astro';
 import { manglishKeys, readingMinutes } from '../../lib/manglish';
 import { SECTIONS, SERIES, allPages, inSection, inSeries, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
 
@@ -40,7 +41,7 @@ const jsonld = {
   image: new URL('/brand/og.jpg', Astro.site).href, author: d.author ? { '@type': 'Person', name: d.author } : org, publisher: org,
 };
 ---
-<Base title={d.title} description={d.description ?? excerpt(post.body, 160)} type="article">
+<Base title={d.title} description={d.description ?? excerpt(post.body, 160)} type="article" ogImage={url(`/og/${post.id}.png`)}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
   <meta property="article:published_time" content={d.pubDate.toISOString()} slot="head" />
   {d.unlisted && <meta name="robots" content="noindex, nofollow" slot="head" />}
@@ -76,6 +77,10 @@ const jsonld = {
     <section class="share-end" aria-label="ഈ ലേഖനം ഷെയർ ചെയ്യാം">
       <h2>ഈ ലേഖനം ഷെയർ ചെയ്യാം</h2>
       <ArticleTools title={d.title} pageUrl={pageUrl} pdfUrl={pdfUrl} pdfName={pdfName} showFont={false} />
+    </section>
+    <section class="follow" aria-label="രിവായയെ പിന്തുടരാം">
+      <p>പുതിയ ലേഖനങ്ങൾ അറിയാൻ രിവായയെ പിന്തുടരൂ</p>
+      <SocialIcons />
     </section>
 
     {isSeries && (

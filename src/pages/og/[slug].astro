@@ -1,0 +1,47 @@
+---
+// Share card for one article (1200×630). scripts/make-og.mjs photographs it into /og/<slug>.png
+import '@fontsource/noto-serif-malayalam/700.css';
+import '@fontsource/manjari/400.css';
+import '@fontsource/manjari/700.css';
+import '@fontsource/amiri/arabic-400.css';
+import { SECTIONS, allPages, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const pages = await allPages();
+  return pages.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const sec = SECTIONS.find((s) => s.id === d.section);
+---
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{d.title}</title>
+  <style>
+    html, body { margin: 0; }
+    .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 80px 56px; background: #fbfbf9; color: #2c252e;
+      display: grid; grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 14px; background: #27466f; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .topic { font: 700 30px/1.3 'Manjari', 'Amiri', sans-serif; color: #9a7330; margin: 0; padding-top: 6px; }
+    .logo { width: 132px; height: auto; display: block; }
+    h1 { font: 700 64px/1.42 'Noto Serif Malayalam', 'Amiri', serif; margin: 0; max-width: 1000px; min-height: 0; overflow: hidden; display: flex; align-items: center; }
+    .foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #dde1e3; padding-top: 22px;
+      font: 400 28px/1 'Manjari', sans-serif; color: #5b6770; }
+    .foot b { color: #27466f; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <p class="topic">{sec?.name}</p>
+      <img class="logo" src={url('/brand/logo-light.png')} alt="" />
+    </div>
+    <h1 id="t"><span>{d.title}</span></h1>
+    <div class="foot"><b>riwaya.blog</b><span>{d.author ?? 'ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി'}</span></div>
+  </div>
+</body>
+</html>

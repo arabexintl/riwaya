@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node scripts/make-pdfs.mjs",
+    "build": "astro build && pagefind --site dist && node scripts/make-og.mjs && node scripts/make-pdfs.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
