@@ -66,7 +66,7 @@ const searchText = (e: (typeof entries)[number]) =>
                 <p class="hx-text" lang="ar" dir="rtl">{e.text}</p>
                 <p class="hx-narrator">നിവേദനം: {e.narrator}</p>
                 {e.src && <p class="hx-note">ലേഖനത്തിൽ ഈ ഹദീസിന്റെ അറബി മൂലം ഉദ്ധരിച്ചിട്ടില്ല. ഇവിടെ നൽകിയത് മൂലഗ്രന്ഥത്തിൽ നിന്നാണ്.</p>}
-                <p class="hx-posts-label">ഈ ഹദീസിനെക്കുറിച്ചുള്ള {e.linked.length > 1 ? 'ലേഖനങ്ങൾ' : 'ലേഖനം'}</p>
+                <p class="hx-posts-label">ഈ ഹദീസിനെതിരെയുള്ള വിമർശനത്തിന് മറുപടി</p>
                 <ul class="hx-posts">
                   {e.linked.map((p) => <li><a href={postUrl(p!)}>{p!.data.title}</a></li>)}
                 </ul>
