@@ -28,7 +28,7 @@ const next = seriesName && at >= 0 && at < siblings.length - 1 ? siblings[at + 1
 const minutes = readingMinutes(post.body ?? '');
 const indexed = HADITHS.filter((h) => h.posts.includes(post.id));
 const toc = headings.filter((h) => h.depth <= 3);
-const showToc = toc.filter((h) => h.depth === 2).length + toc.filter((h) => h.depth === 3).length >= 5;
+const showToc = toc.length >= 4 || (!!seriesName && toc.length >= 2);
 const keys = manglishKeys(`${d.title} ${d.description ?? ''} ${post.body ?? ''}`);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const pdfUrl = url(`/pdf/${post.id}.pdf`);
