@@ -3,7 +3,7 @@ title: "മുലകുടി ബന്ധം വ്യഭിചാരത്ത�
 description: "‘പ്രവാചകൻ ﷺ സ്ത്രീകളെ വ്യഭിചാരത്തിന് പ്രേരിപ്പിച്ചതായി ഇമാം മുസ്‌ലിം ഉദ്ധരിച്ച ഹദീസിലുണ്ട്’ എന്ന ആരോപണത്തിന് മറുപടി."
 pubDate: 2025-09-07
 updatedDate: 2025-09-08
-section: "prophet"
+section: "women"
 tags: ["radaa", "women"]
 legacyUrl: "https://riwayanet.blogspot.com/2025/09/blog-post.html"
 ---

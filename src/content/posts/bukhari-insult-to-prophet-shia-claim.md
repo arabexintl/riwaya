@@ -4,7 +4,7 @@ description: "ബുഖാരിയിലെ ഒരു ഹദീസ് നബി
 pubDate: 2022-10-26
 updatedDate: 2023-02-21
 author: "അബ്ദുൽ മാലിക് സലഫി"
-section: "hadith-authority"
+section: "prophet"
 tags: ["bukhari", "shia-claims", "marriage"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_26.html"
 ---

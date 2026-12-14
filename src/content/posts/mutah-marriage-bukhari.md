@@ -4,7 +4,7 @@ description: "‘ഖുർആൻ വിരുദ്ധമായ മുത്അ 
 pubDate: 2022-10-29
 updatedDate: 2023-02-21
 author: "അൽത്താഫ് അഹ്മദ്"
-section: "prophet"
+section: "hadith-authority"
 tags: ["bukhari", "marriage", "shia-claims"]
 legacyUrl: "https://riwayanet.blogspot.com/2022/10/blog-post_17.html"
 ---
