@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
+import { HADITHS } from '../data/hadith-index';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
 const latest = posts.slice(0, 3);
@@ -41,6 +42,13 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
             </a>
           </li>
         ))}
+        <li>
+          <a href={url('/hadith-index/')}>
+            <span class="name">ഹദീസ് സൂചിക</span>
+            <span class="count">{HADITHS.length} ഹദീസുകൾ</span>
+            <span class="blurb">മറുപടി നൽകിയ ഹദീസുകൾ, അറബി മൂലത്തിന്റെ ക്രമത്തിൽ</span>
+          </a>
+        </li>
       </ul>
     </section>
   </div>

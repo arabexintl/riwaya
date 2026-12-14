@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKS, HADITHS } from '../data/hadith-index';
+import { SECTIONS, allPosts, postUrl } from '../lib/site';
+
+const posts = await allPosts();
+const bySlug = new Map(posts.map((p) => [p.id, p]));
+
+// Arabic order: ignore vowel marks, treat all alef forms alike.
+const bare = (s: string) => s.replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ﷺ/g, '').trim();
+const entries = HADITHS
+  .map((h) => {
+    const linked = h.posts.map((id) => bySlug.get(id)).filter((p) => !!p);
+    const topics = [...new Set(linked.map((p) => p!.data.section))];
+    return { ...h, linked, topics, letter: bare(h.head).replace(/^[«"'\s]+/, '')[0], key: bare(h.head) };
+  })
+  .filter((h) => h.linked.length)
+  .sort((a, b) => a.key.localeCompare(b.key, 'ar'));
+
+const letters = [...new Set(entries.map((e) => e.letter))];
+const books = (Object.keys(BOOKS) as (keyof typeof BOOKS)[]).filter((b) => entries.some((e) => e.refs.some((r) => r.book === b)));
+const topics = SECTIONS.filter((s) => entries.some((e) => e.topics.includes(s.id)));
+const refLabel = (r: { book: keyof typeof BOOKS; n: string }) => (r.n ? `${BOOKS[r.book]} ${r.n}` : BOOKS[r.book]);
+const searchText = (e: (typeof entries)[number]) =>
+  [bare(e.head), bare(e.text), e.name, e.narrator, ...e.refs.map(refLabel), ...e.linked.map((p) => p!.data.title)].join(' ');
+---
+<Base title="ഹദീസ് സൂചിക" description="രിവായ ലേഖനങ്ങൾ മറുപടി നൽകുന്ന ഹദീസുകൾ, അറബി മൂലത്തിന്റെ അക്ഷരമാലാക്രമത്തിൽ." current="hadith-index">
+  <div class="page hx-page">
+    <h1>ഹദീസ് സൂചിക</h1>
+    <p class="lead">വിമർശിക്കപ്പെട്ട ഏതൊക്കെ ഹദീസുകൾക്കാണ് രിവായ മറുപടി നൽകിയിട്ടുള്ളതെന്ന് ഇവിടെ കാണാം. ഹദീസിന്റെ അറബി മൂലത്തിന്റെ തുടക്കം അക്ഷരമാലാക്രമത്തിൽ നൽകിയിരിക്കുന്നു.</p>
+
+    <div class="hx-tools">
+      <label class="hx-search">
+        <span class="visually-hidden">ഹദീസ് തിരയുക</span>
+        <input type="search" id="hx-q" placeholder="അറബി, മലയാളം, അല്ലെങ്കിൽ നമ്പർ" autocomplete="off" />
+      </label>
+      <div class="hx-filters" role="group" aria-label="ഗ്രന്ഥം">
+        <button type="button" class="hx-chip" data-book="" aria-pressed="true">എല്ലാ ഗ്രന്ഥങ്ങളും</button>
+        {books.map((b) => <button type="button" class="hx-chip" data-book={b} aria-pressed="false">{BOOKS[b]}</button>)}
+      </div>
+      <div class="hx-filters" role="group" aria-label="വിഷയം">
+        <button type="button" class="hx-chip" data-topic="" aria-pressed="true">എല്ലാ വിഷയങ്ങളും</button>
+        {topics.map((s) => <button type="button" class="hx-chip" data-topic={s.id} aria-pressed="false">{s.name}</button>)}
+      </div>
+      <nav class="hx-letters" aria-label="അക്ഷരം" lang="ar" dir="rtl">
+        {letters.map((l) => <a href={`#hx-${l}`}>{l}</a>)}
+      </nav>
+    </div>
+
+    <p class="hx-count" id="hx-count" aria-live="polite">{entries.length} ഹദീസുകൾ</p>
+
+    <div class="hx-list">
+      {letters.map((l) => (
+        <section class="hx-group" id={`hx-${l}`} data-letter={l}>
+          <h2 lang="ar" dir="rtl">{l}</h2>
+          {entries.filter((e) => e.letter === l).map((e) => (
+            <details class="hx" id={e.id} data-books={e.refs.map((r) => r.book).join(' ')} data-topics={e.topics.join(' ')} data-q={searchText(e)}>
+              <summary>
+                <span class="hx-head" lang="ar" dir="rtl">{e.head}</span>
+                <span class="hx-meta">
+                  <span class="hx-name">{e.name}</span>
+                  <span class="hx-refs">{e.refs.map((r) => <span class="hx-ref">{refLabel(r)}</span>)}</span>
+                </span>
+              </summary>
+              <div class="hx-body">
+                <p class="hx-text" lang="ar" dir="rtl">{e.text}</p>
+                <p class="hx-narrator">നിവേദനം: {e.narrator}</p>
+                {e.src && <p class="hx-note">ലേഖനത്തിൽ ഈ ഹദീസിന്റെ അറബി മൂലം ഉദ്ധരിച്ചിട്ടില്ല. ഇവിടെ നൽകിയത് മൂലഗ്രന്ഥത്തിൽ നിന്നാണ്.</p>}
+                <p class="hx-posts-label">ഈ ഹദീസിനെക്കുറിച്ചുള്ള {e.linked.length > 1 ? 'ലേഖനങ്ങൾ' : 'ലേഖനം'}</p>
+                <ul class="hx-posts">
+                  {e.linked.map((p) => <li><a href={postUrl(p!)}>{p!.data.title}</a></li>)}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </section>
+      ))}
+    </div>
+    <p class="hx-empty" id="hx-empty" hidden>ഈ തിരച്ചിലിന് ഹദീസുകളൊന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് നോക്കൂ, അല്ലെങ്കിൽ ഫിൽട്ടർ മാറ്റൂ.</p>
+  </div>
+</Base>
+
+<script>
+  const bare = (s: string) => s.toLowerCase().replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const q = document.getElementById('hx-q') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLDetailsElement>('details.hx')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.hx-group')];
+  const count = document.getElementById('hx-count')!;
+  const empty = document.getElementById('hx-empty')!;
+  let book = '', topic = '';
+  const index = new Map(items.map((d) => [d, bare(d.dataset.q || '')]));
+
+  const apply = () => {
+    const words = bare(q.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const d of items) {
+      const ok = (!book || d.dataset.books!.split(' ').includes(book))
+        && (!topic || d.dataset.topics!.split(' ').includes(topic))
+        && words.every((w) => index.get(d)!.includes(w));
+      d.hidden = !ok; if (ok) n++;
+    }
+    for (const g of groups) g.hidden = ![...g.querySelectorAll<HTMLElement>('details.hx')].some((d) => !d.hidden);
+    count.textContent = `${n} ഹദീസുകൾ`;
+    empty.hidden = n > 0;
+  };
+  q.addEventListener('input', apply);
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.hx-chip')) {
+    btn.addEventListener('click', () => {
+      const isBook = 'book' in btn.dataset;
+      const value = (isBook ? btn.dataset.book : btn.dataset.topic) || '';
+      if (isBook) book = value; else topic = value;
+      for (const b of btn.parentElement!.querySelectorAll('.hx-chip')) b.setAttribute('aria-pressed', String(b === btn));
+      apply();
+    });
+  }
+  // Open an entry linked as #id
+  const open = () => {
+    const d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView({ block: 'start' }); }
+  };
+  addEventListener('hashchange', open); open();
+</script>

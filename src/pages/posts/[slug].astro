@@ -6,6 +6,7 @@ import Logo from '../../components/Logo.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
 import SocialIcons from '../../components/SocialIcons.astro';
 import { manglishKeys, readingMinutes } from '../../lib/manglish';
+import { HADITHS } from '../../data/hadith-index';
 import { SECTIONS, SERIES, allPages, inSection, inSeries, postUrl, mlDate, excerpt, url, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ const at = siblings.findIndex((p) => p.id === post.id);
 const prev = seriesName && at > 0 ? siblings[at - 1] : undefined;
 const next = seriesName && at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : undefined;
 const minutes = readingMinutes(post.body ?? '');
+const indexed = HADITHS.filter((h) => h.posts.includes(post.id));
 const toc = headings.filter((h) => h.depth <= 3);
 const showToc = toc.filter((h) => h.depth === 2).length + toc.filter((h) => h.depth === 3).length >= 5;
 const keys = manglishKeys(`${d.title} ${d.description ?? ''} ${post.body ?? ''}`);
@@ -100,5 +102,6 @@ const jsonld = {
 
     <RelatedPosts post={post} posts={posts} />
     <p class="topic-link"><a href={url(`/topics/${sec.id}/`)}>{sec.name}: എല്ലാ ലേഖനങ്ങളും</a></p>
+    {indexed.map((h) => <p class="topic-link hx-link"><a href={url(`/hadith-index/#${h.id}`)}>ഹദീസ് സൂചികയിൽ: {h.name}</a></p>)}
   </article>
 </Base>
