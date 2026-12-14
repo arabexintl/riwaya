@@ -4,7 +4,6 @@ description: "നബി ﷺ യുടെ കാലം മുതൽ ഹിജ്�
 pubDate: 2026-12-14
 section: "hadith-authority"
 tags: ["hadith-authority"]
-unlisted: true
 ---
 
 ## ശരീഅത്തിൽ സുന്നത്തിൻ്റെ സ്ഥാനം
