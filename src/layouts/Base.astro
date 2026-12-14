@@ -108,6 +108,51 @@ const nav = [
       addEventListener('scroll', pick, { passive: true }); pick();
     })();
   </script>
+  <script is:inline>
+    // Reference popover for the book icons in articles (see src/lib/rehype-refs.mjs).
+    (() => {
+      const btns = document.querySelectorAll('.ref-btn');
+      if (!btns.length) return;
+      const pop = document.createElement('div');
+      pop.className = 'ref-pop'; pop.id = 'ref-pop'; pop.setAttribute('role', 'tooltip'); pop.hidden = true;
+      document.body.appendChild(pop);
+      let current = null;
+      const AR = /[\u0600-\u06FF]/g;
+      const close = () => {
+        if (!current) return;
+        current.setAttribute('aria-expanded', 'false'); current.removeAttribute('aria-describedby');
+        pop.classList.remove('show'); current = null;
+        setTimeout(() => { if (!current) pop.hidden = true; }, 180);
+      };
+      const place = () => {
+        if (!current) return;
+        const r = current.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+        pop.style.maxWidth = w + 'px';
+        const pw = pop.offsetWidth, ph = pop.offsetHeight;
+        let left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, innerWidth - pw - 12));
+        const above = r.top - ph - 12 > 8;
+        const top = above ? r.top - ph - 10 : r.bottom + 10;
+        pop.style.left = left + scrollX + 'px'; pop.style.top = top + scrollY + 'px';
+        pop.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+        pop.dataset.side = above ? 'top' : 'bottom';
+      };
+      const open = (btn) => {
+        if (current === btn) { close(); return; }
+        if (current) { current.setAttribute('aria-expanded', 'false'); current.removeAttribute('aria-describedby'); }
+        const text = btn.nextElementSibling.textContent.replace(/^\(|\)$/g, '').trim();
+        const ar = (text.match(AR) || []).length > text.length / 2;
+        pop.textContent = text; pop.dir = ar ? 'rtl' : 'ltr'; pop.lang = ar ? 'ar' : 'ml';
+        pop.classList.toggle('ar', ar);
+        current = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'ref-pop');
+        pop.hidden = false; pop.classList.remove('show'); place();
+        requestAnimationFrame(() => pop.classList.add('show'));
+      };
+      btns.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); open(b); }));
+      document.addEventListener('click', (e) => { if (current && !pop.contains(e.target)) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) { const b = current; close(); b.focus(); } });
+      addEventListener('resize', place);
+    })();
+  </script>
   <button type="button" class="to-top" aria-label="മുകളിലേക്ക് പോകുക" title="മുകളിലേക്ക്" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>

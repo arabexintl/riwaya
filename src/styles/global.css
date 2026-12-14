@@ -440,3 +440,23 @@ img { max-width: 100%; height: auto; }
   .hx-filters::-webkit-scrollbar { display: none; }
   .hx-chip { flex: none; }
 }
+
+/* Source references: book icon in the text, popover on tap */
+.ref { white-space: nowrap; }
+.ref-btn { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; margin-inline-start: .3em; padding: 0; vertical-align: .05em; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 50%; background: var(--wash); color: var(--gold); cursor: pointer; font-size: .82em; line-height: 1; transition: transform .15s, background .15s; }
+.ref-btn svg { width: .85em; height: .85em; }
+.ref-btn:hover { transform: scale(1.1); }
+.ref-btn[aria-expanded="true"] { background: var(--gold); color: var(--paper); border-color: var(--gold); }
+.ref-btn:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.ref-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.prose .ar .ref-btn, .prose [lang="ar"] .ref-btn { font-size: .7em; }
+.ref-pop { position: absolute; z-index: 30; box-sizing: border-box; padding: .7rem .95rem; border-radius: 12px; background: var(--ink); color: var(--paper); font-family: var(--ui); font-size: .92rem; line-height: 1.6; box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: var(--ax, 50%) 100%; transition: opacity .16s ease-out, transform .18s cubic-bezier(.2,.9,.3,1.2); pointer-events: none; }
+.ref-pop[data-side="bottom"] { transform: translateY(-6px) scale(.96); transform-origin: var(--ax, 50%) 0; }
+.ref-pop.show { opacity: 1; transform: none; pointer-events: auto; }
+.ref-pop.ar { font-family: var(--ar); font-size: 1.05rem; }
+.ref-pop::after { content: ''; position: absolute; left: calc(var(--ax, 50%) - 6px); width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
+.ref-pop[data-side="top"]::after { bottom: -5px; }
+.ref-pop[data-side="bottom"]::after { top: -5px; }
+@media (prefers-reduced-motion: reduce) { .ref-pop, .ref-pop[data-side="bottom"] { transform: none; transition: opacity .1s; } }
+@media print { .ref-btn { display: none; } .ref-text { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; } .ref-text::before { content: ' '; } .ref-pop { display: none; } }

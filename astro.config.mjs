@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeArabic from './src/lib/rehype-arabic.mjs';
+import rehypeRefs from './src/lib/rehype-refs.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // Unlisted articles (unlisted: true) are built at their link but kept out of the sitemap.
@@ -14,5 +15,5 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/og/') && !page.endsWith('/topics/') && !unlisted.some((u) => page.endsWith(u)) })],
-  markdown: { rehypePlugins: [rehypeArabic] },
+  markdown: { rehypePlugins: [rehypeArabic, rehypeRefs] },
 });
