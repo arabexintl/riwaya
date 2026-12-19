@@ -142,8 +142,16 @@ const nav = [
         if (current) { current.setAttribute('aria-expanded', 'false'); current.removeAttribute('aria-describedby'); }
         const text = btn.nextElementSibling.textContent.replace(/^\(|\)$/g, '').trim();
         const ar = (text.match(AR) || []).length > text.length / 2;
-        pop.textContent = text; pop.dir = ar ? 'rtl' : 'ltr'; pop.lang = ar ? 'ar' : 'ml';
-        pop.classList.toggle('ar', ar);
+        const split = text.match(/^(«[\s\S]*»)\s*—\s*([\s\S]+)$/);
+        if (split) {
+          pop.textContent = ''; pop.dir = 'ltr'; pop.lang = 'ml'; pop.classList.remove('ar');
+          const q = document.createElement('div'); q.className = 'ref-ar'; q.dir = 'rtl'; q.lang = 'ar'; q.textContent = split[1].replace(/»،\s*«/g, '»\n«');
+          const s = document.createElement('div'); s.textContent = split[2];
+          pop.append(q, s);
+        } else {
+          pop.textContent = text; pop.dir = ar ? 'rtl' : 'ltr'; pop.lang = ar ? 'ar' : 'ml';
+          pop.classList.toggle('ar', ar);
+        }
         current = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'ref-pop');
         pop.hidden = false; pop.classList.remove('show'); place();
         requestAnimationFrame(() => pop.classList.add('show'));
