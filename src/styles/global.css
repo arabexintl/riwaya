@@ -468,3 +468,5 @@ img { max-width: 100%; height: auto; }
 .prose blockquote:has(.ar) { text-align: center; }
 .prose blockquote:has(.ar) .ar { text-align: center; }
 .prose blockquote:has(.ar) ul, .prose blockquote:has(.ar) ol { text-align: start; }
+.prose .long-quote blockquote { text-align: left; }
+.prose .long-quote blockquote .ar { text-align: right; }
