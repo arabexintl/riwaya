@@ -465,3 +465,6 @@ img { max-width: 100%; height: auto; }
 .prose .names ul { list-style: none; padding: .6em .9em; margin: .75em 0 1.25em; background: var(--wash); border-radius: 6px; line-height: 2; }
 .prose .names li { display: inline; margin: 0; }
 .prose .names li:not(:last-child)::after { content: "•"; color: var(--gold); margin: 0 .55em; }
+.prose blockquote:has(.ar) { text-align: center; }
+.prose blockquote:has(.ar) .ar { text-align: center; }
+.prose blockquote:has(.ar) ul, .prose blockquote:has(.ar) ol { text-align: start; }
