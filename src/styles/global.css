@@ -462,3 +462,6 @@ img { max-width: 100%; height: auto; }
 .ref-pop[data-side="bottom"]::after { top: -5px; }
 @media (prefers-reduced-motion: reduce) { .ref-pop, .ref-pop[data-side="bottom"] { transform: none; transition: opacity .1s; } }
 @media print { .ref-btn { display: none; } .ref-text { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; } .ref-text::before { content: ' '; } .ref-pop { display: none; } }
+.prose .names ul { list-style: none; padding: .6em .9em; margin: .75em 0 1.25em; background: var(--wash); border-radius: 6px; line-height: 2; }
+.prose .names li { display: inline; margin: 0; }
+.prose .names li:not(:last-child)::after { content: "•"; color: var(--gold); margin: 0 .55em; }
