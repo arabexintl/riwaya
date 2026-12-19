@@ -129,10 +129,10 @@ img { max-width: 100%; height: auto; }
 .prose p { margin: 0 0 1.15em; }
 .prose h2, .prose h3 { line-height: 1.55; margin: 2em 0 .6em; }
 .prose strong { font-weight: 700; }
-.prose blockquote { margin: 1.5em 0; padding: .25em 1.25em; border-left: 3px solid var(--gold); background: var(--wash); }
+.prose blockquote { margin: 1.25em 0; padding: 0; border: 0; background: none; }
 .prose .ar, .prose [lang="ar"] { font-family: var(--ar); font-size: 1.15em; line-height: 2; text-align: right; }
 .prose .ar [lang="ar"], .prose [lang="ar"] .ar { font-size: 1em; }
-.prose blockquote.ar { border-left: 0; border-right: 3px solid var(--gold); }
+.prose blockquote .ar { margin-bottom: .4em; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: .95em; display: block; overflow-x: auto; }
 .prose td, .prose th { border: 1px solid var(--rule); padding: .4em .6em; }
