@@ -164,7 +164,7 @@ export const TERMS: Term[] = [
     see: ['sahih', 'dabt'],
   },
   {
-    id: 'daif', name: 'ദഈഫ് (ദുർബല ഹദീസ്)', ar: 'الضعيف', group: 'grade',
+    id: 'daif', name: 'ളഈഫ് (ദുർബല ഹദീസ്)', ar: 'الضعيف', group: 'grade',
     short: 'സ്വഹീഹിന്റെയോ ഹസനിന്റെയോ നിബന്ധനകൾ ഒത്തുചേരാത്ത ഹദീസ്.',
     def_ar: 'ما لم تجتمع فيه شروط الصحيح ولا شروط الحسن.',
     body: [
