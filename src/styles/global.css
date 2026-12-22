@@ -471,3 +471,9 @@ img { max-width: 100%; height: auto; }
 .prose .long-quote blockquote { text-align: left; }
 .prose .long-quote blockquote .ar { text-align: right; }
 .ref-pop .ref-ar { white-space: pre-line; font-family: var(--ar); font-size: 1.1em; line-height: 1.9; text-align: right; margin-bottom: .35em; padding-bottom: .35em; border-bottom: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); }
+
+/* Popover with Arabic, meaning and source: long hadith scroll inside the box */
+.ref-pop:has(.ref-ml) { max-height: min(60vh, 26rem); overflow-y: auto; overscroll-behavior: contain; }
+.ref-pop:has(.ref-ml)::after { display: none; }
+.ref-pop .ref-ml { margin-top: .5rem; }
+.ref-pop .ref-ml + .ref-src { margin-top: .5rem; font-size: .85em; opacity: .8; }

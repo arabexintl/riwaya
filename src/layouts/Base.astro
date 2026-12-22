@@ -142,12 +142,14 @@ const nav = [
         if (current) { current.setAttribute('aria-expanded', 'false'); current.removeAttribute('aria-describedby'); }
         const text = btn.nextElementSibling.textContent.replace(/^\(|\)$/g, '').trim();
         const ar = (text.match(AR) || []).length > text.length / 2;
-        const split = text.match(/^(«[\s\S]*»)\s*—\s*([\s\S]+)$/);
+        const split = text.match(/^(«[\s\S]*?»(?:،\s*«[\s\S]*?»)*|﴿[\s\S]*?﴾)\s*—\s*(?:(“[\s\S]*”)\s*—\s*)?([\s\S]+)$/);
         if (split) {
           pop.textContent = ''; pop.dir = 'ltr'; pop.lang = 'ml'; pop.classList.remove('ar');
           const q = document.createElement('div'); q.className = 'ref-ar'; q.dir = 'rtl'; q.lang = 'ar'; q.textContent = split[1].replace(/»،\s*«/g, '»\n«');
-          const s = document.createElement('div'); s.textContent = split[2];
-          pop.append(q, s);
+          pop.append(q);
+          if (split[2]) { const m = document.createElement('div'); m.className = 'ref-ml'; m.textContent = split[2]; pop.append(m); }
+          const s = document.createElement('div'); s.className = 'ref-src'; s.textContent = split[3];
+          pop.append(s);
         } else {
           pop.textContent = text; pop.dir = ar ? 'rtl' : 'ltr'; pop.lang = ar ? 'ar' : 'ml';
           pop.classList.toggle('ar', ar);
