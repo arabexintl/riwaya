@@ -37,4 +37,4 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 
 ## Unlisted pages
 
-`public/tirmidhi-salaf/` (https://riwaya.blog/tirmidhi-salaf/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.
+`public/sunan-tirmidhi/` (https://riwaya.blog/sunan-tirmidhi/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.
