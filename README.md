@@ -34,3 +34,7 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 ## മുസ്ത്വലഹാത് (glossary)
 
 പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്; അവ "മുസ്ത്വലഹാത്" പേജിൽ മാത്രമാണ് കാണിക്കുന്നത്. `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
+
+## Unlisted pages
+
+`public/tirmidhi-salaf/` (https://riwaya.blog/tirmidhi-salaf/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.
