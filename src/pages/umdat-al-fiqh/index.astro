@@ -1,0 +1,40 @@
+---
+import '../../styles/umda.css';
+import Base from '../../layouts/Base.astro';
+import { KITABS, BABS, babUrl } from '../../lib/umda';
+---
+<Base title="شرح عمدة الفقه" description="شرح موجز ممزوج بمتن عمدة الفقه لابن قدامة، مع المصادر.">
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+  <script is:inline slot="head">
+    // Links to the earlier one-page version: #12 or #12-345 (chapter, paragraph).
+    { const m = location.hash.match(/^#(\d+)(?:-(\d+))?$/); if (m) location.replace('/umdat-al-fiqh/' + m[1] + '/' + (m[2] ? '#p' + m[2] : '')); }
+  </script>
+  <article class="article umda" lang="ar" dir="rtl">
+    <header class="article-head">
+      <h1>شرح عمدة الفقه</h1>
+      <p class="meta">شرح موجز ممزوج بمتن الإمام موفق الدين ابن قدامة (ت ٦٢٠هـ)</p>
+    </header>
+    <div class="umda-list">
+      {KITABS.map((k, q) => (
+        <details id={`k${q}`}>
+          <summary>{k.t}</summary>
+          <ul>{BABS.filter((x) => x.q === q).map((x) => <li><a href={babUrl(x.n)}>{x.bab.t}</a></li>)}</ul>
+        </details>
+      ))}
+    </div>
+    <section class="umda-src">
+      <h2>منهج الشرح</h2>
+      <p>المقصود توضيح معاني الكتاب على ما ذهب إليه المؤلف، من غير تصحيح لترجيحاته. ومن أراد القول الراجح فليرجع إلى الشروح المطولة، لئلا يقع في التقليد الأعمى.</p>
+      <p>المتن بالأحمر، والشرح بين القوسين ( ). وبعد كل شرح علامة كتاب، اضغطها لترى المصدر. وفي آخر كل باب روابط الصفحات.</p>
+      <h2>المصادر</h2>
+      <p>العدة شرح العمدة، بهاء الدين المقدسي (ت ٦٢٤هـ)، دار الحديث، القاهرة، ١٤٢٤هـ.</p>
+      <p>شرح عمدة الفقه، ابن تيمية (ت ٧٢٨هـ)، دار عطاءات العلم: الطهارة والصلاة والصيام والحج.</p>
+      <p>وبل الغمامة في شرح عمدة الفقه، عبد الله الطيار، دار الوطن، ١٤٢٩-١٤٣٢هـ.</p>
+      <p>دروس مفرغة: شرح عمدة الفقه للراجحي، والتعليق على العدة لأسامة سليمان، وشرح كتاب الصيام للخضير.</p>
+      <p>أُعد أكثر الشرح بمساعدة الذكاء الاصطناعي، ولم يكتمل التدقيق. فراجع المطبوع قبل النقل.</p>
+    </section>
+  </article>
+  <script is:inline>
+    { const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }; open(); addEventListener('hashchange', open); }
+  </script>
+</Base>

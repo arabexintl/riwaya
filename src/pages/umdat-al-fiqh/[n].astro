@@ -1,0 +1,43 @@
+---
+import '../../styles/umda.css';
+import Base from '../../layouts/Base.astro';
+import ArticleTools from '../../components/ArticleTools.astro';
+import { BABS, babUrl, refText, sources, lessons, turath, ar } from '../../lib/umda';
+export function getStaticPaths() { return BABS.map((x) => ({ params: { n: String(x.n) }, props: { x } })); }
+const { x } = Astro.props;
+const { bab } = x;
+const prev = BABS[x.n - 2], next = BABS[x.n];
+const title = `${bab.t}: شرح عمدة الفقه`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// Join segments without a space before punctuation.
+const gap = (s: string) => (/^\s*[،.:؛)]/.test(s) ? '' : ' ');
+const text = (s: any) => (typeof s === 'string' ? s.trim() : '');
+---
+<Base title={title} description="شرح موجز ممزوج بمتن عمدة الفقه لابن قدامة، مع المصادر." type="article">
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+  <article class="article umda" lang="ar" dir="rtl">
+    <header class="article-head">
+      <div class="crumb"><a href={`/umdat-al-fiqh/#k${x.q}`}>شرح عمدة الفقه</a>{x.kitab !== bab.t && <span> · {x.kitab}</span>}</div>
+      <h1>{bab.t}</h1>
+      <ArticleTools title={title} pageUrl={pageUrl} pdfUrl="#" pdfName="" />
+    </header>
+    <div class="prose">
+      {bab.p.map((p) => {
+        const body = p.s.map((s) => typeof s === 'string'
+          ? <Fragment>{gap(s)}<span class="matn">{text(s)}</span></Fragment>
+          : <Fragment>{' '}({s[0]}){s[1].length > 0 && <span class="ref"><button type="button" class="ref-btn" aria-label="المصدر" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></button><span class="ref-text">({refText(s[1])})</span></span>}</Fragment>);
+        return p.f ? <h2 id={`p${p.i}`}>{body}</h2> : <p id={`p${p.i}`}>{body}</p>;
+      })}
+    </div>
+    <section class="umda-src">
+      <h2>مصادر الشرح في هذا الباب</h2>
+      {sources(bab).map((s) => <p>{s.book.name}: {s.book.id === 10908 && 'ص '}{s.pages.map(([a, b], i) => <Fragment>{i > 0 && '، '}<a href={turath(s.book.id, b)} target="_blank" rel="noopener">{ar(a)}</a></Fragment>)}</p>)}
+      {lessons(bab).length > 0 && <p>دروس مفرغة: {lessons(bab).map(([name, id, page], i) => <Fragment>{i > 0 && '، '}<a href={turath(id, page!)} target="_blank" rel="noopener">{name}</a></Fragment>)}</p>}
+      {!sources(bab).length && !lessons(bab).length && <p>لا إحالات في هذا الباب.</p>}
+    </section>
+    <nav class="pager" aria-label="التنقل بين الأبواب">
+      {prev && <a class="prev" href={babUrl(prev.n)}><span>السابق</span>{prev.bab.t}</a>}
+      {next && <a class="next" href={babUrl(next.n)}><span>التالي</span>{next.bab.t}</a>}
+    </nav>
+  </article>
+</Base>

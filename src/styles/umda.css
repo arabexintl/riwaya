@@ -1,0 +1,31 @@
+/* The site-wide Arabic subset of Amiri has "(" but no ")", so brackets came out unmirrored. This family takes punctuation from the Latin subset. */
+@font-face { font-family: 'Amiri Umda'; font-weight: 400; font-display: swap; src: url('@fontsource/amiri/files/amiri-arabic-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC; }
+@font-face { font-family: 'Amiri Umda'; font-weight: 400; font-display: swap; src: url('@fontsource/amiri/files/amiri-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+2010-2027,U+2039-203A; }
+@font-face { font-family: 'Amiri Umda'; font-weight: 700; font-display: swap; src: url('@fontsource/amiri/files/amiri-arabic-700-normal.woff2') format('woff2'); unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC; }
+@font-face { font-family: 'Amiri Umda'; font-weight: 700; font-display: swap; src: url('@fontsource/amiri/files/amiri-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+2010-2027,U+2039-203A; }
+/* Umdat al-Fiqh pages: the article layout, right to left */
+.umda { --matn: #a3281b; --ar: 'Amiri Umda', 'Amiri', serif; font-family: var(--ar); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .umda { --matn: #f2a093; } }
+:root[data-theme="dark"] .umda { --matn: #f2a093; }
+.umda :is(.crumb, .meta, .pager span) { font-family: var(--ar); font-size: 1.05rem; }
+.umda .article-head { border-bottom: 0; }
+.umda h1 { font-weight: 700; }
+.umda .prose { font-size: calc(1.32rem * var(--fs, 1)); line-height: 2.05; }
+.umda .prose { font-family: var(--ar); }
+.umda .prose p { scroll-margin-top: 1rem; }
+.umda .prose h2 { font-size: 1.15em; }
+.umda .matn { color: var(--matn); }
+.umda .ref-btn { font-size: .62em; margin-inline: .25em 0; }
+.umda .tool.pdf { display: none; }
+.umda-src { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.12rem; line-height: 2; }
+.umda-src h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
+.umda-src p { margin: 0 0 .5rem; }
+.umda-src a { display: inline-block; padding: .1rem .2rem; }
+.umda .pager .next { text-align: left; }
+.umda .pager a { font-family: var(--ar); font-size: 1.15rem; }
+.umda-list details { border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.umda-list summary { cursor: pointer; padding: .7rem 0; font-size: 1.3rem; line-height: 1.6; }
+.umda-list ul { list-style: none; margin: 0 0 .9rem; padding: 0 1.2rem 0 0; }
+.umda-list li a { display: block; padding: .4rem 0; font-size: 1.2rem; line-height: 1.6; color: var(--ink); text-decoration: none; }
+.umda-list li a:hover { color: var(--lapis); }
+.ref-pop.ar { font-family: 'Amiri Umda', serif; }
