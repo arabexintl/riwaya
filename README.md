@@ -39,4 +39,4 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 
 `public/sunan-tirmidhi/` (https://riwaya.blog/sunan-tirmidhi/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.
 
-`public/umdat-al-fiqh/` (https://riwaya.blog/umdat-al-fiqh/) is a stand-alone Arabic reader for a concise commentary on Ibn Qudama's Umdat al-Fiqh, unlisted in the same way. `kitab.json` holds the books, chapters and paragraphs. In each paragraph a plain string is matn, and `[text, refs]` is commentary; a ref is `[source, page, turath page id]`, where the source is `u` (al-Udda), `w` (Wabl al-Ghamama) or `t` (Ibn Taymiyya).
+`public/umdat-al-fiqh/` is an unlisted page (link only, `noindex`): Ibn Qudama's عمدة الفقه with a merged commentary. `kitab.json` holds the matn, the short notes and their source pages; `udda-N.json` (one per kitab) holds the matn of kitab N with the full text of العدة شرح العمدة woven in (`[0, matn]`, `[1, short note]`, `[2, [paragraphs], [[print page, Turath page]]]`).
