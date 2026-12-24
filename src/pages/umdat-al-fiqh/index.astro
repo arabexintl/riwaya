@@ -1,40 +1,88 @@
 ---
+// A page of its own: no riwaya header, menu, footer or links to the site.
 import '../../styles/umda.css';
-import Base from '../../layouts/Base.astro';
-import { KITABS, BABS, babUrl } from '../../lib/umda';
+import { KITABS, BABS, paraSources, lessons, turath, ar } from '../../lib/umda';
+const gap = (s: string) => (/^\s*[،.:؛)]/.test(s) ? '' : ' ');
 ---
-<Base title="شرح عمدة الفقه" description="شرح موجز ممزوج بمتن عمدة الفقه لابن قدامة، مع المصادر.">
-  <meta name="robots" content="noindex, nofollow" slot="head" />
-  <script is:inline slot="head">
-    // Links to the earlier one-page version: #12 or #12-345 (chapter, paragraph).
-    { const m = location.hash.match(/^#(\d+)(?:-(\d+))?$/); if (m) location.replace('/umdat-al-fiqh/' + m[1] + '/' + (m[2] ? '#p' + m[2] : '')); }
-  </script>
-  <article class="article umda" lang="ar" dir="rtl">
-    <header class="article-head">
-      <h1>شرح عمدة الفقه</h1>
-      <p class="meta">شرح موجز ممزوج بمتن الإمام موفق الدين ابن قدامة (ت ٦٢٠هـ)</p>
-    </header>
-    <div class="umda-list">
-      {KITABS.map((k, q) => (
-        <details id={`k${q}`}>
-          <summary>{k.t}</summary>
-          <ul>{BABS.filter((x) => x.q === q).map((x) => <li><a href={babUrl(x.n)}>{x.bab.t}</a></li>)}</ul>
-        </details>
-      ))}
-    </div>
-    <section class="umda-src">
-      <h2>منهج الشرح</h2>
-      <p>المقصود توضيح معاني الكتاب على ما ذهب إليه المؤلف، من غير تصحيح لترجيحاته. ومن أراد القول الراجح فليرجع إلى الشروح المطولة، لئلا يقع في التقليد الأعمى.</p>
-      <p>المتن بالأحمر، والشرح بين القوسين ( ). وبعد كل شرح علامة كتاب، اضغطها لترى المصدر. وفي آخر كل باب روابط الصفحات.</p>
-      <h2>المصادر</h2>
-      <p>العدة شرح العمدة، بهاء الدين المقدسي (ت ٦٢٤هـ)، دار الحديث، القاهرة، ١٤٢٤هـ.</p>
-      <p>شرح عمدة الفقه، ابن تيمية (ت ٧٢٨هـ)، دار عطاءات العلم: الطهارة والصلاة والصيام والحج.</p>
-      <p>وبل الغمامة في شرح عمدة الفقه، عبد الله الطيار، دار الوطن، ١٤٢٩-١٤٣٢هـ.</p>
-      <p>دروس مفرغة: شرح عمدة الفقه للراجحي، والتعليق على العدة لأسامة سليمان، وشرح كتاب الصيام للخضير.</p>
-      <p>أُعد أكثر الشرح بمساعدة الذكاء الاصطناعي، ولم يكتمل التدقيق. فراجع المطبوع قبل النقل.</p>
-    </section>
-  </article>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>شرح عمدة الفقه</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="شرح موجز لعمدة الفقه للإمام موفق الدين ابن قدامة، مع المصادر." />
+  <meta property="og:title" content="شرح عمدة الفقه" />
+  <meta property="og:description" content="شرح موجز لعمدة الفقه للإمام موفق الدين ابن قدامة، مع المصادر." />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="bar"><div class="in"><button type="button" data-open="toc">المحتويات</button><button type="button" data-open="src">المصادر والمراجع</button></div></div>
+  <main>
+    <h1>شرح عمدة الفقه</h1>
+    <p class="by">شرح موجز لمتن الإمام موفق الدين ابن قدامة (ت ٦٢٠هـ)</p>
+    <a class="go" id="go" href="#" hidden></a>
+
+    <h2 id="muqaddima">مقدمة</h2>
+    <p>بسم الله الرحمن الرحيم</p>
+    <p>الحمد لله والصلاة والسلام على رسول الله وآله وصحبه وسلم، وبعد، هذا كتاب مختصر لتوضيح معاني الكتاب المختصر في الفقه الحنبلي: "عمدة الفقه" للإمام موفق الدين ابن قدامة -رحمه الله-. أغلب ما أوردت في هذا الكتاب من شرح وإيضاح إنما هي من كلام العلماء الذين شرحوا هذا المتن.</p>
+    <p>ومن الشروحات التي اعتمدت عليها، وهي: حل العقدة في شرح العمدة، للشيخ عبد العزيز الراجحي -حفظه الله-؛ والعدة شرح العمدة، لبهاء الدين المقدسي؛ وشرح عمدة الفقه، لشيخ الإسلام ابن تيمية؛ ووبل الغمامة في شرح عمدة الفقه، للأستاذ الدكتور عبد الله الطيار.</p>
+    <p>ما قصدت في هذا الكتاب إلا توضيح معانيه حسب المؤلف موفق الدين ابن قدامة -رحمه الله-، فما اجترأت أن أصحح ترجيحاته في كتابه لأنني لست أهلا لذلك، وأطلب من الطلاب أن يرجعوا إلى الشروح المطولة ليفهم القول الراجح في المسائل التي ذكرت في الكتاب، لئلا يقع على التقليد الأعمى الذي هو مبدأ الفرقة والضلال.</p>
+    <p>أسأل الله أن ينفعني وإياكم هذا الكتاب المختصر.</p>
+
+    {BABS.map((x, i) => <Fragment>
+      {(i === 0 || BABS[i - 1].q !== x.q) && <h2 id={`k${x.q}`}>{x.kitab}</h2>}
+      {i > 0 && x.bab.t !== x.kitab ? <h3 id={String(x.n)}>{x.bab.t}</h3> : <span id={String(x.n)}></span>}
+      {x.bab.p.map((p) => {
+        const src = paraSources(p);
+        const body = p.s.map((s) => typeof s === 'string' ? <Fragment>{gap(s)}<span class="m">{s.trim()}</span></Fragment> : ` (${s[0]})`);
+        return <Fragment>
+          {p.f ? <h4 id={`p${p.i}`}>{body}</h4> : <p id={`p${p.i}`}>{body}</p>}
+          {src.length > 0 && <p class="s">المصادر: {src.map((b, j) => <Fragment>{j > 0 && '؛ '}{b.ref}{b.pages.map(([a, id], q) => <Fragment>{q > 0 && '، '}<a href={turath(b.id, id)}>{ar(a)}</a></Fragment>)}</Fragment>)}</p>}
+        </Fragment>;
+      })}
+    </Fragment>)}
+  </main>
+
+  <dialog id="toc" aria-label="المحتويات">
+    <div class="top"><h2>المحتويات</h2><button type="button" data-close>إغلاق</button></div>
+    <a class="k" href="#muqaddima">مقدمة</a>
+    {KITABS.map((k, q) => <Fragment>
+      <a class="k" href={`#k${q}`}>{k.t}</a>
+      {q > 0 && k.b.length > 1 && <ul>{BABS.filter((x) => x.q === q && x.bab.t !== k.t).map((x) => <li><a href={`#${x.n}`}>{x.bab.t}</a></li>)}</ul>}
+    </Fragment>)}
+  </dialog>
+
+  <dialog id="src" aria-label="المصادر والمراجع">
+    <div class="top"><h2>المصادر والمراجع</h2><button type="button" data-close>إغلاق</button></div>
+    <p>حل العقدة في شرح العمدة، عبد العزيز الراجحي.</p>
+    <p>العدة شرح العمدة، بهاء الدين المقدسي (ت ٦٢٤هـ)، دار الحديث، القاهرة، ١٤٢٤هـ.</p>
+    <p>شرح عمدة الفقه، ابن تيمية (ت ٧٢٨هـ)، دار عطاءات العلم: الطهارة والصلاة والصيام والحج.</p>
+    <p>وبل الغمامة في شرح عمدة الفقه، عبد الله الطيار، دار الوطن، ١٤٢٩-١٤٣٢هـ.</p>
+    <p>أرقام الصفحات تحت كل فقرة تدل على موضع شرح العبارة في الكتاب، وليست نقلا بالنص. اضغط الرقم لفتح الصفحة في تراث.</p>
+    <p>أُعد أكثر الشرح بمساعدة الذكاء الاصطناعي، ولم يكتمل التدقيق. فراجع المطبوع قبل النقل.</p>
+    <h3>دروس مفرغة بحسب الأبواب</h3>
+    {BABS.filter((x) => lessons(x.bab).length).map((x) => <p>{x.bab.t}: {lessons(x.bab).map(([name, id, page], i) => <Fragment>{i > 0 && '، '}<a href={turath(id, page!)}>{name}</a></Fragment>)}</p>)}
+  </dialog>
+
   <script is:inline>
-    { const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }; open(); addEventListener('hashchange', open); }
+    {
+      const $ = (s) => document.getElementById(s), get = () => { try { return localStorage.getItem('umda.at'); } catch { return null; } };
+      // Older links: #12-345 meant chapter 12, paragraph 345.
+      const m = location.hash.match(/^#\d+-(\d+)$/); if (m) location.replace('#p' + m[1]);
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('button'), a = e.target.closest('dialog a[href^="#"]');
+        if (b?.dataset.open) $(b.dataset.open).showModal();
+        if (b && 'close' in b.dataset) b.closest('dialog').close();
+        if (a) a.closest('dialog').close();
+      });
+      const heads = [...document.querySelectorAll('main h2, main h3')], at = get(), h = at && $(at);
+      if (h && !location.hash) { $('go').href = '#' + at; $('go').textContent = 'تابع القراءة: ' + h.textContent; $('go').hidden = false; }
+      let t; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+        let c = null; for (const x of heads) { if (x.getBoundingClientRect().top < 120) c = x; else break; }
+        if (c && c.id !== 'muqaddima') try { localStorage.setItem('umda.at', c.id); } catch {}
+      }, 300); }, { passive: true });
+    }
   </script>
-</Base>
+</body>
+</html>
