@@ -21,7 +21,7 @@ h2{font:700 30px/1.4 var(--ui);color:var(--blue);margin:6px 0 10px}h3{font:700 2
 .sub{color:var(--soft);margin:0 0 6px}
 .p{margin:0 0 20px;font-size:var(--fs);line-height:2;overflow-wrap:break-word;scroll-margin-top:70px}
 .m{color:var(--red);font-weight:700}
-.refs{margin:-14px 0 22px;font-size:16px}.refs summary{cursor:pointer;color:var(--blue);padding:8px 0}.refs p{margin:0 0 4px;color:var(--soft)}.refs a{display:inline-block;padding:3px 0;margin-inline-end:12px}
+.refs{margin:-12px 0 26px;padding-inline-start:12px;border-inline-start:3px solid var(--line);font-size:16px;line-height:2.1;color:var(--soft)}.refs a{padding:6px 3px}
 .les{background:var(--wash);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:17px}.les a{display:inline-block;padding:5px 0;margin-inline-start:12px}
 .go{display:block;width:100%;background:#1b3a9c;color:#fff;border-radius:6px;margin:14px 0;font-size:18px;min-height:52px}
 .toc details{border-bottom:1px solid var(--line)}.toc summary{font:500 20px/1.5 var(--ui);padding:12px 0;cursor:pointer}.toc details div{padding:0 14px 10px 0}.toc details button{display:block;width:100%;text-align:start;font:19px/1.6 Amiri,serif}
@@ -48,8 +48,8 @@ const glue=(h,s,x)=>h+(h&&!/^\s*[،.:؛)]/.test(s)?' ':'')+x;
 function para(p){let h='';
   if(p.f){const t=p.s.filter(s=>typeof s==='string').join('').trim(),g=p.s.filter(Array.isArray);return`<h3 id="p${p.i}">${esc(t)}</h3>`+(g.length?`<p class="p">${g.map(s=>'('+esc(s[0])+')').join(' ')}</p>`:'')}
   for(const x of p.s)h=typeof x==='string'?glue(h,x.trim(),`<span class="m">${esc(x.trim())}</span>`):glue(h,'(',`(${esc(x[0])})`);
-  const r=[],m={};p.s.forEach(s=>Array.isArray(s)&&s[1].forEach(x=>(m[x[0]]??=new Map).set(x[1],x[2])));for(const k of'uwt')if(m[k])r.push([...m[k]].map(([a,b])=>link(BK[k][0],b,BK[k][1]+ar(a))).join(' '));
-  return`<div id="p${p.i}"><p class="p">${h}</p>${r.length?`<details class="refs"><summary>المصادر</summary>${r.map(x=>`<p>${x}</p>`).join('')}</details>`:''}</div>`}
+  const r=[],m={};p.s.forEach(s=>Array.isArray(s)&&s[1].forEach(x=>(m[x[0]]??=new Map).set(x[1],x[2])));for(const k of'uwt')if(m[k])r.push(BK[k][1]+[...m[k]].map(([a,b])=>link(BK[k][0],b,ar(a))).join('، '));
+  return`<div id="p${p.i}"><p class="p">${h}</p>${r.length?`<p class="refs">المصادر: ${r.map(x=>`<span>${x}</span>`).join('؛ ')}</p>`:''}</div>`}
 function bab(n,at){const b=L[n];document.title=b.t+' - شرح عمدة الفقه';M.className='w';
   const x=[];if(b.r)x.push(link(37008,b.r,'الراجحي'));if(b.o)x.push(link(37427,b.o,'أسامة سليمان'));if(b.k)x.push(link(23745,b.k,'الخضير'));
   M.innerHTML=(b.kt!==b.t?`<p class="sub">${esc(b.kt)}</p>`:'')+`<h2>${esc(b.t)}</h2>`+(x.length?`<div class="les">دروس في هذا الباب:${x.join('')}</div>`:'')+b.p.map(p=>para(p)).join('')+`<div class="next">${n?`<button data-b="${n-1}">السابق: ${esc(L[n-1].t)}</button>`:'<span></span>'}${L[n+1]?`<button data-b="${n+1}">التالي: ${esc(L[n+1].t)}</button>`:''}</div>`;
@@ -57,7 +57,7 @@ function bab(n,at){const b=L[n];document.title=b.t+' - شرح عمدة الفق�
 function home(){M.className='w';document.title='شرح عمدة الفقه';const l=st.get('last',null);let n=0;
   M.innerHTML=`<h1>شرح عمدة الفقه</h1><p class="sub">شرح موجز ممزوج بمتن الإمام موفق الدين ابن قدامة (ت ٦٢٠هـ)</p>${l!=null&&L[l]?`<button class="go" data-b="${l}">تابع القراءة: ${esc(L[l].t)}</button>`:'<button class="go" data-b="0">ابدأ القراءة</button>'}<div class="toc">${K.map(k=>`<details><summary>${esc(k.t)}</summary><div>${k.b.map(b=>`<button data-b="${n++}">${esc(b.t)}</button>`).join('')}</div></details>`).join('')}</div>
   <section class="about"><h3>منهج الشرح</h3><p>المقصود توضيح معاني الكتاب على ما ذهب إليه المؤلف، من غير تصحيح لترجيحاته. ومن أراد القول الراجح فليرجع إلى الشروح المطولة، لئلا يقع في التقليد الأعمى.</p>
-  <p>المتن بالأحمر، والشرح بين القوسين ( ). وتحت الفقرة «المصادر»، وهي مواضع شرح العبارة في الكتب.</p>
+  <p>المتن بالأحمر، والشرح بين القوسين ( ). وتحت كل فقرة مصادر شرحها بالصفحة، واضغط رقم الصفحة لفتحها في تراث.</p>
   <h3>المصادر</h3><p>العدة شرح العمدة، بهاء الدين المقدسي (ت ٦٢٤هـ)، دار الحديث، القاهرة، ١٤٢٤هـ.</p><p>شرح عمدة الفقه، ابن تيمية (ت ٧٢٨هـ)، دار عطاءات العلم: الطهارة والصلاة والصيام والحج.</p><p>وبل الغمامة في شرح عمدة الفقه، عبد الله الطيار، دار الوطن، ١٤٢٩-١٤٣٢هـ.</p><p>دروس مفرغة: شرح عمدة الفقه للراجحي، والتعليق على العدة لأسامة سليمان، وشرح كتاب الصيام للخضير.</p>
   <p class="sub">أُعد أكثر الشرح بمساعدة الذكاء الاصطناعي، ولم يكتمل التدقيق. فراجع المطبوع قبل النقل.</p></section>`;scrollTo(0,0)}
 function search(v=''){M.className='w';M.innerHTML='<input id="q" type="search" placeholder="ابحث في المتن والتعليقات" aria-label="بحث" autocomplete="off"><div id="res"></div>';scrollTo(0,0);$('#q').value=v;$('#q').focus();let t;$('#q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(find,180)});find()}
