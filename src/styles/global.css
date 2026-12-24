@@ -222,8 +222,6 @@ img { max-width: 100%; height: auto; }
 .social svg { fill: currentColor; }
 .social a:hover, .social a:focus-visible { color: #fff; background: var(--brand); border-color: var(--brand); }
 
-.site-foot .credit { flex-basis: 100%; text-align: center; font-size: .78rem; margin-top: .5rem; }
-.site-foot .credit a { text-decoration: none; } .site-foot .credit a:hover { color: var(--ink); text-decoration: underline; }
 .foot-mark { display: block; } .foot-mark img { width: 64px; height: auto; opacity: .85; }
 .foot-mark:hover img { opacity: 1; }
 
