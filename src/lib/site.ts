@@ -19,6 +19,7 @@ export const postUrl = (p: Post) => url(`/posts/${p.id}/`);
 // and a numbered list of all its articles, with no part numbers in titles.
 export const SERIES: Record<string, string> = {
   'hadith-codification': 'ഹദീസ് ക്രോഡീകരണ ചരിത്രം',
+  'bukhari-misconceptions': 'സ്വഹീഹുൽ ബുഖാരിയെക്കുറിച്ചുള്ള തെറ്റിദ്ധാരണകൾ',
 };
 
 // Every page that gets built, unlisted previews included.
