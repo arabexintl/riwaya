@@ -476,31 +476,29 @@ img { max-width: 100%; height: auto; }
 .ref-pop .ref-ml { margin-top: .5rem; }
 .ref-pop .ref-ml + .ref-src { margin-top: .5rem; font-size: .85em; opacity: .8; }
 
-/* Hadith books: tiles drawn as book covers, with the spine on the left. Cover colours stay the same in dark mode. */
+/* Hadith books: same plain tiles as the topics on the home page */
 .hb-page { max-width: 68rem; }
 .hb-group + .hb-group { margin-top: 3rem; }
-.hb-head { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.hb-head { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
 .hb-head h2 { font-size: 1.45rem; line-height: 1.5; margin: 0; }
 .hb-group-ar { font-family: var(--ar); font-size: 1.7rem; line-height: 1.5; color: var(--gold); }
-.hb-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.hb-tile { position: relative; display: flex; flex-direction: column; padding: 1.25rem 1.35rem 1.15rem 2.4rem; border: 1px solid #ffffff1f; border-radius: 4px 8px 8px 4px; color: #fbf7ee; scroll-margin-top: 1rem; }
-.hb-tile::before { content: ''; position: absolute; top: 0; bottom: 0; left: .85rem; width: 8px; border: solid #d4b072; border-width: 0 1px 0 3px; }
-.hb-tile.lapis { background: #27466f; } .hb-tile.plum { background: #3f3344; } .hb-tile.maroon { background: #6b2f35; }
-.hb-tile:target { outline: 3px solid var(--gold); outline-offset: 3px; }
-.hb-ar { font-family: var(--ar); font-weight: 700; font-size: 1.9rem; line-height: 1.6; text-align: right; }
-.hb-tile h3 { margin: .35rem 0 0; font-size: 1.3rem; line-height: 1.5; }
+.hb-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.hb-tile { position: relative; display: flex; flex-direction: column; padding: 1rem 1.25rem 1.1rem; border: 1px solid var(--rule); border-top: 3px solid var(--ink); background: var(--surface); scroll-margin-top: 1rem; }
+.hb-tile:target { border-color: var(--lapis); }
+.hb-ar { font-family: var(--ar); font-size: 1.7rem; line-height: 1.6; text-align: right; color: var(--gold); }
+.hb-tile h3 { margin: .25rem 0 0; font-size: 1.2rem; line-height: 1.5; }
 .hb-tile h3 a { color: inherit; text-decoration: none; }
 .hb-tile h3 a::after { content: ''; position: absolute; inset: 0; }
-.hb-tile h3 a:hover { text-decoration: underline; }
+.hb-tile h3 a:hover { color: var(--lapis); }
 .hb-tile p { font-family: var(--ui); margin: 0; line-height: 1.6; }
-.hb-tile .hb-author { color: #ecd9b0; font-size: .95rem; }
+.hb-tile .hb-author { color: var(--muted); font-size: .95rem; }
 .hb-author span { white-space: nowrap; }
 .hb-tile .hb-known { margin: .7rem 0 1rem; font-size: 1rem; }
-.hb-tile .hb-count { margin-top: auto; padding-top: .7rem; border-top: 1px solid #ffffff33; font-size: .95rem; }
-.hb-count b { color: #e6c587; font-size: 1.45rem; line-height: 1.2; margin-right: .2rem; }
+.hb-tile .hb-count { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }
+.hb-count b { color: var(--ink); font-size: 1.15rem; margin-right: .15rem; }
 @media (max-width: 900px) { .hb-tiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .hb-tiles { grid-template-columns: 1fr; } }
-@media print { .hb-tile { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; } }
+@media print { .hb-tile { break-inside: avoid; } }
 
 /* Source of a translated piece: book, author, place in the book */
 .prose .source-box { margin: 0 0 1.75rem; padding: .7rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--wash); font-family: var(--ui); font-size: .9rem; line-height: 1.6; color: var(--muted); }

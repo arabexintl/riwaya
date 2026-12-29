@@ -1,5 +1,4 @@
 ---
-import '@fontsource/amiri/arabic-700.css';
 import Base from '../layouts/Base.astro';
 import { BOOK_GROUPS } from '../data/hadith-books';
 import { url } from '../lib/site';
@@ -16,7 +15,7 @@ import { url } from '../lib/site';
         </div>
         <ul class="hb-tiles">
           {g.books.map((b) => (
-            <li class={`hb-tile ${b.cover}`} id={b.id}>
+            <li class="hb-tile" id={b.id}>
               <span class="hb-ar" lang="ar" dir="rtl">{b.ar}</span>
               <h3>{b.href ? <a href={url(b.href)}>{b.name}</a> : b.name}</h3>
               <p class="hb-author">{b.author} <span>(ഹി. {b.years})</span></p>
