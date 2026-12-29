@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
+import { BOOK_COUNT } from '../data/hadith-books';
 import { HADITHS } from '../data/hadith-index';
 import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
@@ -42,6 +43,13 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
             </a>
           </li>
         ))}
+        <li>
+          <a href={url('/hadith-books/')}>
+            <span class="name">ഹദീസ് ഗ്രന്ഥങ്ങൾ</span>
+            <span class="count">{BOOK_COUNT} ഗ്രന്ഥങ്ങൾ</span>
+            <span class="blurb">കുതുബുസ്സിത്തയും മറ്റ് പ്രധാന ഹദീസ് ഗ്രന്ഥങ്ങളും പരിചയപ്പെടാം</span>
+          </a>
+        </li>
         <li>
           <a href={url('/hadith-index/')}>
             <span class="name">ഇൻഡെക്സ്</span>
