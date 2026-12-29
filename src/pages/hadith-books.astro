@@ -1,0 +1,32 @@
+---
+import '@fontsource/amiri/arabic-700.css';
+import Base from '../layouts/Base.astro';
+import { BOOK_GROUPS } from '../data/hadith-books';
+import { url } from '../lib/site';
+---
+<Base title="ഹദീസ് ഗ്രന്ഥങ്ങൾ" description="കുതുബുസ്സിത്ത ഉൾപ്പെടെ ഒമ്പത് പ്രധാന ഹദീസ് ഗ്രന്ഥങ്ങൾ: രചിച്ച ഇമാമുമാർ, പ്രത്യേകതകൾ, ഹദീസുകളുടെ എണ്ണം." current="hadith-books">
+  <div class="page hb-page">
+    <h1>ഹദീസ് ഗ്രന്ഥങ്ങൾ</h1>
+    <p class="lead">പ്രധാനപ്പെട്ട ഒമ്പത് ഹദീസ് ഗ്രന്ഥങ്ങളും അവ രചിച്ച ഇമാമുമാരും.</p>
+    {BOOK_GROUPS.map((g) => (
+      <section class="hb-group" aria-labelledby={g.id}>
+        <div class="hb-head">
+          <h2 id={g.id}>{g.name}</h2>
+          {g.ar && <span class="hb-group-ar" lang="ar" dir="rtl">{g.ar}</span>}
+        </div>
+        <ul class="hb-tiles">
+          {g.books.map((b) => (
+            <li class={`hb-tile ${b.cover}`} id={b.id}>
+              <span class="hb-ar" lang="ar" dir="rtl">{b.ar}</span>
+              <h3>{b.href ? <a href={url(b.href)}>{b.name}</a> : b.name}</h3>
+              <p class="hb-author">{b.author} <span>(ഹി. {b.years})</span></p>
+              <p class="hb-known">{b.known}</p>
+              <p class="hb-count"><b>{b.count}</b> ഹദീസുകൾ</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="hb-more">കുതുബുസ്സിത്തയെക്കുറിച്ച് ഇമാം മിസ്സി പറഞ്ഞതും ഹദീസ് ക്രോഡീകരണത്തിന്റെ ചരിത്രവും: <a href={url('/posts/hadith-codification/')}>ഹദീസ് ക്രോഡീകരണ ചരിത്രം</a></p>
+  </div>
+</Base>
