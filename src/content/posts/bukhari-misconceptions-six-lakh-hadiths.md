@@ -11,7 +11,7 @@ unlisted: true
 ---
 
 <aside class="source-box">
-<p><strong>ഗ്രന്ഥം:</strong> സ്വഹീഹുൽ ബുഖാരിക്കെതിരായ സമകാലിക വിമർശനങ്ങൾ</p>
+<p><strong>ഗ്രന്ഥം:</strong> സ്വഹീഹുൽ ബുഖാരിക്കെതിരായ സമകാലിക വിമർശനങ്ങൾ<span class="ref"><button type="button" class="ref-btn" aria-label="അവലംബം" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"></path><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"></path></svg></button><span class="ref-text">(<span lang="ar" dir="rtl">أبرز الطعون المعاصرة في الجامع الصحيح للبخاري</span>)</span></span></p>
 <p><strong>ഗ്രന്ഥകർത്താവ്:</strong> ഡോ. അബ്ദുർറഹ്മാൻ ബിൻ അബ്ദിൽ അസീസ് അൽ-അഖ്ൽ</p>
 <p><strong>ഭാഗം:</strong> രണ്ടാം അധ്യായം, മൂന്നാം തെറ്റിദ്ധാരണ, പേ. 24–27</p>
 </aside>
