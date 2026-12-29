@@ -501,6 +501,6 @@ img { max-width: 100%; height: auto; }
 @media print { .hb-tile { break-inside: avoid; } }
 
 /* Source of a translated piece: book, author, place in the book */
-.prose .source-box { margin: 0 0 1.75rem; padding: .7rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--wash); font-family: var(--ui); font-size: .9rem; line-height: 1.6; color: var(--muted); }
+.prose .source-box { margin: 2rem 0 0; padding: .7rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--wash); font-family: var(--ui); font-size: .9rem; line-height: 1.6; color: var(--muted); }
 .prose .source-box p { margin: .15rem 0; }
 .prose .source-box strong { color: var(--ink); }
