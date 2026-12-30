@@ -47,7 +47,11 @@ def edits(o,t):
 # (hadith number, or (kitab, place of the bab) for a heading): additions seen in the Sultaniyya
 ADD={(3,3),1334,2646,2887,4305,4961,5386,5415,6464,7375,7427,(24,10)}
 # places where the print was seen to support our copy, or where the two copies follow another order of babs
-KEEP={(10,122),(16,5),(77,60),(97,19),3071}|{(61,b) for b in range(6,14)}
+KEEP={(10,122),(16,5),(77,60),(97,19),1277,3071}|{(61,b) for b in range(6,14)}
+# read off the scans of the Sultaniyya (archive.org, sa71mir_gmail_P03), where all three copies follow its margin
+PRINT=[(2095,'كادت تنشق','كادت أن تنشق'),(2099,'حدثنا علي بن عبد الله، حدثنا','حدثنا علي، حدثنا'),(2157,'، يقول: «بايعت','، «بايعت'),
+  (2162,'عبيد الله العمري','عبيد الله'),(7013,'قال أبو عبد الله','قال محمد'),(7017,' وما كان من النبوة فإنه لا يكذب',''),
+  ((34,33),'شراء الإمام الحوائج','شراء الحوائج'),((71,0),'يعق عنه','يعق')]
 def collate(kitabs,files,log=None):
     log=log if log is not None else []
     S=[] # every string, as [owner list, index, text]
@@ -125,6 +129,10 @@ def collate(kitabs,files,log=None):
         own,i,_,x=S[si]
         for s,e,r in sorted(ch,key=lambda c:(c[0],c[1]),reverse=True): x=x[:s]+r+x[e:]
         own[i]=clean(x)
+    for key,a,b in PRINT:
+        hit=[(o,i) for o,i,at,_ in S if key==(at[3] if at[2]=='h' else at[:2]) and a in o[i]]
+        assert len(hit)==1,(key,len(hit))
+        o,i=hit[0];o[i]=o[i].replace(a,b,1)
     return log
 def clean(x):
     x=re.sub(r'[ ]+',' ',x)
