@@ -26,10 +26,29 @@ section: "hadith-authority"
 
 ലേഖനം എഴുതിയത് ആരെന്ന് അറിയാമെങ്കിൽ ആ പേര് `author` എന്നതിൽ ചേർക്കുക. പേര് പറഞ്ഞിട്ടില്ലെങ്കിൽ `author` വരി ഒഴിവാക്കുക. "Team Riwaya" എന്ന് ചേർക്കേണ്ടത് അങ്ങനെ പ്രത്യേകം പറഞ്ഞിട്ടുള്ള ലേഖനങ്ങളിൽ മാത്രം.
 
+## പുതിയ പോസ്റ്റർ ചേർക്കാൻ
+
+`src/content/posters/` ഫോൾഡറിൽ ഒരു `.md` ഫയൽ ഉണ്ടാക്കുക (ഫയലിന്റെ പേരാണ് ലിങ്ക്). പോസ്റ്റർ ചിത്രം തനിയെ ഉണ്ടാകും, "പോസ്റ്ററുകൾ" പേജിൽ മറ്റുള്ളവയോടൊപ്പം മാറിമാറി വരികയും ചെയ്യും.
+
+```yaml
+---
+title: "പോസ്റ്ററിന്റെ ചെറിയ തലക്കെട്ട്"
+intro: "عن أنس رضي الله عنه، عن النبي ﷺ قال:"   # സ്വഹാബി മുതൽ
+hadith: "ഹദീസിന്റെ അറബി മൂലം («» ചേർക്കേണ്ട)"
+after: "ഹദീസിന് ശേഷം റാവിയുടെ വാക്കുകളുണ്ടെങ്കിൽ"   # നിർബന്ധമില്ല
+meaning: "മലയാളം ആശയം, സ്വഹാബിയുടെ പേര് മുതൽ"
+source: "ബുഖാരി: 13, മുസ്‌ലിം: 45"   # ആരെല്ലാം ഉദ്ധരിച്ചു
+thought: "ചെറിയ കുറിപ്പ്"   # നിർബന്ധമില്ല
+pubDate: 2026-12-30
+unlisted: true   # ലിങ്ക് വഴി മാത്രം കാണാൻ; പ്രസിദ്ധീകരിക്കുമ്പോൾ ഒഴിവാക്കുക
+---
+```
+
 ## Developer notes
 
 Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 `npm install`, `npm run dev`, `npm run build`.
+Posters: `src/pages/poster-art/[id].astro` is the design; `scripts/make-posters.mjs` photographs it at build time (so images are missing under `npm run dev`) and stops the build if the text cannot fit. `src/components/PosterBox.astro` is the rotating box on `/posters/`; the menu item appears once a listed poster exists.
 `scripts/legacy-redirects.json` maps old riwayanet.blogspot.com URLs to the new ones.
 
 ## മുസ്ത്വലഹാത് (glossary)

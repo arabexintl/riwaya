@@ -504,3 +504,30 @@ img { max-width: 100%; height: auto; }
 .prose .source-box { margin: 2rem 0 0; padding: .7rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--wash); font-family: var(--ui); font-size: .9rem; line-height: 1.6; color: var(--muted); }
 .prose .source-box p { margin: .15rem 0; }
 .prose .source-box strong { color: var(--ink); }
+
+/* Hadith poster series */
+.page.pbox-page { padding-top: 1.25rem; }
+.pbox { max-width: 30rem; margin: 0 auto; }
+.pbox-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pbox-track::-webkit-scrollbar { display: none; }
+.pbox-track li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding-bottom: 4px; }
+.pbox-track img { display: block; width: 100%; border: 1px solid var(--rule); }
+.pbox-bar { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-bottom: .6rem; font-family: var(--ui); color: var(--muted); }
+.pbox-bar[hidden] { display: none; }
+.pbox-bar button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.pbox-bar button:hover { color: var(--lapis); }
+.pbox-bar svg { width: 22px; height: 22px; }
+.pbox-count { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.pbox-count b { color: var(--ink); }
+.pbox-play .i-play, .pbox-bar.off .i-pause { display: none; }
+.pbox-bar.off .i-play { display: block; }
+.ps-one { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.ps-one .crumb { font-family: var(--ui); color: var(--muted); margin: 0; }
+.ps-one .crumb a { color: var(--muted); }
+.ps-one h1 { font-size: 1.5rem; line-height: 1.55; margin: .25rem 0 1rem; }
+.ps-img { display: block; width: 100%; border: 1px solid var(--rule); }
+.ps-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.ps-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); font: 400 .95rem/1.4 var(--ui); text-decoration: none; cursor: pointer; }
+.ps-btn[hidden] { display: none; }
+.ps-btn svg { width: 20px; height: 20px; flex: none; }
+.ps-btn:hover { border-color: var(--lapis); color: var(--lapis); }

@@ -2,19 +2,23 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeArabic from './src/lib/rehype-arabic.mjs';
 import rehypeRefs from './src/lib/rehype-refs.mjs';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
-// Unlisted articles (unlisted: true) are built at their link but kept out of the sitemap.
-const dir = './src/content/posts';
-const unlisted = readdirSync(dir).filter((f) => f.endsWith('.md'))
-  .filter((f) => /^unlisted:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? ''))
-  .map((f) => `/posts/${f.replace(/\.md$/, '')}/`);
+// Unlisted articles and posters (unlisted: true) are built at their link but kept out of the sitemap.
+const unlistedIn = (kind) => {
+  const dir = `./src/content/${kind}`;
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.md'))
+    .filter((f) => /^unlisted:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? ''))
+    .map((f) => `/${kind}/${f.replace(/\.md$/, '')}/`);
+};
+const unlisted = [...unlistedIn('posts'), ...unlistedIn('posters')];
 
 export default defineConfig({
   site: 'https://riwaya.blog',
   base: '/',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/og/') && !page.includes('/umdat-al-fiqh/') && !page.endsWith('/topics/') && !unlisted.some((u) => page.endsWith(u)) })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/og/') && !page.includes('/poster-art/') && !page.includes('/umdat-al-fiqh/') && !page.endsWith('/topics/') && !unlisted.some((u) => page.endsWith(u)) })],
   // The five-part codification series was merged into one article.
   redirects: {
     '/posts/hadith-codification-sunnah-and-writing/': '/posts/hadith-codification/',
