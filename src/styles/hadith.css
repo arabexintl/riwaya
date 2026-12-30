@@ -1,0 +1,110 @@
+/* /hadith/: the hadith library, set like a printed Arabic edition: a contents page with leaders,
+   hadith numbers in the margin, and the words in «» told apart from the chain. Interface in Arabic. */
+:root { --hf: 1; }
+.hd-page { --ui: var(--ar); max-width: 46rem; font-family: var(--ar); font-size: 1.15rem; }
+.hd-page a { text-underline-offset: .3em; }
+.hd-crumb { margin: 0 0 1rem; color: var(--muted); }
+.hd-crumb a { color: var(--muted); }
+.hd-book h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.6; margin: 0; }
+.hd-by { color: var(--muted); margin: 0; }
+.hd-by bdi, .hd-where bdi { white-space: nowrap; }
+.hd-by span { margin-inline-start: 1.5rem; }
+.hd-title { text-align: center; padding: .5rem 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 3px double var(--rule); }
+.hd-title h1 { font-size: clamp(2.8rem, 9vw, 4rem); line-height: 1.5; color: var(--gold); }
+.hd-page h2 { font-weight: 400; font-size: 1.6rem; line-height: 1.6; margin: 2rem 0 .5rem; }
+
+/* controls */
+.hd-jump { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.hd-title + .hd-jump { justify-content: center; }
+.hd-jump input, .hd-jump button, .hd-toc, .hd-set summary, .hd-set button { height: 2.75rem; padding: .15rem .9rem 0; font: inherit; font-size: 1.05rem; line-height: 2.4rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+.hd-jump input { width: 6.5rem; cursor: text; }
+.hd-jump button { color: var(--lapis); }
+.hd-jump button:hover, .hd-toc:hover, .hd-set summary:hover, .hd-set button:hover { border-color: var(--lapis); }
+.hd-jump [role="alert"]:empty { display: none; }
+.hd-jump [role="alert"] { flex-basis: 100%; }
+.hd-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-start; gap: .5rem; margin: 1rem 0 0; padding: .6rem 0; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.hd-toc { display: none; text-decoration: none; }
+.hd-one .hd-toc { display: block; }
+.hd-set { position: relative; margin-inline-start: auto; }
+.hd-set summary { list-style: none; }
+.hd-set summary::-webkit-details-marker { display: none; }
+.hd-set[open] summary { border-color: var(--lapis); color: var(--lapis); }
+.hd-set > div { position: absolute; inset-inline-end: 0; top: calc(100% + .4rem); display: flex; gap: .5rem; padding: .6rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 6px 20px rgb(0 0 0 / .12); }
+.hd-size { display: flex; gap: .5rem; }
+.hd-set button { white-space: nowrap; }
+.hd-harakat[aria-pressed="true"] { border-color: var(--lapis); color: var(--lapis); }
+
+/* contents pages: heading, dotted leader, hadith numbers */
+.hd-kitabs, .hd-babs ol { list-style: none; margin: 0; padding: 0; }
+.hd-kitabs a, .hd-babs a { display: flex; align-items: baseline; gap: .6rem; padding: .5rem 0; text-decoration: none; color: var(--ink); }
+.hd-kitabs i, .hd-babs i { flex: 1 1 1.5rem; min-width: 1.5rem; border-bottom: 1.5px dotted color-mix(in srgb, var(--muted) 55%, transparent); }
+.hd-num, .hd-range { color: var(--muted); white-space: nowrap; }
+.hd-num { width: 2.2rem; flex: none; color: var(--gold); }
+.hd-t { font-size: 1.3rem; line-height: 1.7; }
+.hd-babs .hd-t { font-size: 1.2rem; padding-inline-start: 1.25rem; text-indent: -1.25rem; }
+.hd-kitabs a:hover .hd-t, .hd-babs a:hover .hd-t { color: var(--lapis); }
+.hd-babs { scroll-margin-top: 5rem; }
+
+/* the text */
+.hd-js .hd-text section:not(.on), .hd-one .hd-babs, .hd-one .hd-kitab-nav, .hd-one .hd-book { display: none; }
+.hd-text { font-size: calc(1.45rem * var(--hf)); line-height: 2.15; }
+.hd-text section, .hd-h, .hd-h > span { scroll-margin-top: 5rem; }
+.hd-where { display: flex; justify-content: space-between; gap: 1rem; margin: .75rem 0 0; font-size: 1.05rem; line-height: 1.8; color: var(--muted); }
+.hd-text h2 { font-size: calc(1.7rem * var(--hf)); line-height: 1.8; color: var(--gold); text-align: center; text-wrap: balance; margin: 1rem 0 1.25rem; }
+.hd-text p { margin: 0 0 .5rem; }
+.hd-text .hd-where { margin-top: .75rem; }
+.hd-intro { color: var(--claim-ink); font-size: .92em; }
+.hd-h { position: relative; display: flex; flex-direction: column; padding: 1.1rem 0 .5rem; border-top: 1px solid var(--rule); }
+.hd-h > span { position: absolute; top: 0; }
+.hd-head { display: contents; }
+.hd-no { order: -1; align-self: flex-start; font-size: 1.3rem; line-height: 1.5; color: var(--gold); text-decoration: none; }
+.hd-step { order: 1; display: flex; gap: 1.5rem; font-size: 1.05rem; line-height: 1.6; }
+.hd-step a, .hd-copy { font: inherit; color: var(--muted); text-decoration: none; padding: .5rem 0; }
+.hd-copy { background: none; border: 0; cursor: pointer; }
+.hd-step a:first-of-type { margin-inline-start: auto; }
+.hd-step a:hover, .hd-copy:hover { color: var(--lapis); text-decoration: underline; }
+.hd-q { color: var(--lapis); }
+.hd-h:target .hd-no, .hd-h:has(> span:target) .hd-no { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.hd-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 1.05rem; line-height: 1.7; }
+.hd-next a { color: var(--muted); text-decoration: none; }
+.hd-next a:last-child { text-align: left; }
+.hd-next a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.25rem; color: var(--lapis); }
+.hd-back { text-align: center; font-size: 1.1rem; }
+.hd-source { margin-top: 3rem; padding-top: .5rem; border-top: 3px double var(--rule); }
+.hd-source p { margin: 0 0 .35rem; color: var(--muted); }
+
+@media (min-width: 700px) {
+  .hd-h { display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr); column-gap: 1rem; }
+  .hd-no { grid-column: 1; grid-row: 1; justify-self: start; line-height: calc(3.1rem * var(--hf)); }
+  .hd-h > p, .hd-step { grid-column: 2; }
+  .hd-h > p { text-align: justify; }
+}
+/* room for the bab list beside the text */
+@media (min-width: 1000px) {
+  .hd-one .hd-reader { max-width: 74rem; }
+  .hd-one .hd-cols { display: grid; grid-template-columns: 19rem minmax(0, 46rem); justify-content: space-between; }
+  .hd-one .hd-babs { display: block; position: sticky; top: 4rem; align-self: start; height: calc(100vh - 4rem); overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 1.5rem; border-inline-end: 1px solid var(--rule); }
+  .hd-one .hd-babs h2 { font-size: 1.3rem; margin: 1rem 0 .25rem; }
+  .hd-one .hd-babs .hd-t { font-size: 1.05rem; }
+  .hd-one .hd-babs i { border: 0; }
+  .hd-one .hd-toc, .hd-one .hd-back { display: none; }
+  .hd-babs a[aria-current] .hd-t { color: var(--lapis); text-decoration: underline; }
+}
+@media (max-width: 640px) {
+  .hd-text { font-size: calc(1.4rem * var(--hf)); line-height: 2.05; }
+  .hd-bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hd-bar .hd-jump input { width: 5.5rem; }
+}
+@media print { .hd-bar, .hd-babs, .hd-next, .hd-step { display: none !important; } }
+
+/* /hadith-books/<book>/: the introduction to a book and its printed copy */
+.hd-about h1 [lang="ar"] { display: block; font-family: var(--ar); font-weight: 400; color: var(--gold); text-align: left; font-size: 1.5em; line-height: 1.7; }
+.hd-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 1.25rem 0 0; font-family: var(--ui); }
+.hd-about .hd-go { padding: .55rem 1.25rem; color: var(--paper); background: var(--lapis); border-radius: 4px; text-decoration: none; }
+.hd-cite { font-family: var(--ui); font-size: .85em; }
+.hd-cite a { color: var(--muted); }
+.hd-facts { margin: 0 0 1.5rem; border-top: 1px solid var(--rule); font-family: var(--ui); line-height: 1.8; }
+.hd-facts dt { padding-top: .6rem; color: var(--muted); font-size: .9em; }
+.hd-facts dd { margin: 0; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+@media (min-width: 700px) { .hd-facts { display: grid; grid-template-columns: 11rem 1fr; } .hd-facts dt, .hd-facts dd { padding: .6rem 0; border-bottom: 1px solid var(--rule); } }
