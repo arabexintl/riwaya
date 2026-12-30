@@ -36,6 +36,11 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 
 പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്; അവ "മുസ്ത്വലഹാത്" പേജിൽ മാത്രമാണ് കാണിക്കുന്നത്. `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
 
+## Hadith library
+
+`/hadith/<book>/` lists the kitabs of a book and `/hadith/<book>/<kitab>/` holds the full text of one kitab; every hadith has the anchor `#h<number>`. The pages are `noindex` and left out of the sitemap, and nothing links to them yet. `src/lib/hadith.ts` lists the books; the text is in `data/hadith/<book>/`, one file per kitab.
+Never edit those files by hand. `scripts/hadith/import-bukhari.py` makes them, and its header names the source of the letters and of the harakat. The Bukhari text is under CC BY-NC-SA 4.0 (OpenITI) and the harakat under ODbL 1.0 (Open-Hadith-Data); keep both credits on the book page.
+
 ## Unlisted pages
 
 `public/sunan-tirmidhi/` (https://riwaya.blog/sunan-tirmidhi/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.

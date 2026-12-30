@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HadithJump from '../../../components/HadithJump.astro';
+import { books, hadiths, range } from '../../../lib/hadith';
+import { url } from '../../../lib/site';
+import '../../../styles/hadith.css';
+export const getStaticPaths = () => books.map((book) => ({ params: { book: book.id }, props: { book } }));
+const { book } = Astro.props;
+const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
+---
+<Base title={book.name} description={`${book.name}: കിതാബുകളും ബാബുകളും ഹദീസുകളും.`} current="hadith-books">
+  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+  <div class="page hd-page">
+    <p class="hd-crumb"><a href={url('/hadith-books/')}>ഹദീസ് ഗ്രന്ഥങ്ങൾ</a></p>
+    <header class="hd-book">
+      <h1>{book.name}</h1>
+      <p class="hd-book-ar" lang="ar" dir="rtl">{book.ar}</p>
+      <p class="hd-by">{book.author}</p>
+      <p class="hd-by">{book.kitabs.length} കിതാബുകൾ, {total} ഹദീസുകൾ</p>
+    </header>
+    <HadithJump book={book} />
+    <h2>കിതാബുകൾ</h2>
+    <ol class="hd-kitabs" dir="rtl">
+      {book.kitabs.map((k) => (
+        <li><a href={url(`/hadith/${book.id}/${k.n}/`)}>
+          <span class="hd-num">{k.n}</span>
+          <span class="hd-t" lang="ar">{k.t}</span>
+          <span class="hd-range" dir="ltr">{range(hadiths(k))}</span>
+        </a></li>
+      ))}
+    </ol>
+    <section class="hd-source">
+      <h2>ഈ കോപ്പിയെക്കുറിച്ച്</h2>
+      <p>{book.edition}</p>
+      {book.sources.map((s) => <p>{s.label}: <a href={s.href}>{s.text}</a> (<a href={s.licenceHref}>{s.licence}</a>)</p>)}
+      <p>അക്ഷരങ്ങൾ രണ്ട് കോപ്പികളിലും ഒന്നായ വാക്കുകൾക്ക് മാത്രമാണ് ഹറകത്ത് ചേർത്തിട്ടുള്ളത്.</p>
+    </section>
+  </div>
+</Base>

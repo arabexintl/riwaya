@@ -1,0 +1,91 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HadithJump from '../../../components/HadithJump.astro';
+import { books, hadiths, label, range } from '../../../lib/hadith';
+import { url } from '../../../lib/site';
+import '../../../styles/hadith.css';
+export const getStaticPaths = () => books.flatMap((book) => book.kitabs.map((kitab, i) => ({ params: { book: book.id, kitab: String(kitab.n) }, props: { book, kitab, i } })));
+const { book, kitab, i } = Astro.props;
+const at = (k: { n: number }) => url(`/hadith/${book.id}/${k.n}/`);
+const prev = book.kitabs[i - 1], next = book.kitabs[i + 1];
+// Neighbouring hadiths, across kitabs too
+const own = hadiths(kitab);
+const ref = (j: number) => {
+  if (j >= 0 && j < own.length) return `#h${own[j].n[0]}`;
+  const k = j < 0 ? prev : next;
+  if (!k) return undefined;
+  const hs = hadiths(k);
+  return `${at(k)}#h${(j < 0 ? hs[hs.length - 1] : hs[0]).n[0]}`;
+};
+const index = new Map(own.map((h, j) => [h, j]));
+const babs = kitab.b.map((b, j) => ({ ...b, id: `b${j}` }));
+const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
+---
+<Base title={`${bare(kitab.t)} | ${book.name}`} description={`${book.name}, ${bare(kitab.t)}: ഹദീസ് ${range(own)}.`} current="hadith-books">
+  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+  <div class="page hd-page">
+    <p class="hd-crumb"><a href={url('/hadith-books/')}>ഹദീസ് ഗ്രന്ഥങ്ങൾ</a> / <a href={url(`/hadith/${book.id}/`)}>{book.name}</a></p>
+    <header class="hd-book">
+      <h1 lang="ar" dir="rtl" class="hd-book-ar">{kitab.t}</h1>
+      <p class="hd-by">കിതാബ് {kitab.n}, ഹദീസ് {range(own)}</p>
+    </header>
+    <div class="hd-bar">
+      <HadithJump book={book} />
+      <button type="button" class="hd-harakat" aria-pressed="true">ഹറകത്ത്</button>
+    </div>
+    <details class="hd-babs" open>
+      <summary>ഈ കിതാബിലെ ബാബുകൾ ({babs.filter((b) => b.t).length})</summary>
+      <ol dir="rtl">
+        {babs.filter((b) => b.t).map((b) => <li><a href={`#${b.id}`}><span lang="ar">{b.t}</span>{b.h.length > 0 && <span class="hd-range" dir="ltr">{range(b.h)}</span>}</a></li>)}
+      </ol>
+    </details>
+    <div class="hd-text" lang="ar" dir="rtl">
+      {babs.map((b) => (
+        <section id={b.id}>
+          {b.t && <h2>{b.t}</h2>}
+          {b.x.map((p) => <p class="hd-intro">{p}</p>)}
+          {b.h.map((h) => {
+            const j = index.get(h)!, p = ref(j - 1), n = ref(j + 1);
+            return (
+              <article class="hd-h" id={`h${h.n[0]}`}>
+                {h.n.slice(1).map((m) => <span id={`h${m}`}></span>)}
+                <div class="hd-head" lang="ml" dir="ltr">
+                  <a class="hd-no" href={`#h${h.n[0]}`}>{label(h.n)}</a>
+                  <span class="hd-step">
+                    {p && <a href={p} aria-label="മുമ്പത്തെ ഹദീസ്">മുമ്പത്തേത്</a>}
+                    {n && <a href={n} aria-label="അടുത്ത ഹദീസ്">അടുത്തത്</a>}
+                  </span>
+                </div>
+                {h.x.map((t) => <p>{t}</p>)}
+              </article>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+    <nav class="hd-next" aria-label="കിതാബുകൾ">
+      {prev ? <a href={at(prev)}>മുമ്പത്തെ കിതാബ്<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
+      {next && <a href={at(next)}>അടുത്ത കിതാബ്<span lang="ar" dir="rtl">{next.t}</span></a>}
+    </nav>
+  </div>
+  <script is:inline>
+    (() => {
+      const b = document.querySelector('.hd-harakat'), box = document.querySelector('.hd-text');
+      let full = null;
+      const set = (on) => {
+        b.setAttribute('aria-pressed', String(on));
+        if (!full) {
+          if (on) return;
+          full = [];
+          const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+          while (w.nextNode()) full.push([w.currentNode, w.currentNode.data]);
+        }
+        for (const [n, t] of full) n.data = on ? t : t.replace(/[\u064b-\u0652]/g, '');
+      };
+      let on = true;
+      try { on = localStorage.getItem('riwaya-harakat') !== '0'; } catch (e) {}
+      set(on);
+      b.addEventListener('click', () => { on = !on; set(on); try { localStorage.setItem('riwaya-harakat', on ? '1' : '0'); } catch (e) {} });
+    })();
+  </script>
+</Base>
