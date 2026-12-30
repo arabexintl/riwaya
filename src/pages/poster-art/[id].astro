@@ -11,6 +11,9 @@ export async function getStaticPaths() {
   return (await allPosterPages()).map((poster) => ({ params: { id: poster.id }, props: { poster } }));
 }
 const d = Astro.props.poster.data;
+// Keep ﷺ and (റ) on the same line as the name before them.
+const tieAr = (s: string) => s.replace(/رَضِيَ اللهُ عَنْ\S+/g, (m) => m.replaceAll(' ', '\u00a0')).replace(/ ﷺ/g, '\u00a0ﷺ');
+const tie = (s: string) => s.replace(/ (?=ﷺ|\(റ\))/g, '\u00a0');
 ---
 <!doctype html>
 <html lang="ml">
@@ -22,14 +25,14 @@ const d = Astro.props.poster.data;
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #27466f; color: #2c252e; font-family: 'Manjari', 'Amiri', sans-serif; }
     .girih { position: absolute; inset: 0; width: 100%; height: 100%; }
-    header { position: absolute; left: 72px; right: 72px; top: 54px; display: flex; justify-content: space-between; align-items: center; gap: 40px; height: 84px; color: #fbf7ee; }
+    header { position: absolute; left: 72px; right: 72px; top: 54px; display: flex; justify-content: center; align-items: center; height: 84px; text-align: center; color: #fbf7ee; }
     header h1 { font: 700 50px/1.35 'Noto Serif Malayalam', serif; text-wrap: balance; }
     /* Ruled like a manuscript page: a gold band between two fine lines */
     .card { --s: 1; position: absolute; left: 72px; right: 72px; top: 172px; bottom: 192px; background: #f9f6ef; padding: 22px; }
     .rule { height: 100%; border: 5px solid #c39a4c; outline: 2px solid #27466f; outline-offset: 5px; box-shadow: inset 0 0 0 6px #f9f6ef, inset 0 0 0 8px #27466f; padding: 44px 50px 36px; }
     .body { height: 100%; overflow: hidden; display: flex; flex-direction: column; }
     .hadith { font: 700 calc(58px * var(--s)) / 1.85 'Amiri', serif; color: #27466f; text-align: center; text-wrap: balance; }
-    .intro { display: block; font-weight: 400; font-size: .68em; color: #2c252e; }
+    .intro { display: block; font-weight: 400; font-size: .72em; line-height: 1.75; color: #2c252e; }
     .meaning { margin-top: calc(26px * var(--s)); font-size: calc(39px * var(--s)); line-height: 1.55; text-align: center; text-wrap: balance; }
     .source { margin-top: calc(14px * var(--s)); font-size: max(25px, calc(29px * var(--s))); line-height: 1.5; color: #8a6424; text-align: center; }
     .top { margin: auto 0; padding-bottom: 20px; }
@@ -56,9 +59,9 @@ const d = Astro.props.poster.data;
   <header><h1>{d.title}</h1></header>
   <main class="card"><div class="rule"><div class="body">
     <div class="top">
-      <p class="hadith" lang="ar" dir="rtl">{d.intro && <span class="intro">{d.intro}</span>}«{d.hadith}»</p>
-      <p class="meaning">{d.meaning}</p>
-      <p class="source">{d.narrator && <>{d.narrator}<br /></>}{d.source}</p>
+      <p class="hadith" lang="ar" dir="rtl">{d.intro && <span class="intro">{tieAr(d.intro)}</span>}«{d.hadith}»{d.after && <span class="intro">{d.after}</span>}</p>
+      <p class="meaning">{tie(d.meaning)}</p>
+      <p class="source">{d.source}</p>
     </div>
     {d.thought && <div class="thought"><p>{d.thought}</p></div>}
   </div></div></main>
