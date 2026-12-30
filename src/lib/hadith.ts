@@ -7,12 +7,13 @@ export interface Hadith { n: number[]; x: string[] }
 export interface Bab { t: string; x: string[]; h: Hadith[] }
 export interface Kitab { n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
-export interface Book { id: string; name: string; ar: string; author: string; years: string; edition: string; sources: Source[]; kitabs: Kitab[] }
+/** also: other places of a hadith, first number → first numbers; made by scripts/hadith/parallels.py */
+export interface Book { id: string; name: string; ar: string; author: string; years: string; edition: string; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
 
-const BOOKS: Omit<Book, 'kitabs'>[] = [
+const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
   {
     id: 'bukhari', name: 'സ്വഹീഹുൽ ബുഖാരി', ar: 'صحيح البخاري', author: 'الإمام محمد بن إسماعيل البخاري',
-    years: '194–256', edition: 'الطبعة السلطانية (بولاق، 1311–1313هـ)، مصورة دار طوق النجاة (1422هـ). ترقيم الأحاديث: محمد فؤاد عبد الباقي.',
+    years: '194–256', edition: 'نسخة رقمية قديمة من المكتبة الشاملة على ترتيب الطبعة السلطانية (بولاق، 1311–1313هـ) في مصورة دار طوق النجاة (1422هـ)، بترقيم محمد فؤاد عبد الباقي. وتخالف المطبوع في ألفاظ يسيرة، وأكثرها في كتاب التفسير؛ فليُرجع إلى المطبوع عند النقل.',
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0001681', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
@@ -22,10 +23,17 @@ const BOOKS: Omit<Book, 'kitabs'>[] = [
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
   ...b,
+  also: JSON.parse(readFileSync(`${root}/${b.id}.parallels.json`, 'utf8')),
   kitabs: readdirSync(`${root}/${b.id}`).filter((f) => f.endsWith('.json')).sort()
     .map((f) => JSON.parse(readFileSync(`${root}/${b.id}/${f}`, 'utf8')) as Kitab),
 }));
 
 export const hadiths = (k: Kitab) => k.b.flatMap((b) => b.h);
+/** Plain letters, for searching and for titles */
+export const bare = (s: string) => s.replace(/[\u0640\u064b-\u0652\u0670]/g, '');
 export const label = (n: number[]) => (n.length > 1 ? `${n[0]}–${n[n.length - 1]}` : String(n[0]));
-export const range = (hs: Hadith[]) => label([hs[0].n[0], ...hs[hs.length - 1].n.slice(-1)].filter((x, i, a) => a.indexOf(x) === i));
+// Lowest to highest: in a few places the print does not follow the order of the numbers
+export const range = (hs: Hadith[]) => {
+  const ns = hs.flatMap((h) => h.n), a = Math.min(...ns), b = Math.max(...ns);
+  return label(a === b ? [a] : [a, b]);
+};
