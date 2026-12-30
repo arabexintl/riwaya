@@ -7,15 +7,15 @@ export interface Hadith { n: number[]; x: string[] }
 export interface Bab { t: string; x: string[]; h: Hadith[] }
 export interface Kitab { n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
-export interface Book { id: string; name: string; ar: string; author: string; edition: string; sources: Source[]; kitabs: Kitab[] }
+export interface Book { id: string; name: string; ar: string; author: string; years: string; edition: string; sources: Source[]; kitabs: Kitab[] }
 
 const BOOKS: Omit<Book, 'kitabs'>[] = [
   {
-    id: 'bukhari', name: 'സ്വഹീഹുൽ ബുഖാരി', ar: 'صحيح البخاري', author: 'ഇമാം മുഹമ്മദ് ബിൻ ഇസ്മാഈൽ അൽ ബുഖാരി (ഹി. 194–256)',
-    edition: 'സുൽത്വാനിയ്യ പതിപ്പ് (ബൂലാഖ്, ഹി. 1311); ദാർ ത്വൗഖിന്നജാത്ത് പുനഃപ്രസിദ്ധീകരിച്ചത് (ഹി. 1422). ഹദീസ് നമ്പർ: മുഹമ്മദ് ഫുആദ് അബ്ദുൽ ബാഖി.',
+    id: 'bukhari', name: 'സ്വഹീഹുൽ ബുഖാരി', ar: 'صحيح البخاري', author: 'الإمام محمد بن إسماعيل البخاري',
+    years: '194–256', edition: 'الطبعة السلطانية (بولاق، 1311–1313هـ)، مصورة دار طوق النجاة (1422هـ). ترقيم الأحاديث: محمد فؤاد عبد الباقي.',
     sources: [
-      { label: 'മൂലപാഠം', text: 'OpenITI, Shamela0001681', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
-      { label: 'ഹറകത്തുകൾ', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+      { label: 'النص', text: 'OpenITI, Shamela0001681', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
 ];

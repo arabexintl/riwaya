@@ -19,28 +19,37 @@ const ref = (j: number) => {
 };
 const index = new Map(own.map((h, j) => [h, j]));
 const babs = kitab.b.map((b, j) => ({ ...b, id: `b${j}` }));
+const FIRST = 'أول الكتاب'; // text that comes before the first bab heading
+const babAt = (j: number) => {
+  if (j >= 0 && j < babs.length) return { href: `#b${j}`, t: babs[j].t || FIRST };
+  const k = j < 0 ? prev : next;
+  if (!k) return undefined;
+  const i = j < 0 ? k.b.length - 1 : 0;
+  return { href: `${at(k)}#b${i}`, t: k.b[i].t || FIRST };
+};
 const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
 ---
 <Base title={`${bare(kitab.t)} | ${book.name}`} description={`${book.name}, ${bare(kitab.t)}: ഹദീസ് ${range(own)}.`} current="hadith-books">
   <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
-  <div class="page hd-page">
-    <p class="hd-crumb"><a href={url('/hadith-books/')}>ഹദീസ് ഗ്രന്ഥങ്ങൾ</a> / <a href={url(`/hadith/${book.id}/`)}>{book.name}</a></p>
+  <div class="page hd-page" lang="ar" dir="rtl">
+    <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a> / <a href={url(`/hadith/${book.id}/`)}>{book.ar}</a></p>
     <header class="hd-book">
-      <h1 lang="ar" dir="rtl" class="hd-book-ar">{kitab.t}</h1>
-      <p class="hd-by">കിതാബ് {kitab.n}, ഹദീസ് {range(own)}</p>
+      <h1>{kitab.t}</h1>
+      <p class="hd-by">الكتاب {kitab.n}، الأحاديث <bdi dir="ltr">{range(own)}</bdi></p>
     </header>
     <div class="hd-bar">
       <HadithJump book={book} />
-      <button type="button" class="hd-harakat" aria-pressed="true">ഹറകത്ത്</button>
+      <button type="button" class="hd-harakat" aria-pressed="true">التشكيل</button>
     </div>
-    <details class="hd-babs" open>
-      <summary>ഈ കിതാബിലെ ബാബുകൾ ({babs.filter((b) => b.t).length})</summary>
-      <ol dir="rtl">
-        {babs.filter((b) => b.t).map((b) => <li><a href={`#${b.id}`}><span lang="ar">{b.t}</span>{b.h.length > 0 && <span class="hd-range" dir="ltr">{range(b.h)}</span>}</a></li>)}
+    <script is:inline>document.documentElement.classList.add('hd-js');</script>
+    <div class="hd-babs" id="abwab">
+      <h2>أبواب الكتاب</h2>
+      <ol>
+        {babs.map((b) => <li><a href={`#${b.id}`}><span>{b.t || FIRST}</span>{b.h.length > 0 && <span class="hd-range" dir="ltr">{range(b.h)}</span>}</a></li>)}
       </ol>
-    </details>
+    </div>
     <div class="hd-text" lang="ar" dir="rtl">
-      {babs.map((b) => (
+      {babs.map((b, i) => (
         <section id={b.id}>
           {b.t && <h2>{b.t}</h2>}
           {b.x.map((p) => <p class="hd-intro">{p}</p>)}
@@ -49,27 +58,42 @@ const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
             return (
               <article class="hd-h" id={`h${h.n[0]}`}>
                 {h.n.slice(1).map((m) => <span id={`h${m}`}></span>)}
-                <div class="hd-head" lang="ml" dir="ltr">
-                  <a class="hd-no" href={`#h${h.n[0]}`}>{label(h.n)}</a>
+                <div class="hd-head">
+                  <a class="hd-no" dir="ltr" href={`#h${h.n[0]}`}>{label(h.n)}</a>
                   <span class="hd-step">
-                    {p && <a href={p} aria-label="മുമ്പത്തെ ഹദീസ്">മുമ്പത്തേത്</a>}
-                    {n && <a href={n} aria-label="അടുത്ത ഹദീസ്">അടുത്തത്</a>}
+                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}`}>نسخ</button>
+                    {p && <a href={p} aria-label="الحديث السابق">السابق</a>}
+                    {n && <a href={n} aria-label="الحديث التالي">التالي</a>}
                   </span>
                 </div>
                 {h.x.map((t) => <p>{t}</p>)}
               </article>
             );
           })}
+          <nav class="hd-next" aria-label="الأبواب">
+            {[babAt(i - 1), babAt(i + 1)].map((x, d) => x ? <a href={x.href}>{d ? 'الباب التالي' : 'الباب السابق'}<span>{x.t}</span></a> : <span></span>)}
+          </nav>
+          <p class="hd-back"><a href="#abwab">أبواب {kitab.t}</a></p>
         </section>
       ))}
     </div>
-    <nav class="hd-next" aria-label="കിതാബുകൾ">
-      {prev ? <a href={at(prev)}>മുമ്പത്തെ കിതാബ്<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
-      {next && <a href={at(next)}>അടുത്ത കിതാബ്<span lang="ar" dir="rtl">{next.t}</span></a>}
+    <nav class="hd-next hd-kitab-nav" aria-label="الكتب">
+      {prev ? <a href={at(prev)}>الكتاب السابق<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
+      {next && <a href={at(next)}>الكتاب التالي<span lang="ar" dir="rtl">{next.t}</span></a>}
     </nav>
   </div>
   <script is:inline>
     (() => {
+      // The page holds the whole kitab. With no hash it lists the babs; #b3 or #h123 shows only that bab.
+      const view = () => {
+        const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const sec = el?.closest('.hd-text section');
+        document.querySelectorAll('.hd-text section.on').forEach((x) => x.classList.remove('on'));
+        sec?.classList.add('on');
+        document.documentElement.classList.toggle('hd-one', !!sec);
+        if (sec && el !== sec) el.scrollIntoView(); else if (el) scrollTo(0, 0);
+      };
+      addEventListener('hashchange', view); view();
       const b = document.querySelector('.hd-harakat'), box = document.querySelector('.hd-text');
       let full = null;
       const set = (on) => {
@@ -82,6 +106,14 @@ const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
         }
         for (const [n, t] of full) n.data = on ? t : t.replace(/[\u064b-\u0652]/g, '');
       };
+      // Copies the hadith as shown (with or without harakat), with its reference
+      box.addEventListener('click', async (e) => {
+        const c = e.target.closest('.hd-copy');
+        if (!c) return;
+        const text = [...c.closest('.hd-h').querySelectorAll(':scope > p')].map((p) => p.textContent).join('\n');
+        try { await navigator.clipboard.writeText(`${text}\n[${c.dataset.ref}]`); c.textContent = 'تم النسخ'; } catch (err) { c.textContent = 'تعذر النسخ'; }
+        setTimeout(() => { c.textContent = 'نسخ'; }, 2000);
+      });
       let on = true;
       try { on = localStorage.getItem('riwaya-harakat') !== '0'; } catch (e) {}
       set(on);

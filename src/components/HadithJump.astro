@@ -9,9 +9,9 @@ const starts = book.kitabs.map((k) => [hadiths(k)[0].n[0], k.n]);
 const last = hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
 ---
 <form class="hd-jump" data-base={url(`/hadith/${book.id}/`)} data-starts={JSON.stringify(starts)} data-last={last}>
-  <label for="hd-n">ഹദീസ് നമ്പർ</label>
-  <input id="hd-n" type="text" inputmode="numeric" autocomplete="off" placeholder={`1–${last}`} aria-describedby="hd-err" />
-  <button type="submit">പോകുക</button>
+  <label for="hd-n">رقم الحديث</label>
+  <input id="hd-n" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder={`1–${last}`} aria-describedby="hd-err" />
+  <button type="submit">انتقال</button>
   <span id="hd-err" role="alert"></span>
 </form>
 <script is:inline>
@@ -22,7 +22,7 @@ const last = hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
       // Arabic-Indic digits work too
       const n = +f.elements['hd-n'].value.trim().replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
       const err = f.querySelector('[role="alert"]');
-      if (!Number.isInteger(n) || n < 1 || n > last) { err.textContent = `1 മുതൽ ${last} വരെയുള്ള നമ്പർ നൽകുക`; return; }
+      if (!Number.isInteger(n) || n < 1 || n > last) { err.textContent = `أدخل رقمًا من 1 إلى ${last}`; return; }
       err.textContent = '';
       let k = 1;
       for (const [s, id] of JSON.parse(f.dataset.starts)) { if (s <= n) k = id; else break; }
