@@ -10,7 +10,6 @@ const { book } = Astro.props;
 const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
 ---
 <Base title={book.name} description={`${book.name}: കിതാബുകളും ബാബുകളും ഹദീസുകളും.`} current="hadith-books">
-  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
   <div class="page hd-page" lang="ar" dir="rtl">
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a></p>
     <header class="hd-book hd-title">
