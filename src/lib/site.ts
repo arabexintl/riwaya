@@ -40,16 +40,6 @@ export function inSection(posts: Post[], id: string) {
     ? s.sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0))
     : s.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
 }
-// Hadith posters, newest first.
-export type Poster = CollectionEntry<'posters'>;
-export const posterUrl = (p: Poster) => url(`/posters/${p.id}/`);
-export async function allPosterPages() {
-  const ps = await getCollection('posters');
-  return ps.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id));
-}
-export async function allPosters() {
-  return (await allPosterPages()).filter((p) => !p.data.unlisted);
-}
 const MONTHS = ['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ'];
 export const mlDate = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 export function excerpt(body = '', n = 150) {
