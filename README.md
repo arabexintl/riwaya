@@ -28,7 +28,7 @@ section: "hadith-authority"
 
 ## പുതിയ പോസ്റ്റർ ചേർക്കാൻ
 
-`src/content/posters/` ഫോൾഡറിൽ ഒരു `.md` ഫയൽ ഉണ്ടാക്കുക (ഫയലിന്റെ പേരാണ് ലിങ്ക്). പോസ്റ്റർ ചിത്രവും പേജും തനിയെ ഉണ്ടാകും.
+`src/content/posters/` ഫോൾഡറിൽ ഒരു `.md` ഫയൽ ഉണ്ടാക്കുക (ഫയലിന്റെ പേരാണ് ലിങ്ക്). പോസ്റ്റർ ചിത്രം തനിയെ ഉണ്ടാകും, ആദ്യ പേജിലെ മാറിമാറി വരുന്ന ബോക്സിൽ വരികയും ചെയ്യും.
 
 ```yaml
 ---
@@ -47,7 +47,7 @@ unlisted: true   # ലിങ്ക് വഴി മാത്രം കാണാ�
 
 Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 `npm install`, `npm run dev`, `npm run build`.
-Posters: `src/pages/poster-art/[id].astro` is the design; `scripts/make-posters.mjs` photographs it at build time (so images are missing under `npm run dev`) and stops the build if the text cannot fit. The series name is `POSTER_SERIES` in `src/lib/site.ts`. The menu item and home tile appear once a listed poster exists.
+Posters: `src/pages/poster-art/[id].astro` is the design; `scripts/make-posters.mjs` photographs it at build time (so images are missing under `npm run dev`) and stops the build if the text cannot fit. `src/components/PosterBox.astro` is the rotating box on the home page (newest 8); it appears once a listed poster exists.
 `scripts/legacy-redirects.json` maps old riwayanet.blogspot.com URLs to the new ones.
 
 ## മുസ്ത്വലഹാത് (glossary)

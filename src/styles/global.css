@@ -506,15 +506,26 @@ img { max-width: 100%; height: auto; }
 .prose .source-box strong { color: var(--ink); }
 
 /* Hadith poster series */
-.ps-page { max-width: 68rem; }
-.ps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.ps-grid a { display: block; color: var(--ink); text-decoration: none; }
-.ps-grid img { display: block; width: 100%; border: 1px solid var(--rule); }
-.ps-grid .q { display: block; margin-top: .6rem; font-weight: 700; line-height: 1.55; }
-.ps-grid a:hover .q { color: var(--lapis); }
-.ps-grid time { font-family: var(--ui); font-size: .9rem; color: var(--muted); }
-@media (max-width: 860px) { .ps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } }
-@media (max-width: 400px) { .ps-grid { grid-template-columns: 1fr; } }
+.hero.has-posters { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2rem 4rem; align-items: center; }
+.pbox { min-width: 0; }
+.pbox-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border: 1px solid var(--rule); background: var(--surface); }
+.pbox-track::-webkit-scrollbar { display: none; }
+.pbox-track li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.pbox-track a, .pbox-track img { display: block; width: 100%; }
+.pbox-track a:focus-visible { outline-offset: -4px; }
+.pbox-bar { display: flex; align-items: center; justify-content: center; gap: .25rem; margin-top: .35rem; }
+.pbox-bar[hidden] { display: none; }
+.pbox-bar button { padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.pbox-play { display: grid; place-items: center; width: 40px; height: 40px; }
+.pbox-play svg { width: 18px; height: 18px; }
+.pbox-play:hover { color: var(--lapis); }
+.pbox-play .i-play, .pbox-bar.off .i-pause { display: none; }
+.pbox-bar.off .i-play { display: block; }
+.pbox-dots { display: flex; }
+.pbox-dots button { display: grid; place-items: center; width: 26px; height: 40px; }
+.pbox-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.pbox-dots button[aria-current]::before { background: var(--lapis); border-color: var(--lapis); }
+@media (max-width: 860px) { .hero.has-posters { grid-template-columns: minmax(0, 1fr); } .pbox { width: 100%; max-width: 24rem; margin: 0 auto; } }
 .ps-one { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 .ps-one .crumb { font-family: var(--ui); color: var(--muted); margin: 0; }
 .ps-one .crumb a { color: var(--muted); }

@@ -27,6 +27,11 @@ if (ids.length) {
       await page.goto(`${origin}/poster-art/${id}/`, { waitUntil: 'networkidle' });
       const fits = await page.evaluate(async () => {
         await document.fonts.ready;
+        // The title keeps to the strip above the card.
+        const head = document.querySelector('header'), h = head.querySelector('h1');
+        let t = 50;
+        while (h.offsetHeight > head.clientHeight && t > 30) { t -= 2; h.style.fontSize = t + 'px'; }
+        if (h.offsetHeight > head.clientHeight + 4) return false;
         // Largest text that fits the card: short hadiths fill it, long ones shrink.
         const card = document.querySelector('.card'), body = document.querySelector('.body');
         const room = () => body.scrollHeight <= body.clientHeight + 1;

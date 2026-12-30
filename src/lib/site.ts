@@ -40,8 +40,7 @@ export function inSection(posts: Post[], id: string) {
     ? s.sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0))
     : s.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
 }
-// Poster series, newest first. Numbers follow the order of publication.
-export const POSTER_SERIES = 'ഹദീസ് വെളിച്ചം';
+// Hadith posters, newest first.
 export type Poster = CollectionEntry<'posters'>;
 export const posterUrl = (p: Poster) => url(`/posters/${p.id}/`);
 export async function allPosterPages() {

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { siWhatsapp } from 'simple-icons';
-import { POSTER_SERIES, allPosterPages, mlDate, posterUrl, url, type Poster } from '../../lib/site';
+import { allPosterPages, mlDate, posterUrl, url, type Poster } from '../../lib/site';
 
 export async function getStaticPaths() {
   const pages = await allPosterPages();
@@ -21,7 +21,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent(`${d.title}\n${pageUrl}`)}`
 <Base title={d.title} description={d.meaning} type="article" ogImage={jpg} ogSize={[1080, 1350]}>
   {d.unlisted && <meta name="robots" content="noindex, nofollow" slot="head" />}
   <article class="ps-one">
-    <p class="crumb"><a href={url('/posters/')}>{POSTER_SERIES}</a> · <time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
+    <p class="crumb"><time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
     <h1>{d.title}</h1>
     <img class="ps-img" src={jpg} width="1080" height="1350" alt={`${d.title}. ${d.meaning} (${d.source})`} />
     <div class="ps-tools" data-title={d.title} data-url={pageUrl} data-img={jpg} data-name={`${file}.jpg`}>
