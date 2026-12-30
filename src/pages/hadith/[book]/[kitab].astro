@@ -72,7 +72,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
                 <div class="hd-head">
                   <a class="hd-no" dir="ltr" href={`#h${h.n[0]}`}>{label(h.n)}</a>
                   <span class="hd-step">
-                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}`}>نسخ</button>
+                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}`} aria-label="نسخ الحديث" title="نسخ الحديث"></button>
                     {p && <a href={p} aria-label="الحديث السابق">السابق</a>}
                     {n && <a href={n} aria-label="الحديث التالي">التالي</a>}
                   </span>
@@ -89,6 +89,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
       ))}
     </div>
     </div>
+    <span class="hd-said" role="status"></span>
     <nav class="hd-next hd-kitab-nav" aria-label="الكتب">
       {prev ? <a href={at(prev)}>الكتاب السابق<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
       {next && <a href={at(next)}>الكتاب التالي<span lang="ar" dir="rtl">{next.t}</span></a>}
@@ -124,12 +125,13 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
         for (const [n, t] of full) n.data = on ? t : t.replace(/[\u064b-\u0652]/g, '');
       };
       // Copies the hadith as shown (with or without harakat), with its reference
+      const said = document.querySelector('.hd-said');
       box.addEventListener('click', async (e) => {
         const c = e.target.closest('.hd-copy');
         if (!c) return;
         const text = [...c.closest('.hd-h').querySelectorAll(':scope > p')].map((p) => p.textContent).join('\n');
-        try { await navigator.clipboard.writeText(`${text}\n[${c.dataset.ref}]`); c.textContent = 'تم النسخ'; } catch (err) { c.textContent = 'تعذر النسخ'; }
-        setTimeout(() => { c.textContent = 'نسخ'; }, 2000);
+        try { await navigator.clipboard.writeText(`${text}\n[${c.dataset.ref}]`); c.classList.add('ok'); said.textContent = 'تم النسخ'; } catch (err) { c.textContent = said.textContent = 'تعذر النسخ'; }
+        setTimeout(() => { c.classList.remove('ok'); c.textContent = said.textContent = ''; }, 2000);
       });
       const root = document.documentElement;
       let size = 0;
