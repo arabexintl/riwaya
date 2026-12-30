@@ -38,7 +38,7 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 
 ## Hadith library
 
-`/hadith/<book>/` lists the kitabs of a book and `/hadith/<book>/<kitab>/` holds the full text of one kitab, showing its bab list first and one bab at a time (`#b<n>`); every hadith has the anchor `#h<number>`. The pages are `noindex` and left out of the sitemap. The tile on `/hadith-books/` opens `/hadith-books/<book>/`, which introduces the book and the printed copy, and links on to the text. `src/lib/hadith.ts` lists the books; the text is in `data/hadith/<book>/`, one file per kitab.
+`/hadith/<book>/` lists the kitabs of a book and `/hadith/<book>/<kitab>/` holds the full text of one kitab, showing its bab list first and one bab at a time (`#b<n>`); every hadith has the anchor `#h<number>`. The tile on `/hadith-books/` opens `/hadith-books/<book>/`, which introduces the book and the printed copy, and links on to the text. `src/lib/hadith.ts` lists the books; the text is in `data/hadith/<book>/`, one file per kitab.
 Never edit those files by hand. `scripts/hadith/import-bukhari.py` makes them, and its header names the source of the letters and of the harakat. The Bukhari text is under CC BY-NC-SA 4.0 (OpenITI) and the harakat under ODbL 1.0 (Open-Hadith-Data); keep both credits on the book page.
 
 ## Unlisted pages

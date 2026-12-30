@@ -33,7 +33,6 @@ const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
 const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
 ---
 <Base title={`${bare(kitab.t)} | ${book.name}`} description={`${book.name}, ${bare(kitab.t)}: ഹദീസ് ${range(own)}.`} current="hadith-books">
-  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
   <div class="page hd-page hd-reader" lang="ar" dir="rtl">
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a> / <a href={url(`/hadith/${book.id}/`)}>{book.ar}</a></p>
     <header class="hd-book">
