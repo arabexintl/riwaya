@@ -1,0 +1,70 @@
+---
+// The poster itself (1080×1350). scripts/make-posters.mjs photographs it into /posters/<id>.png and .jpg
+import '@fontsource/noto-serif-malayalam/700.css';
+import '@fontsource/manjari/400.css';
+import '@fontsource/manjari/700.css';
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/amiri/arabic-700.css';
+import { POSTER_SERIES, allPosterPages, mlDate, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await allPosterPages()).map((poster) => ({ params: { id: poster.id }, props: { poster } }));
+}
+const d = Astro.props.poster.data;
+---
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{d.title}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #27466f; color: #2c252e; font-family: 'Manjari', 'Amiri', sans-serif; }
+    .girih { position: absolute; inset: 0; width: 100%; height: 100%; }
+    header { position: absolute; left: 72px; right: 72px; top: 62px; display: flex; justify-content: space-between; align-items: baseline; color: #fbf7ee; }
+    header h1 { font: 700 54px/1.4 'Noto Serif Malayalam', serif; }
+    header time { font-size: 32px; color: #ecd9b0; }
+    /* Ruled like a manuscript page: a gold band between two fine lines */
+    .card { --s: 1; position: absolute; left: 72px; right: 72px; top: 172px; bottom: 192px; background: #f9f6ef; padding: 22px; }
+    .rule { height: 100%; border: 5px solid #c39a4c; outline: 2px solid #27466f; outline-offset: 5px; box-shadow: inset 0 0 0 6px #f9f6ef, inset 0 0 0 8px #27466f; padding: 44px 50px 36px; }
+    .body { height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+    .hadith { font: 700 calc(58px * var(--s)) / 1.85 'Amiri', serif; color: #27466f; text-align: center; text-wrap: balance; }
+    .intro { display: block; font-weight: 400; font-size: .68em; color: #2c252e; }
+    .meaning { margin-top: calc(26px * var(--s)); font-size: calc(39px * var(--s)); line-height: 1.55; text-align: center; text-wrap: balance; }
+    .source { margin-top: calc(14px * var(--s)); font-size: calc(29px * var(--s)); line-height: 1.5; color: #8a6424; text-align: center; }
+    .top { margin: auto 0; padding-bottom: 20px; }
+    .thought { border-top: 2px solid #d9cfb9; padding-top: 28px; }
+    .thought b { display: block; font-size: 32px; line-height: 1.4; color: #8a6424; margin-bottom: 6px; }
+    .thought p { font-size: calc(33px * min(var(--s), 1.05)); line-height: 1.55; text-wrap: pretty; }
+    footer { position: absolute; left: 72px; right: 72px; bottom: 40px; height: 116px; display: flex; justify-content: space-between; align-items: center; color: #fbf7ee; }
+    footer p { font-size: 34px; font-weight: 700; line-height: 1.5; }
+    footer span { display: block; font-size: 27px; font-weight: 400; color: #ecd9b0; }
+    footer img { height: 112px; }
+  </style>
+</head>
+<body>
+  <svg class="girih" aria-hidden="true">
+    <defs>
+      <pattern id="g" width="120" height="120" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#fbf7ee" stroke-width="1.6" opacity=".13">
+          <rect x="30" y="30" width="60" height="60" />
+          <rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)" />
+          <path d="M60 17.6V0M60 102.4V120M17.6 60H0M102.4 60H120M30 30L0 0M90 30L120 0M30 90L0 120M90 90L120 120" />
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#g)" />
+  </svg>
+  <header><h1>{POSTER_SERIES}</h1><time>{mlDate(d.pubDate)}</time></header>
+  <main class="card"><div class="rule"><div class="body">
+    <div class="top">
+      <p class="hadith" lang="ar" dir="rtl">{d.intro && <span class="intro">{d.intro}</span>}«{d.hadith}»</p>
+      <p class="meaning">{d.meaning}</p>
+      <p class="source">{d.source}</p>
+    </div>
+    {d.thought && <div class="thought"><b>ചിന്ത</b><p>{d.thought}</p></div>}
+  </div></div></main>
+  <footer><p>riwaya.blog<span>@riwaya.blog</span></p><img src={url('/brand/logo-dark.png')} alt="" /></footer>
+</body>
+</html>

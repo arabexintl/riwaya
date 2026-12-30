@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import { BOOK_COUNT } from '../data/hadith-books';
 import { HADITHS } from '../data/hadith-index';
-import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
+import { SECTIONS, POSTER_SERIES, allPosters, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
+const posters = await allPosters();
 const latest = posts.slice(0, 3);
 const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
 ---
@@ -57,6 +58,15 @@ const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
             <span class="blurb">മറുപടി നൽകിയ ഹദീസുകൾ, അറബി മൂലത്തിന്റെ ക്രമത്തിൽ</span>
           </a>
         </li>
+        {posters.length > 0 && (
+          <li>
+            <a href={url('/posters/')}>
+              <span class="name">{POSTER_SERIES}</span>
+              <span class="count">{posters.length} പോസ്റ്ററുകൾ</span>
+              <span class="blurb">ഒരു ഹദീസ്, അതിന്റെ ആശയം, ഒരു ചിന്ത: ഷെയർ ചെയ്യാവുന്ന പോസ്റ്ററുകൾ</span>
+            </a>
+          </li>
+        )}
       </ul>
     </section>
   </div>
