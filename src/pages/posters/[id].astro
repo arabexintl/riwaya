@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { siWhatsapp } from 'simple-icons';
+import PosterTools from '../../components/PosterTools.astro';
 import { allPosterPages, mlDate, posterUrl, url, type Poster } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -13,28 +13,15 @@ export async function getStaticPaths() {
 }
 const { poster, newer, older } = Astro.props as { poster: Poster; newer?: Poster; older?: Poster };
 const d = poster.data;
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const png = url(`/posters/${poster.id}.png`), jpg = url(`/posters/${poster.id}.jpg`);
-const file = `riwaya-${poster.id}`;
-const wa = `https://wa.me/?text=${encodeURIComponent(`${d.title}\n${pageUrl}`)}`;
+const jpg = url(`/posters/${poster.id}.jpg`);
 ---
 <Base title={d.title} description={d.meaning} type="article" ogImage={jpg} ogSize={[1080, 1350]}>
   {d.unlisted && <meta name="robots" content="noindex, nofollow" slot="head" />}
   <article class="ps-one">
-    <p class="crumb"><time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
+    <p class="crumb"><a href={url('/posters/')}>പോസ്റ്ററുകൾ</a> · <time datetime={d.pubDate.toISOString()}>{mlDate(d.pubDate)}</time></p>
     <h1>{d.title}</h1>
     <img class="ps-img" src={jpg} width="1080" height="1350" alt={`${d.title}. ${d.meaning} (${d.source})`} />
-    <div class="ps-tools" data-title={d.title} data-url={pageUrl} data-img={jpg} data-name={`${file}.jpg`}>
-      <button type="button" class="ps-btn ps-share" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>ഷെയർ ചെയ്യുക
-      </button>
-      <a class="ps-btn ps-wa" href={wa} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg>WhatsApp
-      </a>
-      <a class="ps-btn" href={png} download={`${file}.png`}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ഡൗൺലോഡ്
-      </a>
-    </div>
+    <PosterTools poster={poster} />
     {(newer || older) && (
       <nav class="pager" aria-label="മറ്റ് പോസ്റ്ററുകൾ">
         {older && <a class="prev" href={posterUrl(older)}><span>മുമ്പത്തേത്</span>{older.data.title}</a>}
@@ -43,19 +30,3 @@ const wa = `https://wa.me/?text=${encodeURIComponent(`${d.title}\n${pageUrl}`)}`
     )}
   </article>
 </Base>
-<script>
-  // Phones that can share files send the poster image itself; others keep WhatsApp and download.
-  const box = document.querySelector<HTMLElement>('.ps-tools')!;
-  const btn = box.querySelector<HTMLButtonElement>('.ps-share')!;
-  const { title = '', url = location.href, img = '', name = 'riwaya.jpg' } = box.dataset;
-  if (navigator.share) {
-    let file: File | undefined;
-    // Fetched ahead of the tap: some browsers refuse to share if the tap has to wait for a download.
-    fetch(img).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { file = new File([b], name, { type: 'image/jpeg' }); }).catch(() => {});
-    btn.hidden = false;
-    btn.addEventListener('click', () => {
-      const data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], text: `${title}\n${url}` } : { title, url };
-      navigator.share(data).catch(() => {});
-    });
-  }
-</script>

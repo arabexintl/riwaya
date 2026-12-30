@@ -1,23 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import PosterBox from '../components/PosterBox.astro';
 import { BOOK_COUNT } from '../data/hadith-books';
 import { HADITHS } from '../data/hadith-index';
-import { SECTIONS, allPosters, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
+import { SECTIONS, allPosts, inSection, postUrl, mlDate, url } from '../lib/site';
 const posts = await allPosts();
-const posters = await allPosters();
 const latest = posts.slice(0, 3);
 const secName = Object.fromEntries(SECTIONS.map((s) => [s.id, s.name]));
 ---
 <Base current="home">
   <div class="wrap">
-    <section class:list={['hero', { 'has-posters': posters.length > 0 }]}>
+    <section class="hero">
       <div>
         <h1>ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ</h1>
         <Search />
       </div>
-      {posters.length > 0 && <PosterBox posters={posters} />}
     </section>
 
     <section class="latest" aria-labelledby="latest-h">

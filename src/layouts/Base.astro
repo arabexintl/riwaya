@@ -6,7 +6,7 @@ import '@fontsource/manjari/400.css';
 import '@fontsource/manjari/700.css';
 import '@fontsource/amiri/arabic-400.css';
 import '../styles/global.css';
-import { url } from '../lib/site';
+import { allPosters, url } from '../lib/site';
 import SocialIcons from '../components/SocialIcons.astro';
 import Logo from '../components/Logo.astro';
 interface Props { title?: string; description?: string; current?: string; type?: 'website' | 'article'; ogImage?: string; ogSize?: [number, number] }
@@ -16,6 +16,7 @@ const nav = [
   ['articles', '/articles/', 'ലേഖനങ്ങൾ'],
   ['hadith-books', '/hadith-books/', 'ഗ്രന്ഥപരിചയം'],
   ['hadith-index', '/hadith-index/', 'ഇൻഡെക്സ്'],
+  ...((await allPosters()).length ? [['posters', '/posters/', 'പോസ്റ്ററുകൾ']] : []),
   ['glossary', '/glossary/', 'മുസ്ത്വലഹാത്'],
   ['about', '/about/', 'രിവായ'],
 ];
