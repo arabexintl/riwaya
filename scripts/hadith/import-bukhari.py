@@ -1,20 +1,21 @@
 """Builds data/hadith/bukhari/*.json, the text behind /hadith/bukhari/.
 
-  python3 -I scripts/hadith/import-bukhari.py <openiti file> <open-hadith-data csv> data/hadith/bukhari
+  python3 -I scripts/hadith/import-bukhari.py <openiti file> <open-hadith-data csv> \
+      <openiti JK000110> <openiti Shia001715Vols> data/hadith/bukhari
 
 Letters, punctuation, order, headings and numbers: OpenITI 0256Bukhari.Sahih.Shamela0001681-ara1
 (github.com/OpenITI/0275AH). It follows the order, pages and numbers of the Sultaniyya print as reissued by Dar Tawq
 al-Najah, but it is an older digital copy and differs from the print in a few words, mostly in Kitab al-Tafsir.
 That file has no harakat. Its mistakes are repaired below (LOST, WORDS and the splits): numbers that were missing,
 sections that had run into the hadith before them, and words that stood alone against both the second copy and the
-text of the Sultaniyya. Where the print, or its margin, supports the file, the file is kept.
+text of the Sultaniyya. Then collate.py takes the readings on which two more OpenITI copies agree against the file.
 Run scripts/hadith/parallels.py afterwards.
 Harakat: Open-Hadith-Data (github.com/mhashim6/Open-Hadith-Data). A word gets them only when its letters are
 identical in both copies and it sits in a run of three or more matching words; every other word stays bare.
 The script stops if any letter would change.
 """
 import re,json,csv,os,subprocess,sys,tempfile
-SRC,CSVF,OUT=sys.argv[1:4]
+SRC,CSVF,JK,SHIA,OUT=sys.argv[1:6]
 T=tempfile.mkdtemp();A=T+'/a';B=T+'/b'
 raw=open(SRC,encoding='utf8').read()
 raw=re.sub(r'\n~~',' ',raw)
@@ -159,8 +160,13 @@ have=[n for h in hs for n in h['n']];print('twice',[n for n in have if have.coun
 print(len(kitabs),sum(len(k['b']) for k in kitabs),len(hs),sum(len(h['n']) for h in hs))
 print('empty',[h['n'] for h in hs if not h['x']][:20],'untitled',sum(1 for k in kitabs for b in k['b'] if not b['t']))
 print('short titles',[(k['n'],b['t'],b['x'][:1]) for k in kitabs for b in k['b'] if len(b['t'])<9][:100].__len__())
-for x in log:
-    print(x)
+# --- the print: see collate.py
+import importlib.util
+spec=importlib.util.spec_from_file_location('collate',os.path.join(os.path.dirname(os.path.abspath(__file__)),'collate.py'))
+collate=importlib.util.module_from_spec(spec);spec.loader.exec_module(collate)
+done=collate.collate(kitabs,[JK,SHIA])
+if os.environ.get('LOG'): open(os.environ['LOG'],'w').write('\n'.join(' | '.join(map(str,x)) for x in done))
+print('collated',{w:sum(x[0]==w for x in done) for w in {x[0] for x in done}})
 # --- harakat
 P=re.compile('[\u200e\u200f]')
 strip=lambda w:DIAC.sub('',w)
