@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
-import { books, hadiths, label, range } from '../../../lib/hadith';
+import { bare, books, hadiths, label, range } from '../../../lib/hadith';
 import { url } from '../../../lib/site';
 import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
@@ -19,6 +19,9 @@ const ref = (j: number) => {
   return `${at(k)}#h${(j < 0 ? hs[hs.length - 1] : hs[0]).n[0]}`;
 };
 const index = new Map(own.map((h, j) => [h, j]));
+// Where else in the book each hadith comes: number, and the page it is on
+const kitabOf = new Map(book.kitabs.flatMap((k) => hadiths(k).map((h) => [h.n[0], { k, h }] as const)));
+const also = (n: number) => (book.also[n] ?? []).map((m) => { const { k, h } = kitabOf.get(m)!; return { href: `${k === kitab ? '' : at(k)}#h${m}`, t: label(h.n), title: bare(k.t) }; });
 const babs = kitab.b.map((b, j) => ({ ...b, id: `b${j}` }));
 const FIRST = 'أول الكتاب'; // text that comes before the first bab heading
 const babAt = (j: number) => {
@@ -28,7 +31,6 @@ const babAt = (j: number) => {
   const i = j < 0 ? k.b.length - 1 : 0;
   return { href: `${at(k)}#b${i}`, t: k.b[i].t || FIRST };
 };
-const bare = (s: string) => s.replace(/[\u064b-\u0652]/g, '');
 // The words inside «» stand out from the chain; the letters are untouched
 const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
 ---
@@ -42,6 +44,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
     <div class="hd-bar">
       <HadithJump book={book} />
       <a class="hd-toc" href="#abwab">الأبواب</a>
+      <a class="hd-find" href={`${url(`/hadith/${book.id}/`)}#hd-q`}>بحث</a>
       <details class="hd-set">
         <summary>العرض</summary>
         <div>
@@ -78,6 +81,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
                   </span>
                 </div>
                 {h.x.map((t) => <p>{quoted(t).map((s) => s[0] === '«' ? <span class="hd-q">{s}</span> : s)}</p>)}
+                {book.also[h.n[0]] && <div class="hd-also"><b>مواضع أخرى في الصحيح:</b> {also(h.n[0]).map((a) => <a href={a.href} title={a.title}><bdi dir="ltr">{a.t}</bdi></a>)}</div>}
               </article>
             );
           })}

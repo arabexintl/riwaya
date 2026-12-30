@@ -3,7 +3,12 @@
   python3 -I scripts/hadith/import-bukhari.py <openiti file> <open-hadith-data csv> data/hadith/bukhari
 
 Letters, punctuation, order, headings and numbers: OpenITI 0256Bukhari.Sahih.Shamela0001681-ara1
-(github.com/OpenITI/0275AH), the Sultaniyya print as reissued by Dar Tawq al-Najah. That file has no harakat.
+(github.com/OpenITI/0275AH). It follows the order, pages and numbers of the Sultaniyya print as reissued by Dar Tawq
+al-Najah, but it is an older digital copy and differs from the print in a few words, mostly in Kitab al-Tafsir.
+That file has no harakat. Its mistakes are repaired below (LOST, WORDS and the splits): numbers that were missing,
+sections that had run into the hadith before them, and words that stood alone against both the second copy and the
+text of the Sultaniyya. Where the print, or its margin, supports the file, the file is kept.
+Run scripts/hadith/parallels.py afterwards.
 Harakat: Open-Hadith-Data (github.com/mhashim6/Open-Hadith-Data). A word gets them only when its letters are
 identical in both copies and it sits in a run of three or more matching words; every other word stays bare.
 The script stops if any letter would change.
@@ -83,11 +88,74 @@ for k in kitabs:
     for b in k['b']:
         for h in b['h']:
             if h['n']==[3382] and not h['x']:h['x']=['حدثنا إسحاق بن منصور أخبرنا عبد الصمد حدثنا عبد الرحمن بن عبد الله عن أبيه عن ابن عمر رضي الله عنهما عن النبي صلى الله عليه وسلم أنه قال «الكريم ابن الكريم ابن الكريم ابن الكريم يوسف بن يعقوب بن إسحاق بن إبراهيم عليهم السلام.»']
-# numbers printed together: a gap belongs to the hadith before it
+for k in kitabs:
+    for b in k['b']:
+        for h in b['h']: h['n']=h['n'][:1]
+# Repairs to the digital copy. Each was checked against the Sultaniyya pages (Shamela 1681); nothing else is touched.
+def bab(k,start): 
+    m=[b for b in kitabs[k-1]['b'] if b['t'].startswith(start)];assert len(m)==1,(k,start,len(m));return m[0]
+# a hadith whose number line is missing, so that it had fallen into the text under the bab heading: kitab, bab, first words, number
+LOST=[(4,'باب: يهريق الماء على البول','حدثنا عبدان',221),
+ *[(19,'باب ما جاء في التطوع مثنى مثنى',w,n) for w,n in [('حدثنا قتيبة',1162),('حدثنا المكي',1163),('حدثنا عبد الله بن يوسف',1164),('حدثنا يحيى',1165),('حدثنا آدم',1166),('حدثنا أبو نعيم',1167)]],
+ (25,'باب التهجير','حدثنا عبد الله',1660),(39,'باب جوار أبي بكر','حدثنا يحيى',2297),(56,'باب الأجير','حدثنا عبد الله',2973),
+ (61,'باب ذكر قحطان','حدثنا عبد العزيز',3517),(61,'باب ما ينهى من دعوة','حدثنا محمد',3518),(61,'باب ما ينهى من دعوة','حدثني ثابت',3519),
+ (61,'باب قصة خزاعة','حدثني إسحاق',3520),(61,'باب قصة خزاعة','حدثنا أبو اليمان',3521),(61,'باب قصة زمزم','حدثنا زيد',3522),(61,'باب جهل العرب','حدثنا أبو النعمان',3524),
+ (61,'باب من انتسب','حدثنا عمر',3525),(61,'باب من انتسب','حدثنا أبو اليمان',3527),(61,'باب: ابن أخت','حدثنا سليمان',3528),
+ (64,'باب الشاة التي سمت','حدثنا عبد الله',4249),(65,'باب قوله: {وإن كنتم مرضى أو على سفر','حدثني محمد',4583),(65,'باب {كلا لئن لم ينته','حدثنا يحيى',4958),
+ (67,'باب من طاف على نسائه','حدثنا عبد الأعلى',5215)]
+at=lambda n:next((b,i,h) for k in kitabs for b in k['b'] for i,h in enumerate(b['h']) if n in h['n'])
+at(3528)[2]['n']=[3523]
+b,i,h=at(2976);assert len(h['x'])==3;b['h'][i:i+1]=[{'n':[2974+j],'x':[x]} for j,x in enumerate(h['x'])]
+for k,t,w,n in LOST:
+    b=bab(k,t);i=[j for j,x in enumerate(b['x']) if x and x.startswith(w)];assert len(i)==1,(n,i)
+    if n==221: b['h'][0]['x'].insert(0,b['x'].pop(i[0]));continue
+    b.setdefault('new',[]).append({'n':[n],'x':b['x'][i[0]:i[0]+1]});b['x'][i[0]]=None
+    # what stands between two such hadiths belongs to the one before it
+    j=i[0]+1
+    while j<len(b['x']) and b['x'][j] is not None and not any((k,t)==(q[0],q[1]) and b['x'][j].startswith(q[2]) for q in LOST):
+        b['new'][-1]['x'].append(b['x'][j]);b['x'][j]=None;j+=1
+for k in kitabs:
+    for b in k['b']:
+        if 'new' in b: b['h']=b.pop('new')+b['h'];b['x']=[x for x in b['x'] if x is not None]
+# two hadiths that stood under one number: the second, first words, number
+for n,w,m in [(3525,'وقال لنا قبيصة',3526),(938,'حدثنا عبد الله بن مسلمة، قال: حدثنا ابن أبي حازم',939),(1241,'حدثنا يحيى بن بكير',1243),(4834,'حدثنا مسلم',4835),(6617,'حدثنا علي بن حفص',6618),(5955,'«5956 - وكنت',5956)]:
+    b,i,h=at(n);full='\n'.join(h['x']);assert full.count(w)==1,(n,full.count(w));p=full.index(w)
+    h['x']=[x.strip() for x in full[:p].split('\n') if x.strip()];b['h'].insert(i+1,{'n':[m],'x':[x.strip() for x in full[p:].split('\n') if x.strip()]})
+# sections of the book of tafsir that had run into the hadith before them: hadith, first words, heading (letters of the file)
+def cut_off(n,start,upto):
+    k=next(k for k in kitabs if any(n in h['n'] for b in k['b'] for h in b['h']));b,i,h=at(n)
+    full='\n'.join(h['x']);p=full.index(start);assert full.count(start)==1,(n,full.count(start))
+    rest=full[p:].strip();h['x']=[x for x in full[:p].strip().split('\n') if x]
+    q=rest.index(upto)+len(upto);t=rest[:q];x=[y.strip() for y in rest[q:].strip().split('\n') if y.strip()]
+    if x: x[0]=x[0].lstrip(': ')
+    nb={'t':' '.join(t.split()),'x':x,'h':b['h'][i+1:]};b['h']=b['h'][:i+1];k['b'].insert(k['b'].index(b)+1,nb)
+for n,s,u in [(4684,'{وإلى مدين','[الأعراف: 85]'),(4708,'{وقضينا إلى','[الإسراء: 4]'),(4796,'إن الله وملائكته','[الأحزاب: 56]'),(4819,'{أفنضرب عنكم','[الزخرف: 5]'),
+              (4829,'سورة محمد','وسلم'),(4916,'سورة الملك','[الملك: 1] "'),(4929,'سورة هل أتى','الإنسان "'),(4936,'سورة\nعبس','عبس'),(4952,'سورة اقرأ','خلق')]: cut_off(n,s,u)
+h=at(5956)[2];h['x'][0]=h['x'][0].replace('«5956 - ','«')
+# single words: this copy stands alone against both the print and the other copy. hadith, wrong, right
+WORDS=[(344,'ونفرنا خلوف','ونفرنا خلوفا'),(689,'بهو في مرضه','هو في مرضه'),(1413,'سعيد بن بشر','سعدان بن بشر'),(3595,'سعيد بن بشر','سعدان بن بشر'),
+ (3687,'حدثني عمر ابن محمد','حدثني عمر هو ابن محمد'),(3752,'عن لزهري، أخبرني نس','عن الزهري، أخبرني أنس'),(3929,'وفريت لعثمان','فأريت لعثمان'),(4203,'قال لزهري','قال الزهري'),
+ (4322,'لا يعطيه أصيبغ','لا يعطه أصيبغ'),(7170,'لا يعطيه أصيبغ','لا يعطه أصيبغ'),(4521,'الذي يتبرر فيه','الذي يبيتون به'),(4730,'وهل تعرفون هذا','هل تعرفون هذا'),
+ (7047,'فيتدهده الحجر','فيتهدهد الحجر'),(7110,'فأوقرئوا لي','فأوقروا لي'),(7193,'فاقض بيننا بالله','فاقض بيننا بكتاب الله')]
+for n,w,r in WORDS:
+    h=at(n)[2];c=sum(x.count(w) for x in h['x'])
+    assert c==1 or n==4730,(n,w,c)
+    h['x']=[x.replace(w,r,1) for x in h['x']] # 4730 asks twice: only the first question is wrong
+# spelling, and the names of metres that the digital copy puts before verses (not in the print)
+def tidy(s): return ' '.join(re.sub(r'\[البحر[^\]]*\]',' ',re.sub(r'(?<!\S)الى(?!\S)','إلى',s)).split())
+for k in kitabs:
+    for b in k['b']:
+        b['x']=[y for y in map(tidy,b['x']) if y]
+        for h in b['h']: h['x']=[y for y in map(tidy,h['x']) if y]
 hs=[h for k in kitabs for b in k['b'] for h in b['h']]
-for a,b in zip(hs,hs[1:]+[{'n':[7564]}]):
-    a['n']=list(range(a['n'][0],b['n'][0]))
-    assert a['n'],b['n']
+# numbers printed together: a number that has no text of its own belongs to the hadith before it
+o=sorted(hs,key=lambda h:h['n'][0])
+for a,b in zip(o,o[1:]+[{'n':[7564]}]): a['n']=list(range(a['n'][0],b['n'][0]));assert a['n'],b['n']
+for k in kitabs:
+    for b in k['b']:
+        if b['t'].startswith('إن الله وملائكته'): b['t']='{'+b['t']
+        if b['t'].count('"')%2 and b['t'].endswith('"'): b['t']=b['t'][:-1].strip()
+have=[n for h in hs for n in h['n']];print('twice',[n for n in have if have.count(n)>1],'missing',[n for n in range(1,7564) if n not in have])
 print(len(kitabs),sum(len(k['b']) for k in kitabs),len(hs),sum(len(h['n']) for h in hs))
 print('empty',[h['n'] for h in hs if not h['x']][:20],'untitled',sum(1 for k in kitabs for b in k['b'] if not b['t']))
 print('short titles',[(k['n'],b['t'],b['x'][:1]) for k in kitabs for b in k['b'] if len(b['t'])<9][:100].__len__())

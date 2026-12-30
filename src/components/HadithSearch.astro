@@ -1,0 +1,76 @@
+---
+// Search in the words of a book. The text is loaded on the first search; harakat and spelling variants do not matter.
+import type { Book } from '../lib/hadith';
+import { url } from '../lib/site';
+interface Props { book: Book }
+const { book } = Astro.props;
+---
+<form class="hd-search" role="search" data-base={url(`/hadith/${book.id}/`)}>
+  <input id="hd-q" name="q" type="search" autocomplete="off" placeholder="ابحث في نص الكتاب" aria-label="ابحث في نص الكتاب" />
+  <button type="submit">بحث</button>
+  <p role="status"></p>
+</form>
+<ol class="hd-found"></ol>
+<button type="button" class="hd-more" hidden>المزيد</button>
+<script is:inline>
+  (() => {
+    const f = document.querySelector('.hd-search'), q = f.elements.q, say = f.querySelector('p');
+    const list = document.querySelector('.hd-found'), more = document.querySelector('.hd-more');
+    const L = 'ء-ي', PAGE = 40;
+    // One letter for one letter, so that a place in the plain form is the same place in the text
+    const plain = (s) => s.replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه');
+    let data, found = [], shown = 0, words = [], run = 0;
+    const load = () => data ??= fetch(`${f.dataset.base}search.json`).then((r) => { if (!r.ok) throw r.status; return r.json(); })
+      .then((d) => { d.rows.forEach((r) => r.push(plain(r[3]))); return d; }).catch((e) => { data = null; throw e; });
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    const snippet = (row, at) => {
+      const t = row[3];
+      let a = Math.max(0, at - 70), b = Math.min(t.length, at + 170);
+      if (a) a = t.indexOf(' ', a) + 1;
+      if (b < t.length) b = t.lastIndexOf(' ', b);
+      const out = el('span'), hit = new RegExp(words.join('|'), 'g'), p = row[4].slice(a, b);
+      let last = 0;
+      for (const m of p.matchAll(hit)) { out.append(t.slice(a + last, a + m.index), el('mark', '', t.slice(a + m.index, a + m.index + m[0].length))); last = m.index + m[0].length; }
+      out.append(t.slice(a + last, b));
+      if (a) out.prepend('… ');
+      if (b < t.length) out.append(' …');
+      return out;
+    };
+    const page = (kitabs) => {
+      for (const [row, at] of found.slice(shown, shown + PAGE)) {
+        const li = el('li'), link = el('a'), head = el('span', 'hd-hit');
+        link.href = `${f.dataset.base}${row[1]}/#${row[0]}`;
+        const no = el('bdi', '', row[2] || 'باب'); if (row[2]) no.dir = 'ltr';
+        head.append(no, kitabs[row[1]]); link.append(head, snippet(row, at)); li.append(link); list.append(li);
+      }
+      shown += PAGE; more.hidden = shown >= found.length;
+    };
+    const search = async () => {
+      const mine = ++run;
+      words = plain(q.value.replace(/[\u0640\u064b-\u065f\u0670]/g, '')).split(new RegExp(`[^${L}]+`)).filter(Boolean);
+      list.textContent = ''; more.hidden = true; found = []; shown = 0;
+      history.replaceState(null, '', words.length ? `?q=${encodeURIComponent(q.value.trim())}` : location.pathname);
+      if (!words.length) { say.textContent = q.value.trim() ? 'اكتب كلمة عربية، وللوصول برقم الحديث استعمل خانة الرقم.' : ''; return; }
+      if (words.join('').length < 2) { say.textContent = 'اكتب حرفين على الأقل.'; return; }
+      say.textContent = 'جارٍ البحث…';
+      let d;
+      try { d = await load(); } catch (e) { if (mine === run) say.textContent = 'تعذر تحميل نص الكتاب. تحقق من الاتصال ثم أعد البحث.'; return; }
+      if (mine !== run) return;
+      // The exact words together, then together inside longer words, then all of them apart
+      const phrase = words.join(`[^${L}]+`), whole = new RegExp(`(?<![${L}])${phrase}(?![${L}])`), part = new RegExp(phrase), ranks = [[], [], []];
+      for (const row of d.rows) {
+        const t = row[4], w = t.search(whole), p = w < 0 ? t.search(part) : w;
+        if (p >= 0) ranks[w < 0 ? 1 : 0].push([row, p]);
+        else if (words.length > 1 && words.every((x) => t.includes(x))) ranks[2].push([row, t.indexOf(words.reduce((a, b) => (b.length > a.length ? b : a)))]);
+      }
+      found = ranks.flat();
+      say.textContent = found.length ? `النتائج: ${found.length}` : 'لا توجد نتائج. جرّب كلمات أقل.';
+      page(d.kitabs);
+    };
+    f.addEventListener('submit', (e) => { e.preventDefault(); q.blur(); search(); });
+    q.addEventListener('search', () => { if (!q.value) search(); });
+    more.addEventListener('click', async () => page((await load()).kitabs));
+    const given = new URLSearchParams(location.search).get('q');
+    if (given) { q.value = given; search(); } else if (location.hash === '#hd-q') q.focus();
+  })();
+</script>
