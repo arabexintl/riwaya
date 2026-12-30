@@ -28,6 +28,7 @@ const posters = defineCollection({
     intro: z.string().optional(),
     hadith: z.string(),
     meaning: z.string(),
+    narrator: z.string().optional(),
     source: z.string(),
     thought: z.string().optional(),
     pubDate: z.coerce.date(),

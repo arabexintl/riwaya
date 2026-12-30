@@ -5,7 +5,7 @@ import '@fontsource/manjari/400.css';
 import '@fontsource/manjari/700.css';
 import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/amiri/arabic-700.css';
-import { allPosterPages, mlDate, url } from '../../lib/site';
+import { allPosterPages, url } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await allPosterPages()).map((poster) => ({ params: { id: poster.id }, props: { poster } }));
@@ -24,7 +24,6 @@ const d = Astro.props.poster.data;
     .girih { position: absolute; inset: 0; width: 100%; height: 100%; }
     header { position: absolute; left: 72px; right: 72px; top: 54px; display: flex; justify-content: space-between; align-items: center; gap: 40px; height: 84px; color: #fbf7ee; }
     header h1 { font: 700 50px/1.35 'Noto Serif Malayalam', serif; text-wrap: balance; }
-    header time { white-space: nowrap; font-size: 32px; color: #ecd9b0; }
     /* Ruled like a manuscript page: a gold band between two fine lines */
     .card { --s: 1; position: absolute; left: 72px; right: 72px; top: 172px; bottom: 192px; background: #f9f6ef; padding: 22px; }
     .rule { height: 100%; border: 5px solid #c39a4c; outline: 2px solid #27466f; outline-offset: 5px; box-shadow: inset 0 0 0 6px #f9f6ef, inset 0 0 0 8px #27466f; padding: 44px 50px 36px; }
@@ -32,13 +31,12 @@ const d = Astro.props.poster.data;
     .hadith { font: 700 calc(58px * var(--s)) / 1.85 'Amiri', serif; color: #27466f; text-align: center; text-wrap: balance; }
     .intro { display: block; font-weight: 400; font-size: .68em; color: #2c252e; }
     .meaning { margin-top: calc(26px * var(--s)); font-size: calc(39px * var(--s)); line-height: 1.55; text-align: center; text-wrap: balance; }
-    .source { margin-top: calc(14px * var(--s)); font-size: calc(29px * var(--s)); line-height: 1.5; color: #8a6424; text-align: center; }
+    .source { margin-top: calc(14px * var(--s)); font-size: max(25px, calc(29px * var(--s))); line-height: 1.5; color: #8a6424; text-align: center; }
     .top { margin: auto 0; padding-bottom: 20px; }
     .thought { border-top: 2px solid #d9cfb9; padding-top: 28px; }
     .thought p { font-size: calc(33px * min(var(--s), 1.05)); line-height: 1.55; text-wrap: pretty; }
     footer { position: absolute; left: 72px; right: 72px; bottom: 40px; height: 116px; display: flex; justify-content: space-between; align-items: center; color: #fbf7ee; }
     footer p { font-size: 34px; font-weight: 700; line-height: 1.5; }
-    footer span { display: block; font-size: 27px; font-weight: 400; color: #ecd9b0; }
     footer img { height: 112px; }
   </style>
 </head>
@@ -55,15 +53,15 @@ const d = Astro.props.poster.data;
     </defs>
     <rect width="100%" height="100%" fill="url(#g)" />
   </svg>
-  <header><h1>{d.title}</h1><time>{mlDate(d.pubDate)}</time></header>
+  <header><h1>{d.title}</h1></header>
   <main class="card"><div class="rule"><div class="body">
     <div class="top">
       <p class="hadith" lang="ar" dir="rtl">{d.intro && <span class="intro">{d.intro}</span>}«{d.hadith}»</p>
       <p class="meaning">{d.meaning}</p>
-      <p class="source">{d.source}</p>
+      <p class="source">{d.narrator && <>{d.narrator}<br /></>}{d.source}</p>
     </div>
     {d.thought && <div class="thought"><p>{d.thought}</p></div>}
   </div></div></main>
-  <footer><p>riwaya.blog<span>@riwaya.blog</span></p><img src={url('/brand/logo-dark.png')} alt="" /></footer>
+  <footer><p>riwaya.blog</p><img src={url('/brand/logo-dark.png')} alt="" /></footer>
 </body>
 </html>
