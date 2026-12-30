@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
 import { books, hadiths, range } from '../../../lib/hadith';
 import { url } from '../../../lib/site';
+import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
 export const getStaticPaths = () => books.map((book) => ({ params: { book: book.id }, props: { book } }));
 const { book } = Astro.props;
@@ -12,18 +13,18 @@ const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
   <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
   <div class="page hd-page" lang="ar" dir="rtl">
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a></p>
-    <header class="hd-book">
+    <header class="hd-book hd-title">
       <h1>{book.ar}</h1>
-      <p class="hd-by">{book.author}، <bdi>{book.years}</bdi> هـ</p>
-      <p class="hd-by">عدد الكتب: {book.kitabs.length}، عدد الأحاديث: {total}</p>
+      <p class="hd-by">{book.author}، <bdi dir="ltr">{book.years}</bdi> هـ</p>
+      <p class="hd-by">الكتب: {book.kitabs.length}<span>الأحاديث: {total}</span></p>
     </header>
     <HadithJump book={book} />
-    <h2>الكتب</h2>
+    <h2>فهرس الكتب</h2>
     <ol class="hd-kitabs" dir="rtl">
       {book.kitabs.map((k) => (
         <li><a href={url(`/hadith/${book.id}/${k.n}/`)}>
           <span class="hd-num">{k.n}</span>
-          <span class="hd-t" lang="ar">{k.t}</span>
+          <span class="hd-t">{k.t}</span><i></i>
           <span class="hd-range" dir="ltr">{range(hadiths(k))}</span>
         </a></li>
       ))}
@@ -33,6 +34,7 @@ const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
       <p>{book.edition}</p>
       <p><a href={url(`/hadith-books/${book.id}/`)}>تفاصيل الكتاب والطبعة</a></p>
       {book.sources.map((s) => <p>{s.label}: <bdi><a href={s.href}>{s.text}</a></bdi> (<bdi><a href={s.licenceHref}>{s.licence}</a></bdi>)</p>)}
+      <p>لُوِّن ما بين علامتي التنصيص «» تمييزًا للمتن من الإسناد، وليس كله من كلام النبي ﷺ.</p>
       <p>لم يُشكَّل من الكلمات إلا ما اتفقت حروفه في النسختين.</p>
     </section>
   </div>
