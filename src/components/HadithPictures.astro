@@ -1,15 +1,15 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import type { Ref, ThingGroup } from '../data/hadith-pictures';
+import type { Ref, Thing, ThingGroup } from '../data/hadith-pictures';
 import { books, hadiths } from '../lib/hadith';
 import { url } from '../lib/site';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/hadith-pictures/*.webp', { eager: true });
-const pic = (id: string) => {
-  const f = files[`../assets/hadith-pictures/${id}.webp`];
-  if (!f) throw new Error(`hadith-pictures: no picture for "${id}"`);
-  return f.default;
+const pic = (x: Thing) => {
+  const f = files[`../assets/hadith-pictures/${x.id}.webp`];
+  if (!f && x.verified) throw new Error(`hadith-pictures: no picture for "${x.id}"`);
+  return f?.default;
 };
 // Every quote must stand in our own text of that hadith (NFC: shadda and vowel may be typed in either order)
 const nfc = (s: string) => s.normalize('NFC');
@@ -41,7 +41,9 @@ const { groups } = Astro.props;
     <ul class:list={['hb-tiles', 'hp-tiles', { four: g.things.length === 4 }]}>
       {g.things.map((x) => (
         <li class="hp-tile" id={x.id} data-key={x.id}>
-          <Image src={pic(x.id)} alt={`${x.name}: ചിത്രീകരണം`} widths={[320, 480, 640, 800]} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 350px" />
+          {pic(x)
+            ? <Image src={pic(x)!} alt={`${x.name}: ചിത്രീകരണം`} widths={[320, 480, 640, 800]} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 350px" />
+            : <p class="hp-nopic">ചിത്രം ചേർത്തിട്ടില്ല</p>}
           <div class="hp-body">
             <span class="hb-ar" lang="ar" dir="rtl">{x.ar}</span>
             <h3>{x.name}</h3>
