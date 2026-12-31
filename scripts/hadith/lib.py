@@ -98,6 +98,13 @@ def collate(kitabs,files,skip=(),swap=(),log=None):
         if log is not None: log.append((name,before,' '.join(ws[max(0,i-3):i+len(t)+4])))
     print('collated',len(edits),'places')
 
+def tidy(kitabs):
+    """words and marks that the digital copies dropped or doubled"""
+    for o,k in texts(kitabs):
+        t=re.sub(r'(?<!\S)رسول (?=صلى الله)','رسول الله ',o[k])
+        t=re.sub(r'(رضي) (عنه(ما|ا|م)?(?!\w))',r'\1 الله \2',t)
+        o[k]=re.sub('،،+','،',t).replace('» ،','»،')
+
 def vocalise(kitabs,csvf):
     """Harakat of Open-Hadith-Data. A word gets them only when its letters are the same in both copies and it stands in a
     run of three or more matching words; every other word stays bare. Stops if any letter would change."""

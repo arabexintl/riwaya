@@ -62,10 +62,8 @@ at={h['n'][0]:h['x'] for k in kitabs for b in k['b'] for h in b['h']}
 for n,old,new in FIX:
     i=[j for j,x in enumerate(at[n]) if old in x];assert i,(n,old)
     at[n][i[0]]=at[n][i[0]].replace(old,new)
-# words and marks that the digital copy dropped or doubled
-for o,k in lib.texts(kitabs):
-    o[k]=re.sub(r'(رضي) (عنه(ما|ا|م)?(?!\w))',r'\1 الله \2',re.sub(r'(?<!\S)رسول (?=صلى الله)','رسول الله ',o[k]))
-    o[k]=re.sub('،،+','،',o[k]).replace('» ،','»،').replace('أبوعيسى','أبو عيسى')
+lib.tidy(kitabs)
+for o,k in lib.texts(kitabs): o[k]=o[k].replace('أبوعيسى','أبو عيسى')
 for o,k in lib.texts(kitabs):
     if re.search(r'(?<!\S)(رسول|النبي) (الله )?(صلى )?عليه وسلم',o[k]) and not re.search('(?<!الله )صلى الله عليه وسلم',o[k]): print('check',o[k][:80])
 if os.environ.get('LOG'): open(os.environ['LOG'],'w').write('\n'.join(' | '.join(map(str,x)) for x in log))

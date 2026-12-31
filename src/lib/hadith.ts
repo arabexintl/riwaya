@@ -1,8 +1,9 @@
 // The hadith library under /hadith/. Text files are made by scripts/hadith/; see README.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
-/** n: every number the hadith carries in print (some hadiths carry two or more) */
-export interface Hadith { n: number[]; x: string[] }
+/** n: every number the hadith carries in print (some hadiths carry two or more).
+ *  In a book whose print gives all routes of a hadith one number (Muslim): a: the anchor of an entry whose n has come before; s: its number within the kitab */
+export interface Hadith { n: number[]; s?: number; a?: string; x: string[] }
 /** t: the bab heading, empty when the text comes before the first bab; x: what follows the heading before its first hadith */
 export interface Bab { t: string; x: string[]; h: Hadith[] }
 export interface Kitab { n: number; t: string; b: Bab[] }
@@ -36,6 +37,20 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    id: 'muslim', name: 'സ്വഹീഹു മുസ്‌ലിം', ar: 'صحيح مسلم', author: 'الإمام مسلم بن الحجاج القشيري النيسابوري',
+    years: '206–261', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها محمد فؤاد عبد الباقي (مطبعة عيسى البابي الحلبي، القاهرة، 1374هـ / 1955م) وبترقيمه.',
+    notes: [
+      'الرقم في هذه الطبعة رقمان: رقم عام للحديث، من 1 إلى 3033، تشترك فيه طرق الحديث كلها أينما وقعت؛ ورقم داخل الكتاب، وهو المكتوب هنا بين قوسين بعد الرقم العام. والانتقال برقم الحديث يفتح أول موضع له، وتليه سائر طرقه.',
+      'لم يضع الإمام مسلم تراجم للأبواب، وإنما وضعها من بعده؛ والتراجم هنا على ما في هذه الطبعة.',
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تُغيَّر ألفاظها إلا في مواضع يسيرة اتفقت الثلاث على خلافها. وأُصلحت أرقام سقطت أو تصحفت في النسخة الرقمية بالرجوع إلى نسخة أخرى من الطبعة نفسها وإلى تسلسل الأرقام.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0001727', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
@@ -45,12 +60,14 @@ export const books: Book[] = BOOKS.map((b) => ({
     .map((f) => JSON.parse(readFileSync(`${root}/${b.id}/${f}`, 'utf8')) as Kitab),
 }));
 
+/** The id of a hadith on its page */
+export const anchor = (h: Hadith) => `h${h.a ?? h.n[0]}`;
 export const hadiths = (k: Kitab) => k.b.flatMap((b) => b.h);
 /** Plain letters, for searching and for titles */
 export const bare = (s: string) => s.replace(/[\u0640\u064b-\u0652\u0670]/g, '');
 export const label = (n: number[]) => (n.length > 1 ? `${n[0]}–${n[n.length - 1]}` : String(n[0]));
 // Lowest to highest: in a few places the print does not follow the order of the numbers
 export const range = (hs: Hadith[]) => {
-  const ns = hs.flatMap((h) => h.n), a = Math.min(...ns), b = Math.max(...ns);
+  const first = hs.filter((h) => !h.a), ns = (first.length ? first : hs).flatMap((h) => h.n), a = Math.min(...ns), b = Math.max(...ns);
   return label(a === b ? [a] : [a, b]);
 };

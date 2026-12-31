@@ -8,6 +8,8 @@ import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
 export const getStaticPaths = () => books.map((book) => ({ params: { book: book.id }, props: { book } }));
 const { book } = Astro.props;
+// More entries than numbers: a book whose print gives the routes of a hadith one number
+const entries = book.kitabs.flatMap(hadiths).length, routes = book.kitabs.some((k) => hadiths(k).some((h) => h.a));
 const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
 ---
 <Base title={book.name} description={`${book.name}: കിതാബുകളും ബാബുകളും ഹദീസുകളും.`} current="hadith-books">
@@ -16,7 +18,7 @@ const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
     <header class="hd-book hd-title">
       <h1>{book.ar}</h1>
       <p class="hd-by">{book.author}، <bdi dir="ltr">{book.years}</bdi> هـ</p>
-      <p class="hd-by">الكتب: {book.kitabs.length}<span>الأحاديث: {total}</span></p>
+      <p class="hd-by">الكتب: {book.kitabs.at(-1)!.n}<span>الأحاديث: {total}</span>{routes && <span>مع الطرق: {entries}</span>}</p>
     </header>
     <HadithJump book={book} />
     <HadithSearch book={book} />
@@ -24,7 +26,7 @@ const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
     <ol class="hd-kitabs" dir="rtl">
       {book.kitabs.map((k) => (
         <li><a href={url(`/hadith/${book.id}/${k.n}/`)}>
-          <span class="hd-num">{k.n}</span>
+          <span class="hd-num">{k.n || ''}</span>
           <span class="hd-t">{k.t}</span><i></i>
           <span class="hd-range" dir="ltr">{range(hadiths(k))}</span>
         </a></li>
