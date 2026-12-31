@@ -21,6 +21,20 @@ const WRONG = new RegExp(`^[ :،]*(?:يا (?:رسول|نبي) الله|يا مح
 const NARRATED = new RegExp(`^[ :،]*(?:يا (?:رسول|نبي) الله|أن(?:ه|ها|هم)? )|(?<!عن |صحب |أن أصحاب |يا )${P}`);
 const NOT_HIS = /(?<![ء-ي])[وف]?(?:قالت|قالوا|قالا|قلت|قلنا|تقول|نقول|أقول|يقولون)(?: [ء-ي]+){0,3}[ :،]*$/;
 
+// a remark set between dashes inside his words: a narrator's doubt, another narrator's wording, a gesture described
+const REMARK = new RegExp('^(?:(?:ثم |فلا |لا |[وف])?(?:'
+  + '(?:قال|قالها|قالت|قالا|يقول|يقولها|يقوله)(?! الله| ربكم| ربي| تعالى)|قلنا|قيل ل|زاد|أحسب|أراه|أظن|حسبت|شك|الشك|(?:لا |فلا )?(?:أدري|يدري)|ربما قال|لعله قال|كذا قال|ذكر|نسيت ما قال|زعم|سمعت|'
+  + 'أشار|يشير|أومأ|عقد|جمع|ضم|صوب|فرج يديه|رفع يديه|قبض أصابعه|نصب إصبع|وصف سفيان|جعل ابن|أسر كلمة|قطع هناد|قرأ|يقرؤه|في (?:حديث|رواية)|لم (?:يقل|يحفظ|يذكر)|الله أعلم أقال|أكثر لفظ)'
+  + '|(?:يعني|تعني|يريد|كأنه يعني)(?![ء-ي])|أي(?::| عشاء| كافر)|أو (?:قال|كما قال|كلمة نحو|ذكر)|حتى (?:ذكر|عدها)|إلى قوله|(?:ثلاثا?|مرتين)(?: مرات| مرار| أو ثلاثا)?$|في الثالثة|ومرة أخرى|شعبة|عطاء لا|أبو بكر نسيه|نسبه إلى|مهجى|ك ف ر|ليست (?:هذه )?عن|يسميه باسمه|صلى الله عليه وسلم$|فبدأ به|وجلس وكان متكئا|لعم حفصة|والخبل:|والعنان:|وهو القدح|وهو قدحه|فضرب بها على يده|كان مسترضعا في|لعمود الصبح|للاسم الذي سمع|الإبهام والتي تليها|من بين يديه ومن خلفه وعن يمينه|فيسميه|ثم تسميه بعينه|حتى بلغ|وهي (?:الجحفة|الأوثان)|مسجد قباء$|لمحمد صلى|مثل الجزور، ثم نزلهم)');
+const DOUBT = /(?<![ء-ي])(?:شك|الشك|الشاك|يشك|نشك|لا أدري|لا ندري|أو نحو هذا|إحدى الكلمتين)(?![ء-ي])/;
+/** the parts of his words that are not his: such remarks, and the references to verses */
+function remarks(said: string, from: number): Span[] {
+  const out: Span[] = [];
+  for (const m of said.matchAll(/(?<=^|[\s«"،:\]}])[-–—] ?([^-–—«»]{2,170}?) ?[-–—](?=[\s،.؛:»"]|$)|\[[^\d[\]]{1,14}: \d+\]/g))
+    if (!m[1] || REMARK.test(m[1]) || (m[1].length < 90 && DOUBT.test(m[1]))) out.push({ from: from + m.index, to: from + m.index + m[0].length - 1 });
+  return out;
+}
+
 interface Span { from: number; to: number; }
 /** the quotations of a paragraph: «» , and "" where the marks pair up */
 function spans(s: string): Span[] {
@@ -104,7 +118,13 @@ export function speech(text: string): [string, boolean][] {
   for (const q of found.sort((a, b) => a.from - b.from)) {
     const a = at[q.from], b = at[q.to + 1];
     if (a > p) out.push([text.slice(p, a), false]);
-    out.push([text.slice(a, b), true]); p = b;
+    p = a;
+    for (const c of remarks(s.slice(q.from, q.to + 1), q.from)) {
+      if (at[c.from] > p) out.push([text.slice(p, at[c.from]), true]);
+      out.push([text.slice(at[c.from], at[c.to + 1]), false]); p = at[c.to + 1];
+    }
+    if (b > p) out.push([text.slice(p, b), true]);
+    p = b;
   }
   if (p < text.length) out.push([text.slice(p), false]);
   return out;
