@@ -1,0 +1,16 @@
+---
+// Things waiting to be checked. Reached only by its link: nothing on the site links here, and search engines are told to leave it out.
+import Base from '../layouts/Base.astro';
+import HadithPictures from '../components/HadithPictures.astro';
+import { thingGroups } from '../data/hadith-pictures';
+
+const groups = thingGroups(false);
+---
+<Base title="ഹദീസ് ചിത്രകോശം: പരിശോധിക്കാനുള്ളവ" description="ഹദീസ് ചിത്രകോശത്തിലേക്ക് പരിശോധിക്കാനുള്ള ചിത്രങ്ങൾ.">
+  <meta name="robots" content="noindex, nofollow" slot="head" />
+  <div class="page hb-page">
+    <h1>ഹദീസ് ചിത്രകോശം</h1>
+    <p class="lead"><strong class="hp-badge">Not verified</strong> ഈ പേജിലുള്ളവ ഇനിയും പരിശോധിക്കാനുള്ളതാണ്.</p>
+    {groups.length > 0 ? <HadithPictures groups={groups} /> : <p class="hp-empty">പരിശോധിക്കാൻ ഒന്നും ബാക്കിയില്ല.</p>}
+  </div>
+</Base>

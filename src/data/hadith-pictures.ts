@@ -1,10 +1,12 @@
-// The things named in hadiths that are shown with a picture on /hadith-pictures/.
+// The things named in hadiths that are shown with a picture.
+// A new one shows only on /hadith-pictures-not-verified/ (link only). Once Arabex has checked it, add `verified: true`:
+// it then moves to /hadith-pictures/. Never add that without Arabex's word for that very thing.
 // To add one, put its picture (square, 800 px, .webp) in src/assets/hadith-pictures/<id>.webp and add an entry here.
 // `quote` must be letter for letter in that hadith of our own library (data/hadith/); the build stops if it is not.
 export interface Ref { book: 'bukhari' | 'abu-dawud'; kitab: number; n: number }
 export interface Source { text: string; href: string }
 export interface Thing {
-  id: string; name: string; ar: string;
+  id: string; name: string; ar: string; verified?: true;
   /** What it is, from the source named in `src` */
   what: string; src: Source;
   /** Left out when the group gives one hadith for all its things */
@@ -125,3 +127,8 @@ export const THING_GROUPS: ThingGroup[] = [
     ],
   },
 ];
+
+/** The groups with only their checked things, or only those still to be checked; empty groups left out */
+export const thingGroups = (verified: boolean): ThingGroup[] => THING_GROUPS
+  .map((g) => ({ ...g, things: g.things.filter((x) => !!x.verified === verified) }))
+  .filter((g) => g.things.length > 0);

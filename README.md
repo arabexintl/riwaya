@@ -39,6 +39,7 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 ## Things named in hadiths
 
 `/hadith-pictures/` shows fruits, vessels and other things named in hadiths, each with a picture, what it is (with the source) and its hadith. The entries are in `src/data/hadith-pictures.ts`, the pictures in `src/assets/hadith-pictures/`. Every Arabic quote is checked against `data/hadith/` when the site is built. The pictures are AI-made illustrations and the page says so.
+A new entry shows only on `/hadith-pictures-not-verified/`, a page nothing links to and search engines leave out. When Arabex has checked an entry, give it `verified: true` and it moves to `/hadith-pictures/`.
 
 ## Hadith library
 
