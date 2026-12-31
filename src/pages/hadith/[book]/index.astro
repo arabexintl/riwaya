@@ -11,27 +11,33 @@ const { book } = Astro.props;
 // More entries than numbers: a book whose print gives the routes of a hadith one number
 const entries = book.kitabs.flatMap(hadiths).length, routes = !book.split && entries > 1.5 * hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1)!;
 const total = book.split ? entries : hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
+// A musnad lists its pages under the names of its parts
+const groups = book.musnad ? [...new Set(book.kitabs.map((k) => k.g!))].map((g) => ({ g, ks: book.kitabs.filter((k) => k.g === g) })) : [{ g: '', ks: book.kitabs }];
+const about = book.musnad ? 'സ്വഹാബികളുടെ ക്രമത്തിൽ ഹദീസുകൾ' : 'കിതാബുകളും ബാബുകളും ഹദീസുകളും';
 ---
-<Base title={book.name} description={`${book.name}: കിതാബുകളും ബാബുകളും ഹദീസുകളും.`} current="hadith-books">
+<Base title={book.name} description={`${book.name}: ${about}.`} current="hadith-books">
   <div class="page hd-page" lang="ar" dir="rtl">
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a></p>
     <header class="hd-book hd-title">
       <h1>{book.ar}</h1>
       <p class="hd-by">{book.author}، <bdi dir="ltr">{book.years}</bdi> هـ</p>
-      <p class="hd-by">الكتب: {book.kitabs.at(-1)!.n}<span>الأحاديث: {total}</span>{routes && <span>مع الطرق: {entries}</span>}</p>
+      <p class="hd-by">{!book.musnad && `الكتب: ${book.kitabs.at(-1)!.n}`}<span>الأحاديث: {total}</span>{routes && <span>مع الطرق: {entries}</span>}</p>
     </header>
     <HadithJump book={book} />
     <HadithSearch book={book} />
-    <h2>فهرس الكتب</h2>
+    <h2>{book.musnad ? 'فهرس المسانيد' : 'فهرس الكتب'}</h2>
+    {groups.map(({ g, ks }) => <>
+    {g && <h3 class="hd-group">{g}</h3>}
     <ol class="hd-kitabs" dir="rtl">
-      {book.kitabs.map((k) => (
+      {ks.map((k) => (
         <li><a href={url(`/hadith/${book.id}/${k.n}/`)}>
-          <span class="hd-num">{k.n || ''}</span>
+          {!book.musnad && <span class="hd-num">{k.n || ''}</span>}
           <span class="hd-t">{k.t}</span><i></i>
           <span class="hd-range" dir="ltr">{range(hadiths(k))}</span>
         </a></li>
       ))}
     </ol>
+    </>)}
     <section class="hd-source">
       <h2>عن هذه النسخة</h2>
       <p>{book.edition}</p>
