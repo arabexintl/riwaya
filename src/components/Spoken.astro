@@ -1,0 +1,6 @@
+---
+// A paragraph's text with the Prophet's own words ﷺ coloured
+import { speech } from '../lib/speech';
+interface Props { t: string }
+---
+{speech(Astro.props.t).map(([s, his]) => his ? <span class="hd-q">{s}</span> : s)}

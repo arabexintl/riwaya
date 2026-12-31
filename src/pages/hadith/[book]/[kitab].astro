@@ -1,8 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
+import Spoken from '../../../components/Spoken.astro';
 import { anchor, bare, books, hadiths, label, range } from '../../../lib/hadith';
-import { speech } from '../../../lib/speech';
 import { url } from '../../../lib/site';
 import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
@@ -41,7 +41,7 @@ const babAt = (j: number) => {
       <p class="hd-by">{kitab.n > 0 && `الكتاب ${kitab.n} من ${book.kitabs.at(-1)!.n}`}<span>الأبواب: {babs.filter((b) => b.t).length}</span><span>الأحاديث: <bdi dir="ltr">{range(own)}</bdi></span></p>
     </header>
     <div class="hd-bar">
-      <HadithJump book={book} />
+      <HadithJump book={book} kitab={kitab} />
       <a class="hd-toc" href="#abwab">الأبواب</a>
       <a class="hd-find" href={`${url(`/hadith/${book.id}/`)}#hd-q`}>بحث</a>
       <details class="hd-set">
@@ -65,7 +65,7 @@ const babAt = (j: number) => {
         <section id={b.id}>
           <p class="hd-where">{kitab.t}<span>{b.h.length > 1 ? 'الأحاديث' : 'الحديث'} <bdi dir="ltr">{b.h.length ? range(b.h) : '–'}</bdi></span></p>
           {b.t && <h2>{b.t}</h2>}
-          {b.x.map((p) => <p class="hd-intro">{p}</p>)}
+          {b.x.map((p) => <p class="hd-intro"><Spoken t={p} /></p>)}
           {b.h.map((h) => {
             const j = index.get(h)!, p = ref(j - 1), n = ref(j + 1);
             return (
@@ -74,12 +74,12 @@ const babAt = (j: number) => {
                 <div class="hd-head">
                   <a class="hd-no" href={`#${anchor(h)}`}><bdi dir="ltr">{label(h.n)}</bdi>{h.s && <small> ({h.s})</small>}</a>
                   <span class="hd-step">
-                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}${h.s ? ` (${bare(kitab.t)}: ${h.s})` : ''}`} aria-label="نسخ الحديث" title="نسخ الحديث"></button>
+                    <button type="button" class="hd-copy" data-ref={`${book.ar}${book.split ? `، ${bare(kitab.t)}` : ''}: ${label(h.n)}${h.s ? ` (${bare(kitab.t)}: ${h.s})` : ''}`} aria-label="نسخ الحديث" title="نسخ الحديث"></button>
                     {p && <a href={p} aria-label="الحديث السابق">السابق</a>}
                     {n && <a href={n} aria-label="الحديث التالي">التالي</a>}
                   </span>
                 </div>
-                {h.x.map((t) => <p>{speech(t).map(([s, his]) => his ? <span class="hd-q">{s}</span> : s)}</p>)}
+                {h.x.map((t) => <p><Spoken t={t} /></p>)}
                 {book.also[h.n[0]] && <div class="hd-also"><b>مواضع أخرى في الصحيح:</b> {also(h.n[0]).map((a) => <a href={a.href} title={a.title}><bdi dir="ltr">{a.t}</bdi></a>)}</div>}
               </article>
             );
