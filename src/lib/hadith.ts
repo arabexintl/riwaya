@@ -9,7 +9,8 @@ export interface Bab { t: string; x: string[]; h: Hadith[] }
 export interface Kitab { n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
 /** notes: how the text was checked, shown on the book page; also: other places of a hadith, first number → first numbers, made by scripts/hadith/parallels.py (empty for a book without that file) */
-export interface Book { id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
+/** split: the print numbers the hadiths anew in every kitab */
+export interface Book { split?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
 
 const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
   {
@@ -88,6 +89,20 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0001198', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
+  {
+    split: true, id: 'muwatta', name: 'മുവത്ത്വഉ മാലിക്', ar: 'موطأ مالك', author: 'الإمام مالك بن أنس الأصبحي',
+    years: '93–179', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي صححها ورقمها محمد فؤاد عبد الباقي (دار إحياء التراث العربي، بيروت، 1406هـ / 1985م)، برواية يحيى بن يحيى الليثي.',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'رقم الحديث في هذه الطبعة يبدأ من جديد في كل كتاب، فلا بد من ذكر الكتاب مع الرقم. وفيها أرقام يسيرة مكررة، وحديثان بلا رقم أُبقيا في أول بابيهما.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تتفق على خلاف نسختنا إلا في موضع واحد سقط منه لفظ الجلالة فأُعيد.',
+      'كلام الإمام مالك غير مشكول في أكثره، لأن نسخة التشكيل اقتصرت على الأحاديث والآثار.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0001699', href: 'https://github.com/OpenITI/0200AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },

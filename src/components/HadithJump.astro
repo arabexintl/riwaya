@@ -1,16 +1,21 @@
 ---
 // "Go to hadith number" box. `starts`: from which number on the first place of a hadith is in which kitab.
-import type { Book } from '../lib/hadith';
-import { hadiths } from '../lib/hadith';
+// Where the print numbers every kitab anew, the box works within one kitab: the page's own, or the one picked from the list.
+import type { Book, Kitab } from '../lib/hadith';
+import { bare, hadiths } from '../lib/hadith';
 import { url } from '../lib/site';
-interface Props { book: Book }
-const { book } = Astro.props;
+interface Props { book: Book; kitab?: Kitab }
+const { book, kitab } = Astro.props;
 const at = new Map<number, number>();
-for (const k of book.kitabs) for (const h of hadiths(k)) for (const n of h.n) if (!at.has(n)) at.set(n, k.n);
+const lastOf = (k: Kitab) => Math.max(...hadiths(k).flatMap((h) => h.n));
+for (const k of book.split ? [kitab ?? book.kitabs[0]] : book.kitabs) for (const h of hadiths(k)) for (const n of h.n) if (!at.has(n)) at.set(n, k.n);
 const starts = [...at].sort((a, b) => a[0] - b[0]).filter(([, k], i, all) => !i || all[i - 1][1] !== k);
-const last = hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
+const last = book.split ? lastOf(kitab ?? book.kitabs[0]) : hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
 ---
 <form class="hd-jump" data-base={url(`/hadith/${book.id}/`)} data-starts={JSON.stringify(starts)} data-last={last}>
+  {book.split && !kitab && (
+    <select name="k" aria-label="الكتاب">{book.kitabs.map((k) => <option value={k.n} data-last={lastOf(k)}>{k.n}. {bare(k.t)}</option>)}</select>
+  )}
   <label for="hd-n">رقم الحديث</label>
   <input id="hd-n" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder={`1–${last}`} aria-describedby="hd-err" />
   <button type="submit">انتقال</button>
@@ -18,7 +23,10 @@ const last = hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
 </form>
 <script is:inline>
   (() => {
-    const f = document.querySelector('.hd-jump'), last = +f.dataset.last;
+    const f = document.querySelector('.hd-jump'), pick = f.elements.k;
+    let last = +f.dataset.last;
+    const fit = () => { last = +pick.selectedOptions[0].dataset.last; f.elements['hd-n'].placeholder = `1–${last}`; };
+    if (pick) { pick.addEventListener('change', fit); fit(); }
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       // Arabic-Indic digits work too
@@ -27,7 +35,8 @@ const last = hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
       if (!Number.isInteger(n) || n < 1 || n > last) { err.textContent = `أدخل رقمًا من 1 إلى ${last}`; return; }
       err.textContent = '';
       let k;
-      for (const [s, id] of JSON.parse(f.dataset.starts)) { if (s <= n) k = id; else break; }
+      if (pick) k = pick.value;
+      else for (const [s, id] of JSON.parse(f.dataset.starts)) { if (s <= n) k = id; else break; }
       location.href = `${f.dataset.base}${k}/#h${n}`;
       f.elements['hd-n'].blur();
     });

@@ -9,8 +9,8 @@ import '../../../styles/hadith.css';
 export const getStaticPaths = () => books.map((book) => ({ params: { book: book.id }, props: { book } }));
 const { book } = Astro.props;
 // More entries than numbers: a book whose print gives the routes of a hadith one number
-const entries = book.kitabs.flatMap(hadiths).length, routes = entries > 1.5 * hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1)!;
-const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
+const entries = book.kitabs.flatMap(hadiths).length, routes = !book.split && entries > 1.5 * hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1)!;
+const total = book.split ? entries : hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
 ---
 <Base title={book.name} description={`${book.name}: കിതാബുകളും ബാബുകളും ഹദീസുകളും.`} current="hadith-books">
   <div class="page hd-page" lang="ar" dir="rtl">
