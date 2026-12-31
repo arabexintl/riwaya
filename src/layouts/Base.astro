@@ -9,6 +9,7 @@ import '../styles/global.css';
 import { url } from '../lib/site';
 import SocialIcons from '../components/SocialIcons.astro';
 import Logo from '../components/Logo.astro';
+import ReportMistake from '../components/ReportMistake.astro';
 interface Props { title?: string; description?: string; current?: string; type?: 'website' | 'article'; ogImage?: string }
 const { type = 'website', title, description = 'ഹദീസുകൾക്കെതിരെയുള്ള വിമർശനങ്ങൾക്ക് പ്രാമാണികമായ മറുപടികൾ.', current } = Astro.props;
 const full = title ? `${title} | രിവായ` : 'രിവായ — ഹദീസ് വിമർശനങ്ങൾക്ക് മറുപടി';
@@ -202,5 +203,6 @@ const inMore = more.some(([id]) => id === current);
       });
     })();
   </script>
+  <ReportMistake />
 </body>
 </html>
