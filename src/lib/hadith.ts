@@ -106,6 +106,20 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    id: 'darimi', name: 'സുനനുദ്ദാരിമി', ar: 'سنن الدارمي', author: 'الإمام أبو محمد عبد الله بن عبد الرحمن الدارمي',
+    years: '181–255', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها حسين سليم أسد الداراني (دار المغني، المملكة العربية السعودية، الطبعة الأولى، 2000م) وبترقيمها، دون أحكام المحقق وحواشيه.',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية من طبعات أخرى، ولم يُصلح من نصها إلا سقطات ظاهرة في ثمانية عشر موضعًا، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
+      'عشرة أرقام لا وجود لها في هذه النسخة، ولم يظهر عند النظر في النسخ الأخرى أن حديثًا سقط من مواضعها. وفي الكتاب أرقام يسيرة مكررة.',
+      'ما قبل كتاب الطهارة هو مقدمة الكتاب، ولا رقم لها بين الكتب.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0021795', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({

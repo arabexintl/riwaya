@@ -43,7 +43,8 @@ const his = (before: string, last: { his: boolean; end: number } | null, said: s
   const lastP = [...before.matchAll(new RegExp(P, 'g'))].pop();
   const near = lastP ? before.slice(Math.max(0, lastP.index - 30)) : '';
   const sub = near.match(SUBJECT);
-  if (sub) {
+  // «tell me something from him: where did he pray? He said:» is the narrator's answer
+  if (sub && !(sub[1].includes('؟') && /(?:^|[^ء-ي])عن $/.test(near.slice(0, 30)))) {
     const between = sub[1];
     if (!between.match(ANY_SAY) && !OTHERS.test(between) && (between.length < 25 || !WRONG.test(said))) return true;
   }
