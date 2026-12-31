@@ -36,6 +36,10 @@ Astro static site, Pagefind search, deployed by `.github/workflows/deploy.yml`.
 
 പദങ്ങളും വിശദീകരണങ്ങളും `src/data/glossary.ts` ഫയലിലാണ്; അവ "മുസ്ത്വലഹാത്" പേജിൽ മാത്രമാണ് കാണിക്കുന്നത്. `review: true` എന്ന് അടയാളപ്പെടുത്തിയ പദങ്ങൾ വർക്ക്ഷോപ്പ് സ്ലൈഡുകളിൽ നിന്നല്ലാത്തതാണ്; പണ്ഡിതർ പരിശോധിക്കേണ്ടതുണ്ട്.
 
+## Things named in hadiths
+
+`/hadith-pictures/` shows fruits, vessels and other things named in hadiths, each with a picture, what it is (with the source) and its hadith. The entries are in `src/data/hadith-pictures.ts`, the pictures in `src/assets/hadith-pictures/`. Every Arabic quote is checked against `data/hadith/` when the site is built. The pictures are AI-made illustrations and the page says so.
+
 ## Hadith library
 
 `/hadith/<book>/` lists the kitabs of a book and `/hadith/<book>/<kitab>/` holds the full text of one kitab, showing its bab list first and one bab at a time (`#b<n>`); every hadith has the anchor `#h<number>`. The tile on `/hadith-books/` opens `/hadith-books/<book>/`, which introduces the book and the printed copy, and links on to the text. `src/lib/hadith.ts` lists the books; the text is in `data/hadith/<book>/`, one file per kitab.

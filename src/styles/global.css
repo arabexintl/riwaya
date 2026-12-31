@@ -532,6 +532,28 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 600px) { .hb-tiles { grid-template-columns: 1fr; } }
 @media print { .hb-tile { break-inside: avoid; } }
 
+/* Things named in hadiths: the same tiles, each with a picture on top */
+.hp-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hp-tile { display: flex; flex-direction: column; border: 1px solid var(--rule); border-top: 3px solid var(--ink); background: var(--surface); scroll-margin-top: 1rem; }
+.hp-tile:target { border-color: var(--lapis); }
+.hp-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+:root[data-theme="dark"] .hp-tile img { filter: brightness(.86); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hp-tile img { filter: brightness(.86); } }
+.hp-body { flex: 1; display: flex; flex-direction: column; padding: .75rem 1.15rem 1rem; }
+.hp-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.5; }
+.hp-body p, .hp-shared p, .hp-foot { font-family: var(--ui); margin: .35rem 0 0; line-height: 1.6; }
+.hp-body .hp-src, .hp-body .hp-ref { font-size: .9rem; }
+.hp-src a { color: var(--muted); }
+.hp-hadith { margin-top: auto; }
+.hp-hadith::before { content: ''; display: block; border-top: 1px solid var(--rule); margin-top: .9rem; }
+.hp-body .hp-quote, .hp-shared .hp-quote { font-family: var(--ar); font-size: 1.3rem; line-height: 1.9; }
+.hp-shared { padding: .75rem 1.15rem 1rem; margin-bottom: 1rem; background: var(--wash); }
+.hp-shared .hp-note { color: var(--muted); font-size: .95rem; }
+.hp-foot { margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
+@media (max-width: 900px) { .hp-tiles.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .hp-tiles.four { grid-template-columns: 1fr; } }
+@media print { .hp-tile { break-inside: avoid; } }
+
 /* Source of a translated piece: book, author, place in the book */
 .prose .source-box { margin: 2rem 0 0; padding: .7rem 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--wash); font-family: var(--ui); font-size: .9rem; line-height: 1.6; color: var(--muted); }
 .prose .source-box p { margin: .15rem 0; }
