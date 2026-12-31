@@ -11,14 +11,14 @@ export interface Bab { p?: number; t: string; x: string[]; h: Hadith[] }
 export interface Kitab { g?: string; n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
 /** notes: how the text was checked, shown on the book page; also: other places of a hadith, first number → first numbers, made by scripts/hadith/parallels.py (empty for a book without that file) */
-/** albani: number → al-Albani's ruling, made by scripts/hadith/albani.py (the four Sunan) */
+/** rulings: number (or anchor) → a later scholar's ruling, made by scripts/hadith/albani.py (the four Sunan) and editors.py (Darimi, Ahmad); ruledBy: whose */
 /** musnad: goes by Companions, not by kitabs and babs; n of a kitab is then only the number of a page */
 /** split: the print numbers the hadiths anew in every kitab */
-export interface Book { split?: true; musnad?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]>; albani: Record<string, string> }
+export interface Book { split?: true; musnad?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]>; rulings: Record<string, string>; ruledBy?: string }
 
 const ALBANI = (book: string) => `حكم الألباني المذكور تحت الحديث ليس من أصل الكتاب، بل هو للشيخ محمد ناصر الدين الألباني في «${book}»، نُقل آليًّا من نسخة رقمية بعد مطابقة ألفاظ الحديث، واقتُصر على الحكم دون الإحالات إلى سائر كتبه. وما لم نجد له فيه حكمًا تُرك بلا ذكر.`;
 
-const BOOKS: Omit<Book, 'kitabs' | 'also' | 'albani'>[] = [
+const BOOKS: Omit<Book, 'kitabs' | 'also' | 'rulings' | 'ruledBy'>[] = [
   {
     id: 'bukhari', name: 'സ്വഹീഹുൽ ബുഖാരി', ar: 'صحيح البخاري', author: 'الإمام محمد بن إسماعيل البخاري',
     years: '194–256', edition: 'نسخة رقمية قديمة من المكتبة الشاملة على ترتيب الطبعة السلطانية (بولاق، 1311–1313هـ) في مصورة دار طوق النجاة (1422هـ)، بترقيم محمد فؤاد عبد الباقي. وتخالف المطبوع في ألفاظ يسيرة، وأكثرها في كتاب التفسير؛ فليُرجع إلى المطبوع عند النقل.',
@@ -118,12 +118,13 @@ const BOOKS: Omit<Book, 'kitabs' | 'also' | 'albani'>[] = [
   },
   {
     id: 'darimi', name: 'സുനനുദ്ദാരിമി', ar: 'سنن الدارمي', author: 'الإمام أبو محمد عبد الله بن عبد الرحمن الدارمي',
-    years: '181–255', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها حسين سليم أسد الداراني (دار المغني، المملكة العربية السعودية، الطبعة الأولى، 2000م) وبترقيمها، دون أحكام المحقق وحواشيه.',
+    years: '181–255', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها حسين سليم أسد الداراني (دار المغني، المملكة العربية السعودية، الطبعة الأولى، 2000م) وبترقيمها، دون حواشي المحقق إلا حكمه.',
     notes: [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
-      'قوبلت آليًّا على ثلاث نسخ رقمية من طبعات أخرى، ولم يُصلح من نصها إلا سقطات ظاهرة في ثمانية عشر موضعًا، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية من طبعات أخرى، ولم يُصلح من نصها إلا سقطات ظاهرة في عشرين موضعًا، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
       'عشرة أرقام لا وجود لها في هذه النسخة، ولم يظهر عند النظر في النسخ الأخرى أن حديثًا سقط من مواضعها. وفي الكتاب أرقام يسيرة مكررة.',
       'ما قبل كتاب الطهارة هو مقدمة الكتاب، ولا رقم لها بين الكتب.',
+      'الحكم المذكور تحت الحديث ليس من أصل الكتاب، بل هو لمحقق هذه الطبعة حسين سليم أسد، من تعليقه على الحديث نفسه في النسخة الرقمية، واختُصر ما طال من كلامه. وما لم يذكر فيه حكمًا تُرك بلا ذكر.',
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0021795', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -132,13 +133,13 @@ const BOOKS: Omit<Book, 'kitabs' | 'also' | 'albani'>[] = [
   },
   {
     musnad: true, id: 'ahmad', name: 'മുസ്നദു അഹ്മദ്', ar: 'مسند أحمد', author: 'الإمام أبو عبد الله أحمد بن محمد بن حنبل الشيباني',
-    years: '164–241', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها شعيب الأرنؤوط وعادل مرشد وآخرون بإشراف عبد الله بن عبد المحسن التركي (مؤسسة الرسالة، الطبعة الأولى، 1421هـ / 2001م) وبترقيمها، دون أحكام المحققين وحواشيهم.',
+    years: '164–241', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها شعيب الأرنؤوط وعادل مرشد وآخرون بإشراف عبد الله بن عبد المحسن التركي (مؤسسة الرسالة، الطبعة الأولى، 1421هـ / 2001م) وبترقيمها، دون حواشي المحققين.',
     notes: [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
       'المسند مرتب على الصحابة لا على الأبواب. وتقسيم المسانيد الطويلة إلى صفحات وأقسام، في كل قسم خمسون حديثًا، من عملنا للتيسير، وليس من الكتاب.',
       'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تتفق على خلاف نسختنا إلا في موضع واحد. وسقطت من النسخة أرقام يسيرة: فما تبيّن أول حديثه أُعيد رقمه، وما لم يتبيّن جُمع مع الرقم الذي قبله.',
       'أحد عشر رقمًا لا حديث تحتها. والرقم 24009 للملحق المستدرك، وأحاديثه مرقمة بين قوسين.',
-      'ليس كل ما في المسند صحيحًا، ولم تُذكر هنا أحكام المعاصرين لأنها ليست من الكتاب.',
+      'الحكم المذكور تحت الحديث ليس من أصل الكتاب، بل هو للشيخ شعيب الأرنؤوط، نُقل من نسخة رقمية لطبعة مؤسسة قرطبة ذُيِّلت أحاديثها بأحكامه. وأرقامها تخالف أرقامنا، فأُلحق كل حكم بحديثه آليًّا بمطابقة السند والمتن على الترتيب، واختُصر ما طال من كلامه. وما لم تظهر مطابقته تُرك بلا ذكر.',
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0013157', href: 'https://github.com/OpenITI/0250AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -147,10 +148,17 @@ const BOOKS: Omit<Book, 'kitabs' | 'also' | 'albani'>[] = [
   },
 ];
 const root = `${process.cwd()}/data/hadith`;
+const rulings = (id: string) => {
+  for (const [file, ruledBy] of [['albani', 'حكم الألباني'], ['editor', id === 'ahmad' ? 'حكم شعيب الأرنؤوط' : 'حكم حسين سليم أسد']]) {
+    const path = `${root}/${id}.${file}.json`;
+    if (existsSync(path)) return { ruledBy, rulings: JSON.parse(readFileSync(path, 'utf8')) as Record<string, string> };
+  }
+  return { rulings: {} };
+};
 export const books: Book[] = BOOKS.map((b) => ({
   ...b,
   also: existsSync(`${root}/${b.id}.parallels.json`) ? JSON.parse(readFileSync(`${root}/${b.id}.parallels.json`, 'utf8')) : {},
-  albani: existsSync(`${root}/${b.id}.albani.json`) ? JSON.parse(readFileSync(`${root}/${b.id}.albani.json`, 'utf8')) : {},
+  ...rulings(b.id),
   kitabs: readdirSync(`${root}/${b.id}`).filter((f) => f.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))
     .map((f) => JSON.parse(readFileSync(`${root}/${b.id}/${f}`, 'utf8')) as Kitab),
 }));

@@ -25,7 +25,8 @@ def entry(n):
 for l in lib.body(SRC):
     l=' '.join(re.sub(r'</?span[^>]*>|[\u200c\u200d]','',l).split())
     if l in ('#','','### |','[ص]') or re.match(r'(# |### \|+ )\[ص: *\d+\]$',l) or l.startswith('# [البحر'): continue
-    if l.endswith('[تعليق المحقق]'): note=True;continue
+    if l.endswith('[تعليق المحقق]'): note=1;continue
+    if note==1 and note is not True and l.startswith('# '): note=False;continue # a note is one paragraph; what follows it on the next page is the hadith again
     if m:=re.match(r'### \$ (\d+) - (.*)',l): kitabs.append({'n':int(m[1]),'t':m[2],'b':[]});cur=tgt=None;note=False
     elif m:=re.match(r'### \| (\d+) *-$',l):
         n=RENUMBER.get((last,int(m[1])),int(m[1]));last=n;note=False
@@ -37,7 +38,7 @@ for l in lib.body(SRC):
         assert l[:2]=='# ',l
         t=l[2:]
         if not lib.core(t): print('left out',t);continue
-        if m:=re.match(r'(1283|2532) (?:م|مكرر) - (.*)',t): tgt=entry(int(m[1]));t=m[2]
+        if m:=re.match(r'(1224|1283|2532) (?:م|مكرر) - (.*)',t): tgt=entry(int(m[1]));t=m[2]
         t=re.sub('^مكرر (?=أخبرنا)','',t)
         if cur and tgt is cur['x'] and (cur['t']=='باب' or re.match(r'\[[^\]]*\]$',t)): cur['t']+=' '+t;continue # the rest of the heading
         if tgt is None: cur={'t':'','x':[],'h':[]};kitabs[-1]['b'].append(cur);tgt=cur['x']
