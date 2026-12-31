@@ -54,6 +54,7 @@ Never edit those files by hand. `scripts/hadith/import-bukhari.py` makes them, a
 `scripts/hadith/import-muwatta.py` makes the Muwatta (Yahya al-Laythi) from OpenITI/0200AH (edition of Muhammad Fuad Abd al-Baqi). Its numbers start anew in every kitab: `split` in `src/lib/hadith.ts`.
 `scripts/hadith/import-darimi.py` makes Sunan al-Darimi from OpenITI/0275AH (edition of Husayn Salim Asad, without his notes and gradings).
 `scripts/hadith/import-ahmad.py` makes Musnad Ahmad from OpenITI/0250AH (al-Risala edition, without its notes and gradings). It goes by Companions, so its "kitabs" are only pages: `g` names the musnad, `p` a part of 50 hadiths.
+`scripts/hadith/albani.py` writes `data/hadith/<book>.albani.json` for the four Sunan: al-Albani's ruling on each hadith, shown under it apart from the text. It uses a ruling only where the words of the hadith match, not the number alone; its header names the source.
 `scripts/hadith/parallels.py` (Bukhari only so far) finds the places where a hadith is repeated and writes `data/hadith/<book>.parallels.json`, shown under each hadith; it works from our own text, favours missing a place over naming a wrong one, and the book page says the list is automatic.
 The search box on the book page (`src/components/HadithSearch.astro`) loads `/hadith/<book>/search.json` the first time it is used and ignores harakat and the forms of alif, ya, ta marbuta and hamza.
 
