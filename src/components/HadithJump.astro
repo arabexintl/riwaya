@@ -11,8 +11,10 @@ const lastOf = (k: Kitab) => Math.max(...hadiths(k).flatMap((h) => h.n));
 for (const k of book.split ? [kitab ?? book.kitabs[0]] : book.kitabs) for (const h of hadiths(k)) for (const n of h.n) if (!at.has(n)) at.set(n, k.n);
 const starts = [...at].sort((a, b) => a[0] - b[0]).filter(([, k], i, all) => !i || all[i - 1][1] !== k);
 const last = book.split ? lastOf(kitab ?? book.kitabs[0]) : hadiths(book.kitabs[book.kitabs.length - 1]).at(-1)!.n.at(-1)!;
+// numbers that the copy does not have
+const none = book.split ? [] : Array.from({ length: last }, (_, i) => i + 1).filter((n) => !at.has(n));
 ---
-<form class="hd-jump" data-base={url(`/hadith/${book.id}/`)} data-starts={JSON.stringify(starts)} data-last={last}>
+<form class="hd-jump" data-base={url(`/hadith/${book.id}/`)} data-starts={JSON.stringify(starts)} data-last={last} data-none={none.join(' ') || undefined}>
   {book.split && !kitab && (
     <select name="k" aria-label="الكتاب">{book.kitabs.map((k) => <option value={k.n} data-last={lastOf(k)}>{k.n}. {bare(k.t)}</option>)}</select>
   )}
@@ -33,6 +35,7 @@ const last = book.split ? lastOf(kitab ?? book.kitabs[0]) : hadiths(book.kitabs[
       const n = +f.elements['hd-n'].value.trim().replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
       const err = f.querySelector('[role="alert"]');
       if (!Number.isInteger(n) || n < 1 || n > last) { err.textContent = `أدخل رقمًا من 1 إلى ${last}`; return; }
+      if (f.dataset.none?.split(' ').includes(String(n))) { err.textContent = 'ليس في هذه النسخة حديث بهذا الرقم'; return; }
       err.textContent = '';
       let k;
       if (pick) k = pick.value;
