@@ -56,3 +56,5 @@ export const SOCIAL = {
 };
 // Where readers' reports of mistakes go (components/ReportMistake.astro): country code and number, digits only.
 export const REPORT_WHATSAPP = '919207514263';
+// Address for reports by email. While it is empty the form has no email button.
+export const REPORT_EMAIL = '';

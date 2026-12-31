@@ -61,7 +61,7 @@ The search box on the book page (`src/components/HadithSearch.astro`) loads `/ha
 
 ## Reports of mistakes
 
-`src/components/ReportMistake.astro` is on every page that uses `Base.astro`. A reader marks the wrong words, or taps the flag on a hadith, a picture tile or at the end of an article, and WhatsApp opens with a ready message (place, marked words, the line around them, correction, link). The site itself stores and sends nothing. The number is `REPORT_WHATSAPP` in `src/lib/site.ts`, its only place. A link ending in `#p12` opens an article at its 12th paragraph or heading.
+`src/components/ReportMistake.astro` is on every page that uses `Base.astro`. A reader marks the wrong words, or taps the flag on a hadith, a picture tile or at the end of an article, and WhatsApp opens with a ready message (place, marked words, the line around them, correction, link). The same message can be copied, for readers on a computer without WhatsApp; an email button appears once `REPORT_EMAIL` in `src/lib/site.ts` holds an address. The site itself stores and sends nothing. The number is `REPORT_WHATSAPP` in `src/lib/site.ts`, its only place. A link ending in `#p12` opens an article at its 12th paragraph or heading.
 
 ## Unlisted pages
 
