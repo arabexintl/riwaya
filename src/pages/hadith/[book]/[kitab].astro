@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
-import { bare, books, hadiths, label, range } from '../../../lib/hadith';
+import { anchor, bare, books, hadiths, label, range } from '../../../lib/hadith';
 import { url } from '../../../lib/site';
 import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
@@ -12,11 +12,11 @@ const prev = book.kitabs[i - 1], next = book.kitabs[i + 1];
 // Neighbouring hadiths, across kitabs too
 const own = hadiths(kitab);
 const ref = (j: number) => {
-  if (j >= 0 && j < own.length) return `#h${own[j].n[0]}`;
+  if (j >= 0 && j < own.length) return `#${anchor(own[j])}`;
   const k = j < 0 ? prev : next;
   if (!k) return undefined;
   const hs = hadiths(k);
-  return `${at(k)}#h${(j < 0 ? hs[hs.length - 1] : hs[0]).n[0]}`;
+  return `${at(k)}#${anchor(j < 0 ? hs[hs.length - 1] : hs[0])}`;
 };
 const index = new Map(own.map((h, j) => [h, j]));
 // Where else in the book each hadith comes: number, and the page it is on
@@ -39,7 +39,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a> / <a href={url(`/hadith/${book.id}/`)}>{book.ar}</a></p>
     <header class="hd-book">
       <h1>{kitab.t}</h1>
-      <p class="hd-by">الكتاب {kitab.n} من {book.kitabs.length}<span>الأبواب: {babs.filter((b) => b.t).length}</span><span>الأحاديث: <bdi dir="ltr">{range(own)}</bdi></span></p>
+      <p class="hd-by">{kitab.n > 0 && `الكتاب ${kitab.n} من ${book.kitabs.at(-1)!.n}`}<span>الأبواب: {babs.filter((b) => b.t).length}</span><span>الأحاديث: <bdi dir="ltr">{range(own)}</bdi></span></p>
     </header>
     <div class="hd-bar">
       <HadithJump book={book} />
@@ -70,12 +70,12 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
           {b.h.map((h) => {
             const j = index.get(h)!, p = ref(j - 1), n = ref(j + 1);
             return (
-              <article class="hd-h" id={`h${h.n[0]}`}>
-                {h.n.slice(1).map((m) => <span id={`h${m}`}></span>)}
+              <article class="hd-h" id={anchor(h)}>
+                {!h.a && h.n.slice(1).map((m) => <span id={`h${m}`}></span>)}
                 <div class="hd-head">
-                  <a class="hd-no" dir="ltr" href={`#h${h.n[0]}`}>{label(h.n)}</a>
+                  <a class="hd-no" href={`#${anchor(h)}`}><bdi dir="ltr">{label(h.n)}</bdi>{h.s && <small> ({h.s})</small>}</a>
                   <span class="hd-step">
-                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}`} aria-label="نسخ الحديث" title="نسخ الحديث"></button>
+                    <button type="button" class="hd-copy" data-ref={`${book.ar}: ${label(h.n)}${h.s ? ` (${bare(kitab.t)}: ${h.s})` : ''}`} aria-label="نسخ الحديث" title="نسخ الحديث"></button>
                     {p && <a href={p} aria-label="الحديث السابق">السابق</a>}
                     {n && <a href={n} aria-label="الحديث التالي">التالي</a>}
                   </span>
