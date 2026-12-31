@@ -1,0 +1,217 @@
+---
+// Lets a reader report a mistake on WhatsApp: mark the wrong words, or tap the flag on a hadith, picture or
+// article; WhatsApp then opens with a ready message. Nothing is stored or sent by the site itself.
+import { siWhatsapp } from 'simple-icons';
+import { REPORT_WHATSAPP } from '../lib/site';
+---
+<template id="rm-tpl" data-to={REPORT_WHATSAPP}>
+  <button type="button" class="rm-pill" hidden><i class="rm-flag" aria-hidden="true"></i><span></span></button>
+  <dialog class="rm-dialog" aria-labelledby="rm-title">
+    <form method="dialog">
+      <h2 id="rm-title"></h2>
+      <p class="rm-place" dir="auto"></p>
+      <p class="rm-marked" dir="auto"></p>
+      <label><span></span><textarea rows="2" maxlength="300" dir="auto"></textarea></label>
+      <p class="rm-note"></p>
+      <div class="rm-acts">
+        <button type="submit" class="rm-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg><span></span></button>
+        <button type="button" class="rm-cancel"></button>
+      </div>
+    </form>
+  </dialog>
+</template>
+
+<script>
+  const ar = !!document.querySelector('.hd-page[lang="ar"]');
+  // Interface and message follow the page: Arabic in the hadith library, Malayalam elsewhere
+  const T = ar ? {
+    report: 'أبلغ عن خطأ', title: 'الإبلاغ عن خطأ', fix: 'الصواب (اختياري)', what: 'ما الخطأ؟', send: 'إرسال عبر واتساب', cancel: 'إلغاء',
+    note: 'سيفتح واتساب برسالة جاهزة، فاضغط زر الإرسال فيه.', tip: 'يمكنك أيضًا تحديد الكلمات الخاطئة في النص نفسه. ', hint: '',
+    m: ['إبلاغ عن خطأ', 'الموضع', 'المحدد', 'السياق', 'الصواب', 'الخطأ'],
+  } : {
+    report: 'തെറ്റ് അറിയിക്കുക', title: 'തെറ്റ് അറിയിക്കുക', fix: 'ശരിയായ രൂപം (നിർബന്ധമില്ല)', what: 'എന്താണ് തെറ്റ്?', send: 'WhatsApp-ൽ അയക്കുക', cancel: 'വേണ്ട',
+    note: 'തയ്യാറാക്കിയ സന്ദേശവുമായി WhatsApp തുറക്കും; അവിടെ Send അമർത്തുക.', tip: 'തെറ്റായ വാക്കുകൾ പേജിൽ തന്നെ സെലക്ട് ചെയ്തും അറിയിക്കാം. ',
+    hint: 'ലേഖനത്തിൽ തെറ്റ് കണ്ടാൽ ആ വാക്കുകൾ സെലക്ട് ചെയ്യുക, അല്ലെങ്കിൽ ഈ ബട്ടൺ അമർത്തുക.',
+    m: ['തെറ്റ് അറിയിക്കുന്നു', 'സ്ഥലം', 'അടയാളപ്പെടുത്തിയത്', 'വരി', 'ശരി', 'തെറ്റ്'],
+  };
+  interface Report { place: string; link: string; marked?: string; line?: string }
+
+  const tpl = document.querySelector<HTMLTemplateElement>('#rm-tpl')!;
+  document.body.append(tpl.content.cloneNode(true));
+  const pill = document.querySelector<HTMLButtonElement>('.rm-pill')!;
+  const dlg = document.querySelector<HTMLDialogElement>('.rm-dialog')!;
+  const $ = <E extends HTMLElement>(s: string) => dlg.querySelector<E>(s)!;
+  const input = $<HTMLTextAreaElement>('textarea');
+  for (const el of [pill, dlg]) { el.lang = ar ? 'ar' : 'ml'; el.dir = ar ? 'rtl' : 'ltr'; el.classList.toggle('rm-ar', ar); }
+  pill.querySelector('span')!.textContent = T.report;
+  $('h2').textContent = T.title;
+  $('.rm-send span').textContent = T.send;
+  $('.rm-cancel').textContent = T.cancel;
+
+  // Where on the page: a name a person understands, and a link that opens there
+  const BLOCKS = 'p, li, h2, h3, h4, td, th, figcaption';
+  const proseBlocks = () => [...document.querySelectorAll<HTMLElement>('.article .prose')].flatMap((p) => [...p.querySelectorAll<HTMLElement>(BLOCKS)]);
+  const clean = (s?: string | null) => (s ?? '').replace(/\s+/g, ' ').trim();
+  const locate = (el: Element): { place: string; link: string } => {
+    const h1 = clean(document.querySelector('main h1')?.textContent) || document.title;
+    const page = location.origin + location.pathname;
+    const hadith = el.closest('.hd-h');
+    if (hadith) return { place: hadith.querySelector<HTMLElement>('.hd-copy')!.dataset.ref!, link: `${page}#${hadith.id}` };
+    const bab = el.closest('.hd-text section');
+    if (bab) return { place: [document.querySelector('.hd-crumb a:last-child')?.textContent, h1, bab.querySelector('h2')?.textContent].map(clean).filter(Boolean).join('، '), link: `${page}#${bab.id}` };
+    // The glossary shows a copy of the entry in a pop-up and keeps its id in the address
+    if (el.closest('.g-dialog')) return { place: `${h1}: ${clean(el.closest('.g-dialog')!.querySelector('h3')?.textContent)}`, link: page + location.hash };
+    const item = el.closest('.hp-tile, .g-term, .hb-tile');
+    if (item) return { place: `${h1}: ${clean(item.querySelector('h3')?.textContent)}`, link: item.id ? `${page}#${item.id}` : page };
+    const block = el.closest(BLOCKS);
+    const n = block ? proseBlocks().indexOf(block as HTMLElement) : -1;
+    if (n >= 0) return { place: h1, link: `${page}#p${n + 1}` };
+    const near = el.closest('main [id]');
+    return { place: h1, link: near ? `${page}#${near.id}` : page };
+  };
+
+  // #p12 in a reported link: the 12th paragraph or heading of the article
+  const show = () => {
+    const n = /^#p(\d+)$/.exec(location.hash)?.[1];
+    if (!n || document.getElementById(`p${n}`)) return;
+    const b = proseBlocks()[Number(n) - 1];
+    document.querySelector('.rm-here')?.classList.remove('rm-here');
+    b?.classList.add('rm-here');
+    b?.scrollIntoView({ block: 'center' });
+  };
+  addEventListener('hashchange', show);
+  show();
+  if (location.hash.startsWith('#p')) document.fonts.ready.then(show);
+
+  // The marked words, widened to whole words, and the line around them so that a repeated word can be found
+  const text = (from: Node, a: number, to: Node, b: number) => {
+    const r = document.createRange();
+    r.setStart(from, a); r.setEnd(to, b);
+    const f = r.cloneContents();
+    f.querySelectorAll('.ref-btn + *, button, [hidden], script').forEach((x) => x.remove());
+    return (f.textContent ?? '').replace(/\s+/g, ' ');
+  };
+  const cut = (s: string, n: number) => { const c = [...s]; return c.length > n ? `${c.slice(0, n).join('')}…` : s; };
+  const elOf = (n: Node) => (n instanceof Element ? n : n.parentElement!);
+  const read = (sel: Selection): Report | null => {
+    const r = sel.getRangeAt(0);
+    const start = elOf(r.startContainer), end = elOf(r.endContainer);
+    const inPop = start.closest('.ref-pop');
+    if (!start.closest('main, .ref-pop') || start.closest('input, textarea, select, .rm-dialog')) return null;
+    let marked = clean(sel.toString());
+    if (!/[\p{L}\p{N}]/u.test(marked)) return null;
+    const box = (e: Element) => e.closest(`${BLOCKS}, h1, .hd-ruling, .ref-pop`);
+    const sb = box(start), eb = box(end);
+    let pre = sb ? text(sb, 0, r.startContainer, r.startOffset) : '';
+    let post = eb ? text(r.endContainer, r.endOffset, eb, eb.childNodes.length) : '';
+    const W = '[\\p{L}\\p{M}\\p{N}\\u200c\\u200d]';
+    const raw = sel.toString();
+    if (new RegExp(`^${W}`, 'u').test(raw)) { const w = new RegExp(`${W}+$`, 'u').exec(pre)?.[0] ?? ''; marked = w + marked; pre = pre.slice(0, pre.length - w.length); }
+    if (new RegExp(`${W}$`, 'u').test(raw)) { const w = new RegExp(`^${W}+`, 'u').exec(post)?.[0] ?? ''; marked += w; post = post.slice(w.length); }
+    // A few whole words on each side
+    const before = pre.trim().split(' ').filter(Boolean), after = post.trim().split(' ').filter(Boolean);
+    const l = before.slice(-4).join(' '), t = after.slice(0, 4).join(' ');
+    marked = cut(marked, 160);
+    const line = l || t ? `${before.length > 4 ? '… ' : ''}${l} [${marked}] ${t}${after.length > 4 ? ' …' : ''}`.trim() : '';
+    const at = inPop ? document.querySelector('.ref-btn[aria-expanded="true"]') ?? start : start;
+    return { ...locate(at), marked, line };
+  };
+
+  let cur: Report | null = null, saved: Report | null = null, timer = 0;
+  const open = (r: Report) => {
+    cur = r;
+    $('.rm-place').textContent = r.place;
+    $('.rm-marked').textContent = r.marked ?? '';
+    $('.rm-marked').hidden = !r.marked;
+    $('label span').textContent = r.marked ? T.fix : T.what;
+    $('.rm-note').textContent = (r.marked ? '' : T.tip) + T.note;
+    input.value = '';
+    input.required = !r.marked;
+    pill.hidden = true;
+    dlg.showModal();
+  };
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(timer);
+    // The wait also keeps the button there while a tap on it clears the selection
+    timer = window.setTimeout(() => {
+      const sel = getSelection();
+      saved = !dlg.open && sel && !sel.isCollapsed && sel.rangeCount ? read(sel) : null;
+      if (saved) (elOf(sel!.anchorNode!).closest('dialog') ?? document.body).append(pill);
+      pill.hidden = !saved;
+    }, 350);
+  });
+  pill.addEventListener('pointerdown', (e) => e.preventDefault());
+  pill.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(timer); if (saved) open(saved); });
+
+  $('.rm-cancel').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  $('form').addEventListener('submit', () => {
+    if (!cur) return;
+    const said = clean(input.value), [head, place, marked, line, fix, wrong] = T.m;
+    const msg = [`*${head}*`, `${place}: ${cur.place}`, cur.marked && `${marked}: ${cur.marked}`, cur.line && `${line}: ${cur.line}`,
+      said && `${cur.marked ? fix : wrong}: ${said}`, cur.link].filter(Boolean).join('\n');
+    const a = document.createElement('a');
+    a.href = `https://wa.me/${tpl.dataset.to}?text=${encodeURIComponent(msg)}`;
+    a.target = '_blank'; a.rel = 'noopener';
+    a.click();
+  });
+
+  // The flag: beside each hadith's copy button, on each picture tile, and at the end of an article
+  const flag = (cls: string, label = false) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = `rm-btn ${cls}`;
+    b.innerHTML = '<i class="rm-flag" aria-hidden="true"></i>';
+    if (label) b.append(T.report); else { b.title = T.report; b.setAttribute('aria-label', T.report); }
+    b.addEventListener('click', () => open(locate(b)));
+    return b;
+  };
+  document.querySelectorAll('.hd-copy').forEach((c) => c.after(flag('rm-hadith')));
+  document.querySelectorAll('.hp-tile .hp-body').forEach((c) => c.append(flag('rm-tile', true)));
+  document.querySelectorAll('.share-end').forEach((c) => {
+    const p = document.createElement('div');
+    p.className = 'rm-end';
+    p.append(Object.assign(document.createElement('p'), { textContent: T.hint }), flag('', true));
+    c.after(p);
+  });
+</script>
+
+<style is:global>
+  .rm-flag { flex: none; width: 1.2rem; height: 1.2rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4.5c5-3 8 2.5 14 0v10c-6 2.5-9-3-14 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .rm-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); font-family: var(--ui); font-size: .95rem; line-height: 1.4; cursor: pointer; }
+  .rm-btn:hover { color: var(--lapis); }
+  .rm-hadith { justify-content: center; min-width: 2.75rem; }
+  .hd-step:has(.rm-hadith) { gap: 1.25rem; }
+  .hd-step .hd-copy + .rm-hadith { margin-inline-start: -1rem; }
+  .rm-tile { align-self: flex-start; margin-top: .4rem; font-size: .9rem; }
+  .hp-tile .rm-tile:not(.hp-hadith + .rm-tile) { margin-top: auto; }
+  .rm-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--ui); color: var(--muted); }
+  .rm-end p { flex: 1 1 16rem; margin: 0; font-size: .95rem; line-height: 1.6; }
+  .rm-end .rm-btn { padding: .3rem 1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); }
+  .rm-end .rm-btn:hover { border-color: var(--lapis); color: var(--lapis); }
+  .rm-here { background: color-mix(in srgb, var(--gold) 20%, transparent); box-shadow: 0 0 0 .5rem color-mix(in srgb, var(--gold) 20%, transparent); }
+
+  /* The button for marked words stands above the bar that Android Chrome opens at the bottom for a selection */
+  .rm-pill { position: fixed; z-index: 50; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.25rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 16px rgb(0 0 0 / .25); font-family: var(--ui); font-size: 1.05rem; line-height: 1.4; white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .rm-pill[hidden] { display: none; }
+  .rm-dialog { width: min(30rem, calc(100vw - 2rem)); max-height: 90dvh; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 1rem; line-height: 1.6; overflow-y: auto; }
+  .rm-dialog::backdrop { background: rgb(20 16 22 / .5); }
+  .rm-dialog h2 { margin: 0; font-size: 1.25rem; line-height: 1.5; }
+  .rm-dialog p { margin: .25rem 0 0; }
+  .rm-place, .rm-note { color: var(--muted); }
+  .rm-place { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .rm-dialog .rm-marked { max-height: 7.5rem; overflow-y: auto; margin-top: .75rem; padding: .5rem .8rem; background: color-mix(in srgb, var(--gold) 14%, transparent); font-family: var(--read); font-size: 1.1rem; line-height: 1.8; }
+  .rm-dialog [hidden] { display: none; }
+  .rm-dialog label { display: block; margin-top: .75rem; }
+  .rm-dialog textarea { display: block; width: 100%; margin-top: .25rem; padding: .5rem .7rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--read); font-size: 1.05rem; line-height: 1.7; resize: vertical; }
+  .rm-dialog .rm-note { margin-top: .6rem; font-size: .92rem; }
+  .rm-acts { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1rem; }
+  .rm-acts button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .35rem 1.1rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+  .rm-acts .rm-send { flex: 1; border-color: var(--lapis); background: var(--lapis); color: var(--paper); }
+  .rm-send svg { width: 1.2rem; height: 1.2rem; }
+  .rm-ar { --ui: var(--ar); --read: var(--ar); }
+  .rm-dialog.rm-ar { font-size: 1.15rem; }
+  .rm-ar h2 { font-weight: 400; font-size: 1.5rem; }
+  .rm-ar .rm-marked, .rm-ar textarea { font-size: 1.3rem; }
+  @media (max-width: 640px) { .rm-dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 14px 14px 0 0; border-inline: 0; border-bottom: 0; padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); } }
+  @media print { .rm-btn, .rm-end, .rm-pill { display: none !important; } }
+</style>

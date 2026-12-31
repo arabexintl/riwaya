@@ -54,3 +54,5 @@ export const SOCIAL = {
   facebook: 'https://www.facebook.com/profile.php?id=100085717183992',
   whatsapp: 'https://whatsapp.com/channel/0029Vb99ClT59PwMedniZy11',
 };
+// Where readers' reports of mistakes go (components/ReportMistake.astro): country code and number, digits only.
+export const REPORT_WHATSAPP = '919207514263';

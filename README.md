@@ -59,6 +59,10 @@ Never edit those files by hand. `scripts/hadith/import-bukhari.py` makes them, a
 `scripts/hadith/parallels.py` (Bukhari only so far) finds the places where a hadith is repeated and writes `data/hadith/<book>.parallels.json`, shown under each hadith; it works from our own text, favours missing a place over naming a wrong one, and the book page says the list is automatic.
 The search box on the book page (`src/components/HadithSearch.astro`) loads `/hadith/<book>/search.json` the first time it is used and ignores harakat and the forms of alif, ya, ta marbuta and hamza.
 
+## Reports of mistakes
+
+`src/components/ReportMistake.astro` is on every page that uses `Base.astro`. A reader marks the wrong words, or taps the flag on a hadith, a picture tile or at the end of an article, and WhatsApp opens with a ready message (place, marked words, the line around them, correction, link). The site itself stores and sends nothing. The number is `REPORT_WHATSAPP` in `src/lib/site.ts`, its only place. A link ending in `#p12` opens an article at its 12th paragraph or heading.
+
 ## Unlisted pages
 
 `public/sunan-tirmidhi/` (https://riwaya.blog/sunan-tirmidhi/) is a stand-alone Arabic reader. It is reachable only by its link: nothing on the site links to it, it is `noindex`, and it is not in the sitemap or the site search. `babs.json` holds the chapters, `ijma.json` the consensus list.
