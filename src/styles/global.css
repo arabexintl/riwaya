@@ -539,6 +539,7 @@ img { max-width: 100%; height: auto; }
 .hp-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 :root[data-theme="dark"] .hp-tile img { filter: brightness(.86); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hp-tile img { filter: brightness(.86); } }
+.hp-nopic { display: grid; place-items: center; aspect-ratio: 1; margin: 0; background: var(--wash); color: var(--muted); font-family: var(--ui); }
 .hp-body { flex: 1; display: flex; flex-direction: column; padding: .75rem 1.15rem 1rem; }
 .hp-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.5; }
 .hp-body p, .hp-shared p, .hp-foot { font-family: var(--ui); margin: .35rem 0 0; line-height: 1.6; }
