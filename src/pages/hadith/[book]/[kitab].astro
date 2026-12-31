@@ -88,7 +88,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
           <nav class="hd-next" aria-label="الأبواب">
             {[babAt(i - 1), babAt(i + 1)].map((x, d) => x ? <a href={x.href}>{d ? 'الباب التالي' : 'الباب السابق'}<span>{x.t}</span></a> : <span></span>)}
           </nav>
-          <p class="hd-back"><a href="#abwab">أبواب {kitab.t}</a></p>
+          <p class="hd-back"><a href="#abwab">أبواب الكتاب: {kitab.t}</a></p>
         </section>
       ))}
     </div>

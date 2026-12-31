@@ -51,6 +51,20 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    id: 'tirmidhi', name: 'ജാമിഉത്തിർമിദി', ar: 'جامع الترمذي', author: 'الإمام أبو عيسى محمد بن عيسى الترمذي',
+    years: '209–279', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها أحمد محمد شاكر ومحمد فؤاد عبد الباقي وإبراهيم عطوة عوض (مصطفى البابي الحلبي، القاهرة، الطبعة الثانية، 1395هـ / 1975م) وبترقيمها.',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'سقط من النسخة الرقمية قول المؤلف «قال أبو عيسى» في عامة المواضع، فأُعيد آليًّا من نسخة رقمية أخرى من الطبعة نفسها. ومنها أُخذ أيضًا ستة عشر حديثًا سقطت من نسختنا، وهي في تلك النسخة بلا علامات ترقيم: 611، 612، 980، 1823، 1842، 1973، 3078، 3172، 3308، 3374، 3413، 3515، 3582، 3767، 3793، 3956.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تُغيَّر ألفاظها إلا في مواضع يسيرة اتفقت الثلاث على خلافها.',
+      'أحكام الترمذي على الأحاديث من أصل الكتاب، وهي باقية في مواضعها. أما أحكام المعاصرين فلم تُذكر هنا.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0001435', href: 'https://github.com/OpenITI/0300AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
