@@ -92,6 +92,15 @@
 .hd-search input { flex: 1 1 12rem; max-width: 24rem; min-width: 0; cursor: text; }
 .hd-search p { flex-basis: 100%; margin: .25rem 0 0; text-align: center; color: var(--muted); }
 .hd-search p:empty { display: none; }
+.hd-kind { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; margin: 0; padding: 0; border: 0; }
+.hd-kind legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hd-kind label { position: relative; cursor: pointer; }
+.hd-kind input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.hd-kind span { display: block; padding: .3rem .6rem .15rem; line-height: 1.9; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; }
+.hd-kind bdi:not(:empty) { margin-right: .25rem; font-size: .9em; }
+.hd-kind input:checked + span { color: var(--lapis); border-color: var(--lapis); background: var(--surface); }
+.hd-kind input:focus-visible + span { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.hd-hit b { font-weight: 400; color: var(--gold); margin-left: .75rem; }
 .hd-found { list-style: none; margin: 1rem 0 0; padding: 0; }
 .hd-found li { border-top: 1px solid var(--rule); }
 .hd-found a { display: block; padding: .75rem 0; color: var(--ink); text-decoration: none; font-size: 1.3rem; line-height: 1.9; }
