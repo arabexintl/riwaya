@@ -22,10 +22,10 @@ const link = (h: Ref & { quote: string }) => {
   return { href: url(`/hadith/${h.book}/${h.kitab}/#h${h.n}`), text: `${book.name} ${h.n}` };
 };
 ---
-<Base title="ഹദീസ് ചിത്രകോശം" description="ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങൾ, പാത്രങ്ങൾ, മറ്റ് വസ്തുക്കൾ ചിത്രങ്ങളോടെ." current="hadith-pictures">
+<Base title="ഹദീസ് ചിത്രകോശം" description="ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങൾ, ധാന്യങ്ങൾ, പാത്രങ്ങൾ, മറ്റ് വസ്തുക്കൾ ചിത്രങ്ങളോടെ." current="hadith-pictures">
   <div class="page hb-page">
     <h1>ഹദീസ് ചിത്രകോശം</h1>
-    <p class="lead">ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങളും പാത്രങ്ങളും മറ്റ് വസ്തുക്കളും ചിത്രങ്ങളിലൂടെ.</p>
+    <p class="lead">ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങളും ധാന്യങ്ങളും പാത്രങ്ങളും മറ്റ് വസ്തുക്കളും ചിത്രങ്ങളിലൂടെ.</p>
     {THING_GROUPS.map((g) => (
       <section class="hb-group" aria-labelledby={g.id}>
         <div class="hb-head"><h2 id={g.id}>{g.name}</h2></div>
