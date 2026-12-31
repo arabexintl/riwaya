@@ -47,6 +47,7 @@ Never edit those files by hand. `scripts/hadith/import-bukhari.py` makes them, a
 `scripts/hadith/import-abu-dawud.py` does the same for Sunan Abi Dawud (same two sources and credits). Books after Bukhari share `scripts/hadith/lib.py`, whose `collate` changes our text only where all the other OpenITI copies agree against it: lost words and joined or split words, plus the slips listed in the import script (`SWAP`, `FIX`).
 `scripts/hadith/import-muslim.py` makes Sahih Muslim (same two sources and credits). Its print gives all routes of a hadith one number, so the text there has more entries than numbers: the first keeps `#h<number>`, the later ones have `#h<number>-<2, 3, …>`. The hadiths of the introduction are kitab 0.
 `scripts/hadith/import-tirmidhi.py` makes Jami al-Tirmidhi from OpenITI/0300AH; what its digital copy has lost ("قال أبو عيسى", sixteen hadiths) comes from a second copy of the same edition.
+`scripts/hadith/import-nasai.py` makes Sunan al-Nasai from OpenITI/0325AH (text of the 1348/1930 Cairo print, numbers of Abu Ghudda).
 `scripts/hadith/parallels.py` (Bukhari only so far) finds the places where a hadith is repeated and writes `data/hadith/<book>.parallels.json`, shown under each hadith; it works from our own text, favours missing a place over naming a wrong one, and the book page says the list is automatic.
 The search box on the book page (`src/components/HadithSearch.astro`) loads `/hadith/<book>/search.json` the first time it is used and ignores harakat and the forms of alif, ya, ta marbuta and hamza.
 

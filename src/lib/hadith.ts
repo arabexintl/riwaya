@@ -65,6 +65,19 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    id: 'nasai', name: 'സുനനുന്നസാഈ', ar: 'سنن النسائي', author: 'الإمام أبو عبد الرحمن أحمد بن شعيب النسائي',
+    years: '215–303', edition: 'نسخة رقمية من المكتبة الشاملة، نصها نص طبعة المكتبة التجارية الكبرى بالقاهرة (الطبعة الأولى، 1348هـ / 1930م)، وترقيم الكتب والأبواب والأحاديث لعبد الفتاح أبي غدة (مكتب المطبوعات الإسلامية، حلب، الطبعة الثانية، 1406هـ / 1986م).',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، فأُعيدت كلمات سقطت من نسختنا حيث اتفقت الثلاث عليها، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
+      'لا يوجد في هذا الترقيم حديث برقم 318، فأُلحق الرقم بالحديث الذي قبله.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0000829', href: 'https://github.com/OpenITI/0325AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
