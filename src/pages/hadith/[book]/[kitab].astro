@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
 import Spoken from '../../../components/Spoken.astro';
-import { anchor, bare, books, hadiths, label, range } from '../../../lib/hadith';
+import { anchor, bare, books, hadiths, heading, label, range } from '../../../lib/hadith';
 import { url } from '../../../lib/site';
 import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
@@ -24,13 +24,16 @@ const index = new Map(own.map((h, j) => [h, j]));
 const kitabOf = new Map(book.kitabs.flatMap((k) => hadiths(k).map((h) => [h.n[0], { k, h }] as const)));
 const also = (n: number) => (book.also[n] ?? []).map((m) => { const { k, h } = kitabOf.get(m)!; return { href: `${k === kitab ? '' : at(k)}#h${m}`, t: label(h.n), title: bare(k.t) }; });
 const babs = kitab.b.map((b, j) => ({ ...b, id: `b${j}` }));
-const FIRST = 'أول الكتاب'; // text that comes before the first bab heading
+// A musnad has pages and headings, not kitabs and babs
+const w = book.musnad
+  ? { toc: 'المحتويات', list: 'محتويات الصفحة', prev: 'السابق', next: 'التالي', kprev: 'الصفحة السابقة', knext: 'الصفحة التالية' }
+  : { toc: 'الأبواب', list: 'أبواب الكتاب', prev: 'الباب السابق', next: 'الباب التالي', kprev: 'الكتاب السابق', knext: 'الكتاب التالي' };
 const babAt = (j: number) => {
-  if (j >= 0 && j < babs.length) return { href: `#b${j}`, t: babs[j].t || FIRST };
+  if (j >= 0 && j < babs.length) return { href: `#b${j}`, t: heading(babs[j]) };
   const k = j < 0 ? prev : next;
   if (!k) return undefined;
   const i = j < 0 ? k.b.length - 1 : 0;
-  return { href: `${at(k)}#b${i}`, t: k.b[i].t || FIRST };
+  return { href: `${at(k)}#b${i}`, t: heading(k.b[i]) };
 };
 ---
 <Base title={`${bare(kitab.t)} | ${book.name}`} description={`${book.name}, ${bare(kitab.t)}: ഹദീസ് ${range(own)}.`} current="hadith-books">
@@ -38,11 +41,11 @@ const babAt = (j: number) => {
     <p class="hd-crumb"><a href={url('/hadith-books/')}>كتب الحديث</a> / <a href={url(`/hadith/${book.id}/`)}>{book.ar}</a></p>
     <header class="hd-book">
       <h1>{kitab.t}</h1>
-      <p class="hd-by">{kitab.n > 0 && `الكتاب ${kitab.n} من ${book.kitabs.at(-1)!.n}`}<span>الأبواب: {babs.filter((b) => b.t).length}</span><span>الأحاديث: <bdi dir="ltr">{range(own)}</bdi></span></p>
+      <p class="hd-by">{book.musnad ? kitab.g : <>{kitab.n > 0 && `الكتاب ${kitab.n} من ${book.kitabs.at(-1)!.n}`}<span>الأبواب: {babs.filter((b) => b.t).length}</span></>}<span>الأحاديث: <bdi dir="ltr">{range(own)}</bdi></span></p>
     </header>
     <div class="hd-bar">
       <HadithJump book={book} kitab={kitab} />
-      <a class="hd-toc" href="#abwab">الأبواب</a>
+      <a class="hd-toc" href="#abwab">{w.toc}</a>
       <a class="hd-find" href={`${url(`/hadith/${book.id}/`)}#hd-q`}>بحث</a>
       <details class="hd-set">
         <summary>العرض</summary>
@@ -55,16 +58,16 @@ const babAt = (j: number) => {
     <script is:inline>document.documentElement.classList.add('hd-js');</script>
     <div class="hd-cols">
     <div class="hd-babs" id="abwab">
-      <h2>أبواب الكتاب</h2>
+      <h2>{w.list}</h2>
       <ol>
-        {babs.map((b) => <li><a href={`#${b.id}`}><span class="hd-t">{b.t || FIRST}</span><i></i>{b.h.length > 0 && <span class="hd-range" dir="ltr">{range(b.h)}</span>}</a></li>)}
+        {babs.map((b) => <li><a href={`#${b.id}`}><span class="hd-t">{heading(b)}</span><i></i>{b.h.length > 0 && <span class="hd-range" dir="ltr">{range(b.h)}</span>}</a></li>)}
       </ol>
     </div>
     <div class="hd-text" lang="ar" dir="rtl">
       {babs.map((b, i) => (
         <section id={b.id}>
           <p class="hd-where">{kitab.t}<span>{b.h.length > 1 ? 'الأحاديث' : 'الحديث'} <bdi dir="ltr">{b.h.length ? range(b.h) : '–'}</bdi></span></p>
-          {b.t && <h2>{b.t}</h2>}
+          {(b.t || b.p) && <h2>{heading(b)}</h2>}
           {b.x.map((p) => <p class="hd-intro"><Spoken t={p} /></p>)}
           {b.h.map((h) => {
             const j = index.get(h)!, p = ref(j - 1), n = ref(j + 1);
@@ -84,18 +87,18 @@ const babAt = (j: number) => {
               </article>
             );
           })}
-          <nav class="hd-next" aria-label="الأبواب">
-            {[babAt(i - 1), babAt(i + 1)].map((x, d) => x ? <a href={x.href}>{d ? 'الباب التالي' : 'الباب السابق'}<span>{x.t}</span></a> : <span></span>)}
+          <nav class="hd-next" aria-label={w.toc}>
+            {[babAt(i - 1), babAt(i + 1)].map((x, d) => x ? <a href={x.href}>{d ? w.next : w.prev}<span>{x.t}</span></a> : <span></span>)}
           </nav>
-          <p class="hd-back"><a href="#abwab">أبواب الكتاب: {kitab.t}</a></p>
+          <p class="hd-back"><a href="#abwab">{w.list}: {kitab.t}</a></p>
         </section>
       ))}
     </div>
     </div>
     <span class="hd-said" role="status"></span>
     <nav class="hd-next hd-kitab-nav" aria-label="الكتب">
-      {prev ? <a href={at(prev)}>الكتاب السابق<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
-      {next && <a href={at(next)}>الكتاب التالي<span lang="ar" dir="rtl">{next.t}</span></a>}
+      {prev ? <a href={at(prev)}>{w.kprev}<span lang="ar" dir="rtl">{prev.t}</span></a> : <span></span>}
+      {next && <a href={at(next)}>{w.knext}<span lang="ar" dir="rtl">{next.t}</span></a>}
     </nav>
   </div>
   <script is:inline>

@@ -5,12 +5,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
  *  In a book whose print gives all routes of a hadith one number (Muslim): a: the anchor of an entry whose n has come before; s: its number within the kitab */
 export interface Hadith { n: number[]; s?: number; a?: string; x: string[] }
 /** t: the bab heading, empty when the text comes before the first bab; x: what follows the heading before its first hadith */
-export interface Bab { t: string; x: string[]; h: Hadith[] }
-export interface Kitab { n: number; t: string; b: Bab[] }
+/** p: in a long musnad of one Companion, the number of this part of 50 (then t is empty) */
+export interface Bab { p?: number; t: string; x: string[]; h: Hadith[] }
+/** g: the musnad this page belongs to, in a book that goes by Companions */
+export interface Kitab { g?: string; n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
 /** notes: how the text was checked, shown on the book page; also: other places of a hadith, first number → first numbers, made by scripts/hadith/parallels.py (empty for a book without that file) */
+/** musnad: goes by Companions, not by kitabs and babs; n of a kitab is then only the number of a page */
 /** split: the print numbers the hadiths anew in every kitab */
-export interface Book { split?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
+export interface Book { split?: true; musnad?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
 
 const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
   {
@@ -120,18 +123,35 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    musnad: true, id: 'ahmad', name: 'മുസ്നദു അഹ്മദ്', ar: 'مسند أحمد', author: 'الإمام أبو عبد الله أحمد بن محمد بن حنبل الشيباني',
+    years: '164–241', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها شعيب الأرنؤوط وعادل مرشد وآخرون بإشراف عبد الله بن عبد المحسن التركي (مؤسسة الرسالة، الطبعة الأولى، 1421هـ / 2001م) وبترقيمها، دون أحكام المحققين وحواشيهم.',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'المسند مرتب على الصحابة لا على الأبواب. وتقسيم المسانيد الطويلة إلى صفحات وأقسام، في كل قسم خمسون حديثًا، من عملنا للتيسير، وليس من الكتاب.',
+      'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تتفق على خلاف نسختنا إلا في موضع واحد. وسقطت من النسخة أرقام يسيرة: فما تبيّن أول حديثه أُعيد رقمه، وما لم يتبيّن جُمع مع الرقم الذي قبله.',
+      'أحد عشر رقمًا لا حديث تحتها. والرقم 24009 للملحق المستدرك، وأحاديثه مرقمة بين قوسين.',
+      'ليس كل ما في المسند صحيحًا، ولم تُذكر هنا أحكام المعاصرين لأنها ليست من الكتاب.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0013157', href: 'https://github.com/OpenITI/0250AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
   ...b,
   also: existsSync(`${root}/${b.id}.parallels.json`) ? JSON.parse(readFileSync(`${root}/${b.id}.parallels.json`, 'utf8')) : {},
-  kitabs: readdirSync(`${root}/${b.id}`).filter((f) => f.endsWith('.json')).sort()
+  kitabs: readdirSync(`${root}/${b.id}`).filter((f) => f.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))
     .map((f) => JSON.parse(readFileSync(`${root}/${b.id}/${f}`, 'utf8')) as Kitab),
 }));
 
 /** The id of a hadith on its page */
 export const anchor = (h: Hadith) => `h${h.a ?? h.n[0]}`;
 export const hadiths = (k: Kitab) => k.b.flatMap((b) => b.h);
+/** The heading of a bab, or what stands for it: a part of a long musnad, or the text before the first bab */
+export const heading = (b: Bab) => b.t || (b.p ? `القسم ${b.p}` : 'أول الكتاب');
 /** Plain letters, for searching and for titles */
 export const bare = (s: string) => s.replace(/[\u0640\u064b-\u0652\u0670]/g, '');
 export const label = (n: number[]) => (n.length > 1 ? `${n[0]}–${n[n.length - 1]}` : String(n[0]));

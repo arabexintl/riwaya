@@ -5,7 +5,7 @@ import { url } from '../lib/site';
 interface Props { book: Book }
 const { book } = Astro.props;
 ---
-<form class="hd-search" role="search" data-base={url(`/hadith/${book.id}/`)}>
+<form class="hd-search" role="search" data-base={url(`/hadith/${book.id}/`)} data-head={book.musnad ? 'مسند' : 'باب'}>
   <input id="hd-q" name="q" type="search" autocomplete="off" placeholder="ابحث في نص الكتاب" aria-label="ابحث في نص الكتاب" />
   <button type="submit">بحث</button>
   <p role="status"></p>
@@ -40,7 +40,7 @@ const { book } = Astro.props;
       for (const [row, at] of found.slice(shown, shown + PAGE)) {
         const li = el('li'), link = el('a'), head = el('span', 'hd-hit');
         link.href = `${f.dataset.base}${row[1]}/#${row[0]}`;
-        const no = el('bdi', '', row[2] || 'باب'); if (row[2]) no.dir = 'ltr';
+        const no = el('bdi', '', row[2] || f.dataset.head); if (row[2]) no.dir = 'ltr';
         head.append(no, kitabs[row[1]]); link.append(head, snippet(row, at)); li.append(link); list.append(li);
       }
       shown += PAGE; more.hidden = shown >= found.length;
