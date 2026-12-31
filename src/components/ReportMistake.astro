@@ -1,10 +1,10 @@
 ---
 // Lets a reader report a mistake on WhatsApp: mark the wrong words, or tap the flag on a hadith, picture or
-// article; WhatsApp then opens with a ready message. Nothing is stored or sent by the site itself.
+// article; WhatsApp then opens with a ready message, which can also be copied or sent by email. Nothing is stored or sent by the site itself.
 import { siWhatsapp } from 'simple-icons';
-import { REPORT_WHATSAPP } from '../lib/site';
+import { REPORT_EMAIL, REPORT_WHATSAPP } from '../lib/site';
 ---
-<template id="rm-tpl" data-to={REPORT_WHATSAPP}>
+<template id="rm-tpl" data-to={REPORT_WHATSAPP} data-mail={REPORT_EMAIL}>
   <button type="button" class="rm-pill" hidden><i class="rm-flag" aria-hidden="true"></i><span></span></button>
   <dialog class="rm-dialog" aria-labelledby="rm-title">
     <form method="dialog">
@@ -15,8 +15,11 @@ import { REPORT_WHATSAPP } from '../lib/site';
       <p class="rm-note"></p>
       <div class="rm-acts">
         <button type="submit" class="rm-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siWhatsapp.path} /></svg><span></span></button>
+        <button type="button" class="rm-copy"></button>
+        {REPORT_EMAIL && <button type="button" class="rm-mail"></button>}
         <button type="button" class="rm-cancel"></button>
       </div>
+      <p class="rm-done" role="status"></p>
     </form>
   </dialog>
 </template>
@@ -25,11 +28,11 @@ import { REPORT_WHATSAPP } from '../lib/site';
   const ar = !!document.querySelector('.hd-page[lang="ar"]');
   // Interface and message follow the page: Arabic in the hadith library, Malayalam elsewhere
   const T = ar ? {
-    report: 'أبلغ عن خطأ', title: 'الإبلاغ عن خطأ', fix: 'الصواب (اختياري)', what: 'ما الخطأ؟', send: 'إرسال عبر واتساب', cancel: 'إلغاء',
+    report: 'أبلغ عن خطأ', title: 'الإبلاغ عن خطأ', fix: 'الصواب (اختياري)', what: 'ما الخطأ؟', send: 'إرسال عبر واتساب', cancel: 'إلغاء', copy: 'نسخ الرسالة', mail: 'إرسال بالبريد', copied: 'تم النسخ. أرسلها عبر واتساب إلى', copiedMail: 'تم النسخ. أرسلها إلى', failed: 'تعذر النسخ',
     note: 'سيفتح واتساب برسالة جاهزة، فاضغط زر الإرسال فيه.', tip: 'يمكنك أيضًا تحديد الكلمات الخاطئة في النص نفسه. ', hint: '',
     m: ['إبلاغ عن خطأ', 'الموضع', 'المحدد', 'السياق', 'الصواب', 'الخطأ'],
   } : {
-    report: 'തെറ്റ് അറിയിക്കുക', title: 'തെറ്റ് അറിയിക്കുക', fix: 'ശരിയായ രൂപം (നിർബന്ധമില്ല)', what: 'എന്താണ് തെറ്റ്?', send: 'WhatsApp-ൽ അയക്കുക', cancel: 'വേണ്ട',
+    report: 'തെറ്റ് അറിയിക്കുക', title: 'തെറ്റ് അറിയിക്കുക', fix: 'ശരിയായ രൂപം (നിർബന്ധമില്ല)', what: 'എന്താണ് തെറ്റ്?', send: 'WhatsApp-ൽ അയക്കുക', cancel: 'വേണ്ട', copy: 'കോപ്പി ചെയ്യുക', mail: 'ഇമെയിൽ അയക്കുക', copied: 'കോപ്പി ചെയ്തു. WhatsApp-ൽ അയക്കേണ്ട നമ്പർ:', copiedMail: 'കോപ്പി ചെയ്തു. അയക്കേണ്ട വിലാസം:', failed: 'കോപ്പി ചെയ്യാനായില്ല',
     note: 'തയ്യാറാക്കിയ സന്ദേശവുമായി WhatsApp തുറക്കും; അവിടെ Send അമർത്തുക.', tip: 'തെറ്റായ വാക്കുകൾ പേജിൽ തന്നെ സെലക്ട് ചെയ്തും അറിയിക്കാം. ',
     hint: 'ലേഖനത്തിൽ തെറ്റ് കണ്ടാൽ ആ വാക്കുകൾ സെലക്ട് ചെയ്യുക, അല്ലെങ്കിൽ ഈ ബട്ടൺ അമർത്തുക.',
     m: ['തെറ്റ് അറിയിക്കുന്നു', 'സ്ഥലം', 'അടയാളപ്പെടുത്തിയത്', 'വരി', 'ശരി', 'തെറ്റ്'],
@@ -47,6 +50,9 @@ import { REPORT_WHATSAPP } from '../lib/site';
   $('h2').textContent = T.title;
   $('.rm-send span').textContent = T.send;
   $('.rm-cancel').textContent = T.cancel;
+  $('.rm-copy').textContent = T.copy;
+  const mail = dlg.querySelector<HTMLButtonElement>('.rm-mail');
+  if (mail) mail.textContent = T.mail;
 
   // Where on the page: a name a person understands, and a link that opens there
   const BLOCKS = 'p, li, h2, h3, h4, td, th, figcaption';
@@ -126,6 +132,7 @@ import { REPORT_WHATSAPP } from '../lib/site';
     $('label span').textContent = r.marked ? T.fix : T.what;
     $('.rm-note').textContent = (r.marked ? '' : T.tip) + T.note;
     input.value = '';
+    $('.rm-done').textContent = '';
     input.required = !r.marked;
     pill.hidden = true;
     dlg.showModal();
@@ -145,15 +152,36 @@ import { REPORT_WHATSAPP } from '../lib/site';
 
   $('.rm-cancel').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  $('form').addEventListener('submit', () => {
-    if (!cur) return;
+  const message = (r: Report) => {
     const said = clean(input.value), [head, place, marked, line, fix, wrong] = T.m;
-    const msg = [`*${head}*`, `${place}: ${cur.place}`, cur.marked && `${marked}: ${cur.marked}`, cur.line && `${line}: ${cur.line}`,
-      said && `${cur.marked ? fix : wrong}: ${said}`, cur.link].filter(Boolean).join('\n');
+    return [`*${head}*`, `${place}: ${r.place}`, r.marked && `${marked}: ${r.marked}`, r.line && `${line}: ${r.line}`,
+      said && `${r.marked ? fix : wrong}: ${said}`, r.link].filter(Boolean).join('\n');
+  };
+  const go = (href: string) => {
     const a = document.createElement('a');
-    a.href = `https://wa.me/${tpl.dataset.to}?text=${encodeURIComponent(msg)}`;
-    a.target = '_blank'; a.rel = 'noopener';
+    a.href = href;
+    if (!href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
     a.click();
+  };
+  $('form').addEventListener('submit', () => { if (cur) go(`https://wa.me/${tpl.dataset.to}?text=${encodeURIComponent(message(cur))}`); });
+  // For a computer without WhatsApp: the same message, to paste anywhere
+  $('.rm-copy').addEventListener('click', async () => {
+    if (!cur || !$<HTMLFormElement>('form').reportValidity()) return;
+    const done = $('.rm-done');
+    try {
+      await navigator.clipboard.writeText(message(cur));
+      const to = document.createElement('bdi');
+      to.dir = 'ltr'; to.textContent = tpl.dataset.mail || `+${tpl.dataset.to}`;
+      done.replaceChildren(`${tpl.dataset.mail ? T.copiedMail : T.copied} `, to);
+    } catch { done.textContent = T.failed; }
+  });
+  mail?.addEventListener('click', () => {
+    if (!cur || !$<HTMLFormElement>('form').reportValidity()) return;
+    // Mail programs refuse long links, so a long report loses the line around the words, then the end of the words
+    const link = (r: Report) => `mailto:${tpl.dataset.mail}?subject=${encodeURIComponent(T.m[0])}&body=${encodeURIComponent(message(r).replace(/\*/g, '').replace(/\n/g, '\r\n'))}`;
+    const short = { ...cur, line: '' };
+    go([link(cur), link(short)].find((l) => l.length < 1900) ?? link({ ...short, marked: cur.marked && cut(cur.marked, 60) }));
+    dlg.close();
   });
 
   // The flag: beside each hadith's copy button, on each picture tile, and at the end of an article
@@ -206,7 +234,10 @@ import { REPORT_WHATSAPP } from '../lib/site';
   .rm-dialog .rm-note { margin-top: .6rem; font-size: .92rem; }
   .rm-acts { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1rem; }
   .rm-acts button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .35rem 1.1rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
-  .rm-acts .rm-send { flex: 1; border-color: var(--lapis); background: var(--lapis); color: var(--paper); }
+  .rm-dialog .rm-done:not(:empty) { margin-top: .75rem; }
+  .rm-done bdi { user-select: all; -webkit-user-select: all; font-weight: 700; white-space: nowrap; }
+  .rm-acts button:not(.rm-send) { flex: 1 1 auto; }
+  .rm-acts .rm-send { flex: 1 0 100%; border-color: var(--lapis); background: var(--lapis); color: var(--paper); }
   .rm-send svg { width: 1.2rem; height: 1.2rem; }
   .rm-ar { --ui: var(--ar); --read: var(--ar); }
   .rm-dialog.rm-ar { font-size: 1.15rem; }
