@@ -1,13 +1,19 @@
 ---
-// Search in the words of a book. The text is loaded on the first search; harakat and spelling variants do not matter.
+// Search in the hadiths of a book and in the names of its kitabs and babs, all together or one kind alone. The text is loaded on the first search; harakat and spelling variants do not matter.
 import type { Book } from '../lib/hadith';
 import { url } from '../lib/site';
 interface Props { book: Book }
 const { book } = Astro.props;
+const kinds = book.musnad ? [['', 'الكل'], ['bab', 'المسانيد'], ['hadith', 'الأحاديث']] : [['', 'الكل'], ['kitab', 'الكتب'], ['bab', 'الأبواب'], ['hadith', 'الأحاديث']];
+const hint = book.musnad ? 'ابحث في المسانيد والأحاديث' : 'ابحث في الكتب والأبواب والأحاديث';
 ---
-<form class="hd-search" role="search" data-base={url(`/hadith/${book.id}/`)} data-head={book.musnad ? 'مسند' : 'باب'}>
-  <input id="hd-q" name="q" type="search" autocomplete="off" placeholder="ابحث في نص الكتاب" aria-label="ابحث في نص الكتاب" />
+<form class="hd-search" role="search" data-base={url(`/hadith/${book.id}/`)} data-musnad={book.musnad}>
+  <input id="hd-q" name="q" type="search" autocomplete="off" placeholder={hint} aria-label={hint} />
   <button type="submit">بحث</button>
+  <fieldset class="hd-kind">
+    <legend>مجال البحث</legend>
+    {kinds.map(([v, t]) => <label><input type="radio" name="in" value={v} checked={!v} /><span>{t} <bdi></bdi></span></label>)}
+  </fieldset>
   <p role="status"></p>
 </form>
 <ol class="hd-found"></ol>
@@ -19,16 +25,19 @@ const { book } = Astro.props;
     const L = 'ء-ي', PAGE = 40;
     // One letter for one letter, so that a place in the plain form is the same place in the text
     const plain = (s) => s.replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه');
-    let data, found = [], shown = 0, words = [], run = 0;
+    const musnad = 'musnad' in f.dataset;
+    // Row: anchor, kitab, label, text, 1 if it is text after a bab heading; then plain text, kind
+    const kindOf = (r) => r[0] === '' ? (musnad ? 'bab' : 'kitab') : r[0][0] === 'b' && !r[4] ? 'bab' : 'hadith';
+    let data, all = [], names, found = [], shown = 0, words = [], run = 0;
     const load = () => data ??= fetch(`${f.dataset.base}search.json`).then((r) => { if (!r.ok) throw r.status; return r.json(); })
-      .then((d) => { d.rows.forEach((r) => r.push(plain(r[3]))); return d; }).catch((e) => { data = null; throw e; });
+      .then((d) => { d.rows.forEach((r) => { r[5] = plain(r[3]); r[6] = kindOf(r); }); return d; }).catch((e) => { data = null; throw e; });
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     const snippet = (row, at) => {
       const t = row[3];
       let a = Math.max(0, at - 70), b = Math.min(t.length, at + 170);
       if (a) a = t.indexOf(' ', a) + 1;
       if (b < t.length) b = t.lastIndexOf(' ', b);
-      const out = el('span'), hit = new RegExp(words.join('|'), 'g'), p = row[4].slice(a, b);
+      const out = el('span'), hit = new RegExp(words.join('|'), 'g'), p = row[5].slice(a, b);
       let last = 0;
       for (const m of p.matchAll(hit)) { out.append(t.slice(a + last, a + m.index), el('mark', '', t.slice(a + m.index, a + m.index + m[0].length))); last = m.index + m[0].length; }
       out.append(t.slice(a + last, b));
@@ -36,20 +45,39 @@ const { book } = Astro.props;
       if (b < t.length) out.append(' …');
       return out;
     };
-    const page = (kitabs) => {
+    const page = () => {
       for (const [row, at] of found.slice(shown, shown + PAGE)) {
         const li = el('li'), link = el('a'), head = el('span', 'hd-hit');
-        link.href = `${f.dataset.base}${row[1]}/#${row[0]}`;
-        const no = el('bdi', '', row[2] || f.dataset.head); if (row[2]) no.dir = 'ltr';
-        head.append(no, kitabs[row[1]]); link.append(head, snippet(row, at)); li.append(link); list.append(li);
+        link.href = `${f.dataset.base}${row[1]}/${row[0] && `#${row[0]}`}`;
+        if (row[2] && row[0]) { const no = el('bdi', '', row[2]); no.dir = 'ltr'; head.append(no, names[row[1]]); }
+        else {
+          head.append(el('b', '', musnad ? 'مسند' : row[0] ? 'باب' : 'كتاب'));
+          if (row[0]) head.append(names[row[1]]); else { const r = el('bdi', '', row[2]); r.dir = 'ltr'; head.append('الأحاديث: ', r); }
+        }
+        link.append(head, snippet(row, at)); li.append(link); list.append(li);
       }
       shown += PAGE; more.hidden = shown >= found.length;
+    };
+    // Shows the results of the chosen kind, and beside each kind how many it has
+    const show = () => {
+      const kind = f.elements.in.value;
+      f.elements.in.forEach((r) => { r.nextElementSibling.lastElementChild.textContent = words.length && names ? all.filter(([row]) => !r.value || row[6] === r.value).length : ''; });
+      list.textContent = ''; more.hidden = true; shown = 0;
+      found = all.filter(([row]) => !kind || row[6] === kind);
+      say.textContent = found.length ? '' : all.length ? 'لا توجد نتائج في هذا المجال.' : 'لا توجد نتائج. جرّب كلمات أقل.';
+      page();
+    };
+    const link = () => {
+      const p = new URLSearchParams();
+      if (words.length) { p.set('q', q.value.trim()); if (f.elements.in.value) p.set('in', f.elements.in.value); }
+      history.replaceState(null, '', words.length ? `?${p}` : location.pathname);
     };
     const search = async () => {
       const mine = ++run;
       words = plain(q.value.replace(/[\u0640\u064b-\u065f\u0670]/g, '')).split(new RegExp(`[^${L}]+`)).filter(Boolean);
-      list.textContent = ''; more.hidden = true; found = []; shown = 0;
-      history.replaceState(null, '', words.length ? `?q=${encodeURIComponent(q.value.trim())}` : location.pathname);
+      list.textContent = ''; more.hidden = true; all = []; found = []; shown = 0;
+      f.querySelectorAll('.hd-kind bdi').forEach((x) => { x.textContent = ''; });
+      link();
       if (!words.length) { say.textContent = q.value.trim() ? 'اكتب كلمة عربية، وللوصول برقم الحديث استعمل خانة الرقم.' : ''; return; }
       if (words.join('').length < 2) { say.textContent = 'اكتب حرفين على الأقل.'; return; }
       say.textContent = 'جارٍ البحث…';
@@ -57,20 +85,20 @@ const { book } = Astro.props;
       try { d = await load(); } catch (e) { if (mine === run) say.textContent = 'تعذر تحميل نص الكتاب. تحقق من الاتصال ثم أعد البحث.'; return; }
       if (mine !== run) return;
       // The exact words together, then together inside longer words, then all of them apart
-      const phrase = words.join(`[^${L}]+`), whole = new RegExp(`(?<![${L}])${phrase}(?![${L}])`), part = new RegExp(phrase), ranks = [[], [], []];
+      const phrase = words.join(`[^${L}]+`), whole = new RegExp(`(?<![${L}])${phrase}(?![${L}])`), part = new RegExp(phrase), order = ['kitab', 'bab', 'hadith'], ranks = Array.from({ length: 9 }, () => []);
       for (const row of d.rows) {
-        const t = row[4], w = t.search(whole), p = w < 0 ? t.search(part) : w;
-        if (p >= 0) ranks[w < 0 ? 1 : 0].push([row, p]);
-        else if (words.length > 1 && words.every((x) => t.includes(x))) ranks[2].push([row, t.indexOf(words.reduce((a, b) => (b.length > a.length ? b : a)))]);
+        const t = row[5], w = t.search(whole), p = w < 0 ? t.search(part) : w, o = 3 * order.indexOf(row[6]);
+        if (p >= 0) ranks[o + (w < 0 ? 1 : 0)].push([row, p]);
+        else if (words.length > 1 && words.every((x) => t.includes(x))) ranks[o + 2].push([row, t.indexOf(words.reduce((a, b) => (b.length > a.length ? b : a)))]);
       }
-      found = ranks.flat();
-      say.textContent = found.length ? `النتائج: ${found.length}` : 'لا توجد نتائج. جرّب كلمات أقل.';
-      page(d.kitabs);
+      all = ranks.flat(); names = d.kitabs;
+      show();
     };
     f.addEventListener('submit', (e) => { e.preventDefault(); q.blur(); search(); });
     q.addEventListener('search', () => { if (!q.value) search(); });
-    more.addEventListener('click', async () => page((await load()).kitabs));
-    const given = new URLSearchParams(location.search).get('q');
-    if (given) { q.value = given; search(); } else if (location.hash === '#hd-q') q.focus();
+    more.addEventListener('click', page);
+    f.addEventListener('change', (e) => { if (e.target.name === 'in' && all.length) { link(); show(); } });
+    const at = new URLSearchParams(location.search), given = at.get('q');
+    if (given) { q.value = given; f.elements.in.forEach((r) => { if (r.value === at.get('in')) r.checked = true; }); search(); } else if (location.hash === '#hd-q') q.focus();
   })();
 </script>
