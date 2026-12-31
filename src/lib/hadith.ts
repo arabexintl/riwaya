@@ -78,6 +78,19 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
     ],
   },
+  {
+    id: 'ibn-majah', name: 'സുനനു ഇബ്നു മാജ', ar: 'سنن ابن ماجه', author: 'الإمام أبو عبد الله محمد بن يزيد ابن ماجه القزويني',
+    years: '209–273', edition: 'نسخة رقمية من المكتبة الشاملة على ترتيب الطبعة التي حققها محمد فؤاد عبد الباقي (دار إحياء الكتب العربية، فيصل عيسى البابي الحلبي، القاهرة) وبترقيمها.',
+    notes: [
+      'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
+      'قوبلت آليًّا على أربع نسخ رقمية أخرى، فأُعيدت كلمات يسيرة سقطت من نسختنا حيث اتفقت الأربع عليها، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
+      'ما قبل كتاب الطهارة هو مقدمة الكتاب، ولا رقم لها بين الكتب.',
+    ],
+    sources: [
+      { label: 'النص', text: 'OpenITI, Shamela0001198', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      { label: 'التشكيل', text: 'Open-Hadith-Data', href: 'https://github.com/mhashim6/Open-Hadith-Data', licence: 'ODbL 1.0', licenceHref: 'https://opendatacommons.org/licenses/odbl/1.0/' },
+    ],
+  },
 ];
 const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({

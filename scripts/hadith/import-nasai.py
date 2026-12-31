@@ -12,7 +12,7 @@ import re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lib
 SRC,CSVF,*OTHERS,OUT=sys.argv[1:]
-SKIP={1065,23,155};SWAP=set();FIX=[(495,'فقال سمعت: أبي','فقال: سمعت أبي'),(213,'قال حدثنا: شعبة','قال: حدثنا شعبة'),(632,'فقال قد: «أمرتك','فقال: «قد أمرتك'),(2599,'قال حدثنا: محمد','قال: حدثنا محمد')]
+SKIP={1065,23,155};SWAP=set();FIX=[(3458,'رحمك û الله','رحمك الله'),(626,'خبرنا محمد','أخبرنا محمد'),(495,'فقال سمعت: أبي','فقال: سمعت أبي'),(213,'قال حدثنا: شعبة','قال: حدثنا شعبة'),(632,'فقال قد: «أمرتك','فقال: «قد أمرتك'),(2599,'قال حدثنا: محمد','قال: حدثنا محمد')]
 kitabs=[];cur=tgt=None;head=note=False
 def newbab(t):
     global cur,tgt
@@ -43,7 +43,10 @@ for i,l in enumerate(body):
         if cur and cur['t']=='الرخصة في ترك ذلك' and t in ('قال','البخاري'): continue  # stray words after a heading, in no other copy
         if tgt is None: newbab('')
         if head and (span or re.fullmatch(r'\[[^\]]*: \d+\].*|في|الحضر',t)): cur['t']+=' '+t;continue
-        tgt.append(re.sub('^: *','',t));head=False
+        if t=='أول وقت الصبح "': newbab('أول وقت الصبح');continue
+        if t=='(25 ما يقول في قيامه ذلك)': newbab('ما يقول في قيامه ذلك');continue
+        if cur['h'] and cur['h'][-1]['n']==[216] and len(tgt)>1 and len(tgt[-1])<30: tgt[-1]+=('' if t[0]=='،' else ' ')+t;continue # the chain broken into single words
+        tgt.append(re.sub('^[:،] *','',t));head=False
 for k in kitabs: # headings that the digital copy cut in two, and empty ones
     bs=k['b']
     for i in range(len(bs)-2,-1,-1):

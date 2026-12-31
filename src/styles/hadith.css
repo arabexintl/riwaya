@@ -1,5 +1,5 @@
 /* /hadith/: the hadith library, set like a printed Arabic edition: a contents page with leaders,
-   hadith numbers in the margin, and the words in «» told apart from the chain. Interface in Arabic. */
+   hadith numbers in the margin, and the Prophet's words ﷺ in colour (lib/speech.ts). Interface in Arabic. */
 :root { --hf: 1; }
 /* The library has its own colours, apart from the rest of the site */
 :root:has(.hd-page) { --paper: #fbf8ef; --surface: #fffdf7; --rule: #e2dbc8; --lapis: #14534a; --gold: #9c2f22; --matn: #14534a; --cover: #123f39; --cover-gold: #e3c079; --on-cover: #e9e4d2; }
