@@ -83,6 +83,9 @@
 .hd-h:target .hd-no, .hd-h:has(> span:target) .hd-no { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* other places of the same hadith */
+/* a later scholar's ruling, kept apart from the text of the book */
+.hd-ruling { margin-top: .4rem; padding-top: .3rem; border-top: 1px solid var(--rule); font-size: 1.05rem; line-height: 2; color: var(--ink); }
+.hd-ruling b { color: var(--muted); }
 .hd-also { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 1.05rem; line-height: 2.2; color: var(--muted); }
 .hd-also b { font-weight: 400; }
 .hd-also a { padding-inline: .15rem; color: var(--lapis); }
@@ -122,7 +125,7 @@
 @media (min-width: 700px) {
   .hd-h { display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr); column-gap: 1rem; }
   .hd-no { grid-column: 1; grid-row: 1; justify-self: start; line-height: calc(3.1rem * var(--hf)); }
-  .hd-h > p, .hd-also, .hd-step { grid-column: 2; }
+  .hd-h > p, .hd-ruling, .hd-also, .hd-step { grid-column: 2; }
   .hd-h > p { text-align: justify; }
 }
 /* room for the bab list beside the text */

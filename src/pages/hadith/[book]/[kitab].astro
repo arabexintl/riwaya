@@ -83,6 +83,7 @@ const babAt = (j: number) => {
                   </span>
                 </div>
                 {h.x.map((t) => <p><Spoken t={t} /></p>)}
+                {!h.a && [...new Set(h.n.map((n) => book.albani[n]).filter(Boolean))].map((r) => <div class="hd-ruling"><b>حكم الألباني:</b> {r}</div>)}
                 {book.also[h.n[0]] && <div class="hd-also"><b>مواضع أخرى في الصحيح:</b> {also(h.n[0]).map((a) => <a href={a.href} title={a.title}><bdi dir="ltr">{a.t}</bdi></a>)}</div>}
               </article>
             );

@@ -11,11 +11,14 @@ export interface Bab { p?: number; t: string; x: string[]; h: Hadith[] }
 export interface Kitab { g?: string; n: number; t: string; b: Bab[] }
 export interface Source { label: string; text: string; href: string; licence: string; licenceHref: string }
 /** notes: how the text was checked, shown on the book page; also: other places of a hadith, first number → first numbers, made by scripts/hadith/parallels.py (empty for a book without that file) */
+/** albani: number → al-Albani's ruling, made by scripts/hadith/albani.py (the four Sunan) */
 /** musnad: goes by Companions, not by kitabs and babs; n of a kitab is then only the number of a page */
 /** split: the print numbers the hadiths anew in every kitab */
-export interface Book { split?: true; musnad?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]> }
+export interface Book { split?: true; musnad?: true; id: string; name: string; ar: string; author: string; years: string; edition: string; notes: string[]; sources: Source[]; kitabs: Kitab[]; also: Record<string, number[]>; albani: Record<string, string> }
 
-const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
+const ALBANI = (book: string) => `حكم الألباني المذكور تحت الحديث ليس من أصل الكتاب، بل هو للشيخ محمد ناصر الدين الألباني في «${book}»، نُقل آليًّا من نسخة رقمية بعد مطابقة ألفاظ الحديث، واقتُصر على الحكم دون الإحالات إلى سائر كتبه. وما لم نجد له فيه حكمًا تُرك بلا ذكر.`;
+
+const BOOKS: Omit<Book, 'kitabs' | 'also' | 'albani'>[] = [
   {
     id: 'bukhari', name: 'സ്വഹീഹുൽ ബുഖാരി', ar: 'صحيح البخاري', author: 'الإمام محمد بن إسماعيل البخاري',
     years: '194–256', edition: 'نسخة رقمية قديمة من المكتبة الشاملة على ترتيب الطبعة السلطانية (بولاق، 1311–1313هـ) في مصورة دار طوق النجاة (1422هـ)، بترقيم محمد فؤاد عبد الباقي. وتخالف المطبوع في ألفاظ يسيرة، وأكثرها في كتاب التفسير؛ فليُرجع إلى المطبوع عند النقل.',
@@ -34,7 +37,8 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
     notes: [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
       'قوبلت آليًّا على أربع نسخ رقمية أخرى، ولم يُغيَّر نصها إلا حيث اتفقت الأربع على خلافه: في كلمات ساقطة أو متصلة أو منفصلة، وفي تصحيفات ظاهرة رُوجعت واحدًا واحدًا. وأُصلحت معها سقطات طباعية يسيرة في النسخة الرقمية. وما سوى ذلك من اختلاف الألفاظ تُرك على ما في هذه النسخة.',
-      'ليس كل ما في السنن صحيحًا، وكلام أبي داود على الأحاديث باقٍ في مواضعه. أما أحكام المعاصرين فليست من الكتاب، ولم تُذكر هنا.',
+      'ليس كل ما في السنن صحيحًا، وكلام أبي داود على الأحاديث باقٍ في مواضعه.',
+      ALBANI('صحيح وضعيف سنن أبي داود'),
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0001726', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -62,7 +66,8 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
       'سقط من النسخة الرقمية قول المؤلف «قال أبو عيسى» في عامة المواضع، فأُعيد آليًّا من نسخة رقمية أخرى من الطبعة نفسها. ومنها أُخذ أيضًا ستة عشر حديثًا سقطت من نسختنا، وهي في تلك النسخة بلا علامات ترقيم: 611، 612، 980، 1823، 1842، 1973، 3078، 3172، 3308، 3374، 3413، 3515، 3582، 3767، 3793، 3956.',
       'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، ولم تُغيَّر ألفاظها إلا في مواضع يسيرة اتفقت الثلاث على خلافها.',
-      'أحكام الترمذي على الأحاديث من أصل الكتاب، وهي باقية في مواضعها. أما أحكام المعاصرين فلم تُذكر هنا.',
+      'أحكام الترمذي على الأحاديث من أصل الكتاب، وهي باقية في مواضعها.',
+      ALBANI('صحيح وضعيف سنن الترمذي'),
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0001435', href: 'https://github.com/OpenITI/0300AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -76,6 +81,7 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
       'قوبلت آليًّا على ثلاث نسخ رقمية أخرى، فأُعيدت كلمات سقطت من نسختنا حيث اتفقت الثلاث عليها، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
       'لا يوجد في هذا الترقيم حديث برقم 318، فأُلحق الرقم بالحديث الذي قبله.',
+      ALBANI('صحيح وضعيف سنن النسائي'),
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0000829', href: 'https://github.com/OpenITI/0325AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -89,6 +95,7 @@ const BOOKS: Omit<Book, 'kitabs' | 'also'>[] = [
       'هذه نسخة أولية لم تُقابل على صور المطبوع؛ فليُرجع إلى المطبوع عند النقل.',
       'قوبلت آليًّا على أربع نسخ رقمية أخرى، فأُعيدت كلمات يسيرة سقطت من نسختنا حيث اتفقت الأربع عليها، وما سوى ذلك من فروق الطبعات تُرك على حاله.',
       'ما قبل كتاب الطهارة هو مقدمة الكتاب، ولا رقم لها بين الكتب.',
+      ALBANI('صحيح وضعيف سنن ابن ماجة'),
     ],
     sources: [
       { label: 'النص', text: 'OpenITI, Shamela0001198', href: 'https://github.com/OpenITI/0275AH', licence: 'CC BY-NC-SA 4.0', licenceHref: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
@@ -143,6 +150,7 @@ const root = `${process.cwd()}/data/hadith`;
 export const books: Book[] = BOOKS.map((b) => ({
   ...b,
   also: existsSync(`${root}/${b.id}.parallels.json`) ? JSON.parse(readFileSync(`${root}/${b.id}.parallels.json`, 'utf8')) : {},
+  albani: existsSync(`${root}/${b.id}.albani.json`) ? JSON.parse(readFileSync(`${root}/${b.id}.albani.json`, 'utf8')) : {},
   kitabs: readdirSync(`${root}/${b.id}`).filter((f) => f.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))
     .map((f) => JSON.parse(readFileSync(`${root}/${b.id}/${f}`, 'utf8')) as Kitab),
 }));
