@@ -1,63 +1,16 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { THING_GROUPS, type Ref } from '../data/hadith-pictures';
-import { books, hadiths } from '../lib/hadith';
-import { url } from '../lib/site';
+import HadithPictures from '../components/HadithPictures.astro';
+import { thingGroups } from '../data/hadith-pictures';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/hadith-pictures/*.webp', { eager: true });
-const pic = (id: string) => {
-  const f = files[`../assets/hadith-pictures/${id}.webp`];
-  if (!f) throw new Error(`hadith-pictures: no picture for "${id}"`);
-  return f.default;
-};
-// Every quote must stand in our own text of that hadith (NFC: shadda and vowel may be typed in either order)
-const nfc = (s: string) => s.normalize('NFC');
-const link = (h: Ref & { quote: string }) => {
-  const book = books.find((b) => b.id === h.book)!;
-  const kitab = book.kitabs.find((k) => k.n === h.kitab);
-  const found = kitab && hadiths(kitab).find((x) => x.n.includes(h.n));
-  if (!found || !nfc(found.x.join(' ')).includes(nfc(h.quote))) throw new Error(`hadith-pictures: quote not found in ${h.book} ${h.n}`);
-  return { href: url(`/hadith/${h.book}/${h.kitab}/#h${h.n}`), text: `${book.name} ${h.n}` };
-};
+const groups = thingGroups(true);
 ---
 <Base title="ഹദീസ് ചിത്രകോശം" description="ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങൾ, ധാന്യങ്ങൾ, പാത്രങ്ങൾ, മറ്റ് വസ്തുക്കൾ ചിത്രങ്ങളോടെ." current="hadith-pictures">
   <div class="page hb-page">
     <h1>ഹദീസ് ചിത്രകോശം</h1>
     <p class="lead">ഹദീസുകളിൽ പേര് വന്ന പഴങ്ങളും ധാന്യങ്ങളും പാത്രങ്ങളും മറ്റ് വസ്തുക്കളും ചിത്രങ്ങളിലൂടെ.</p>
-    {THING_GROUPS.map((g) => (
-      <section class="hb-group" aria-labelledby={g.id}>
-        <div class="hb-head"><h2 id={g.id}>{g.name}</h2></div>
-        {g.hadith && (
-          <div class="hp-shared">
-            <p class="hp-quote" lang="ar" dir="rtl">«{g.hadith.quote}»</p>
-            <p>“{g.hadith.ml}” <a href={link(g.hadith).href}>{link(g.hadith).text}</a></p>
-            <p class="hp-note">{g.hadith.note} {g.hadith.noteSrc.map((s, i) => <>{i > 0 && ', '}<a href={s.href}>{s.text}</a></>)}</p>
-          </div>
-        )}
-        <ul class:list={['hb-tiles', 'hp-tiles', { four: g.things.length === 4 }]}>
-          {g.things.map((x) => (
-            <li class="hp-tile" id={x.id}>
-              <Image src={pic(x.id)} alt={`${x.name}: ചിത്രീകരണം`} widths={[320, 480, 640, 800]} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 350px" />
-              <div class="hp-body">
-                <span class="hb-ar" lang="ar" dir="rtl">{x.ar}</span>
-                <h3>{x.name}</h3>
-                <p>{x.what}</p>
-                <p class="hp-src"><a href={x.src.href}>{x.src.text}</a></p>
-                {x.hadith && (
-                  <div class="hp-hadith">
-                    <p class="hp-quote" lang="ar" dir="rtl">«{x.hadith.quote}»</p>
-                    <p>“{x.hadith.ml}”</p>
-                    <p class="hp-ref"><a href={link(x.hadith).href}>{link(x.hadith).text}</a></p>
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-    <p class="hp-foot">ചിത്രങ്ങൾ വിവരണങ്ങളെ അടിസ്ഥാനമാക്കി കമ്പ്യൂട്ടർ സഹായത്തോടെ (AI) തയ്യാറാക്കിയതാണ്; അക്കാലത്തെ വസ്തുക്കളുടെ ഫോട്ടോകളല്ല.</p>
+    {groups.length > 0
+      ? <HadithPictures groups={groups} />
+      : <p class="hp-empty">ചിത്രങ്ങൾ പരിശോധിച്ചുവരികയാണ്. പരിശോധന കഴിഞ്ഞവ ഓരോന്നായി ഇവിടെ ചേർക്കും.</p>}
   </div>
 </Base>

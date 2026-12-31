@@ -549,6 +549,10 @@ img { max-width: 100%; height: auto; }
 .hp-body .hp-quote, .hp-shared .hp-quote { font-family: var(--ar); font-size: 1.3rem; line-height: 1.9; }
 .hp-shared { padding: .75rem 1.15rem 1rem; margin-bottom: 1rem; background: var(--wash); }
 .hp-shared .hp-note { color: var(--muted); font-size: .95rem; }
+.hp-search { margin: 1.25rem 0 1.75rem; max-width: 34rem; }
+.hp-none, .hp-empty { font-family: var(--ui); color: var(--muted); }
+.hp-badge { display: inline-block; font-family: var(--ui); font-size: .85rem; font-weight: 700; line-height: 1.4; padding: .15rem .6rem; margin-inline-end: .35rem; border: 1px solid var(--rule); background: var(--wash); }
+.hp-search[hidden], .hp-tile[hidden], .hb-group[hidden] { display: none; }
 .hp-foot { margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
 @media (max-width: 900px) { .hp-tiles.four { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .hp-tiles.four { grid-template-columns: 1fr; } }
