@@ -103,6 +103,8 @@ def tidy(kitabs):
     for o,k in texts(kitabs):
         t=re.sub(r'(?<!\S)رسول (?=صلى الله)','رسول الله ',o[k])
         t=re.sub(r'(رضي) (عنه(ما|ا|م)?(?!\w))',r'\1 الله \2',t)
+        t=re.sub(r' ?\[البحر [^\]]*\]','',t).strip() # names of metres that al-Shamela puts before verses
+        t=re.sub('^- (?=[ء-ي])','',t)
         o[k]=re.sub('،،+','،',t).replace('» ،','»،')
 
 def vocalise(kitabs,csvf):
@@ -149,5 +151,7 @@ def vocalise(kitabs,csvf):
 def write(kitabs,out):
     os.makedirs(out,exist_ok=True)
     for k in kitabs:
+        for b in k['b']:
+            for h in [b,*b['h']]: h['x']=[x for x in h['x'] if x]
         with open(f"{out}/{k['n']:02d}.json",'w',encoding='utf8') as f:
             json.dump(k,f,ensure_ascii=False,indent=0,separators=(',',':'));f.write('\n')

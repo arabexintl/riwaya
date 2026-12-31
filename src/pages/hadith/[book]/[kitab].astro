@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import HadithJump from '../../../components/HadithJump.astro';
 import { anchor, bare, books, hadiths, label, range } from '../../../lib/hadith';
+import { speech } from '../../../lib/speech';
 import { url } from '../../../lib/site';
 import '@fontsource/amiri/latin-400.css';
 import '../../../styles/hadith.css';
@@ -31,8 +32,6 @@ const babAt = (j: number) => {
   const i = j < 0 ? k.b.length - 1 : 0;
   return { href: `${at(k)}#b${i}`, t: k.b[i].t || FIRST };
 };
-// The words inside «» stand out from the chain; the letters are untouched
-const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
 ---
 <Base title={`${bare(kitab.t)} | ${book.name}`} description={`${book.name}, ${bare(kitab.t)}: ഹദീസ് ${range(own)}.`} current="hadith-books">
   <div class="page hd-page hd-reader" lang="ar" dir="rtl">
@@ -80,7 +79,7 @@ const quoted = (s: string) => s.split(/(«[^«»]*»)/).filter(Boolean);
                     {n && <a href={n} aria-label="الحديث التالي">التالي</a>}
                   </span>
                 </div>
-                {h.x.map((t) => <p>{quoted(t).map((s) => s[0] === '«' ? <span class="hd-q">{s}</span> : s)}</p>)}
+                {h.x.map((t) => <p>{speech(t).map(([s, his]) => his ? <span class="hd-q">{s}</span> : s)}</p>)}
                 {book.also[h.n[0]] && <div class="hd-also"><b>مواضع أخرى في الصحيح:</b> {also(h.n[0]).map((a) => <a href={a.href} title={a.title}><bdi dir="ltr">{a.t}</bdi></a>)}</div>}
               </article>
             );

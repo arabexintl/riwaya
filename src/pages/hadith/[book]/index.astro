@@ -37,7 +37,7 @@ const total = hadiths(book.kitabs.at(-1)!).at(-1)!.n.at(-1);
       <p>{book.edition}</p>
       <p><a href={url(`/hadith-books/${book.id}/`)}>تفاصيل الكتاب والطبعة</a></p>
       {book.sources.map((s) => <p>{s.label}: <bdi><a href={s.href}>{s.text}</a></bdi> (<bdi><a href={s.licenceHref}>{s.licence}</a></bdi>)</p>)}
-      <p>لُوِّن ما بين علامتي التنصيص «» تمييزًا للمتن من الإسناد، وليس كله من كلام النبي ﷺ.</p>
+      <p>لُوِّن كلام النبي ﷺ وحده. واستُخرجت مواضعه آليًّا من سياق الحديث، فما لم يظهر من السياق أنه من كلامه تُرك بلا لون.</p>
       {book.notes.map((n) => <p>{n}</p>)}
       <p>لم يُشكَّل من الكلمات إلا ما اتفقت حروفه في النسختين.</p>
     </section>
